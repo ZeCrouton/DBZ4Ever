@@ -182,7 +182,11 @@ header.top button{padding:6px 10px;font-size:13px;white-space:nowrap}
 .secoue{animation:secoue .45s linear}
 .secoue-long{animation:secoue 2s linear}
 .liens{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
-.lien-trait{stroke-width:3;stroke-linecap:round;stroke-dasharray:8 6;opacity:.85;animation:lienFlux 1.2s linear infinite}
+.cable path{fill:none;stroke-linecap:round}
+.cable-halo{stroke-width:11;opacity:.35;filter:blur(3px)}
+.cable-coeur{stroke-width:3.5;opacity:.95}
+.cable-ki{stroke-width:2;filter:drop-shadow(0 0 3px #fff)}
+@media (prefers-reduced-motion: reduce){.cable-ki{display:none}}
 @keyframes lienFlux{to{stroke-dashoffset:-28}}
 .grise{opacity:.4;filter:grayscale(1);cursor:not-allowed}
 .genki-fx{position:fixed;inset:0;z-index:20;display:flex;font-family:Arial,Helvetica,sans-serif;align-items:center;justify-content:center;background:#000;overflow:hidden;pointer-events:none;animation:genkiFade 2.4s linear forwards}
@@ -2400,9 +2404,15 @@ function cardHTML(id, opts){
 const LIEN_NOM = { camp: 'Tempérament de camp', allie: 'Alliés', rival: 'Rivaux', bulma: 'Touche pas à ma Bulma !', 'pere-fils-goku': 'Père fils', 'pere-fils-vegeta': 'Père fils', amour: 'Amour de Yamcha', serviteur: 'Serviteur', 'pere-spirituel': 'Père spirituel', 'maitre-sorcier': 'Maître sorcier', amis: "Amis d'enfance", universe6: 'Universe 6', couple: 'Couple' };
 // Couleur stable d'un lien : dérivée de son type et de l'identité des deux cartes (pas de l'ordre de dessin)
 function uidDe(x){ if (!x.uid) x.uid = ++uidInst; return x.uid; }
-function couleurStable(cle){
-  let h = 0; for (const ch of cle) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return `hsl(${h % 360}, 80%, 58%)`;
+// Couleur d'un câble selon le type de lien : couleur du camp, vert pour les alliés, rouge pour les rivaux, or pour les liens spéciaux
+const COUL_CAMP = { saiyan: '#ff8a3d', terrien: '#ffb02e', namek: '#4fd66a', demon: '#ff5fb4', dieu: '#e8c64a', cyborg: '#7fb6e6', boss: '#ff5a5a', u6: '#a98bff', u11: '#ff7a59', ennemis: '#ff5a5a', survie: '#46c3e8' };
+const CAMP_NOM = { saiyan: 'Saiyan', terrien: 'Terrien', namek: 'Namek', demon: 'Démon', dieu: 'Dieu', cyborg: 'Cyborg', boss: 'Boss', u6: 'Univers 6', u11: 'Univers 11' };
+function couleurLien(type, camp){
+  if (type === 'camp') return COUL_CAMP[camp] || '#ffd23f';
+  if (type === 'allie') return '#3ee07a';
+  if (type === 'rival') return '#ff4b3e';
+  if (type === 'amour' || type === 'couple') return '#ff7ac0';
+  return '#ffd23f';
 }
 // Un lien temporaire est affiché seulement si ce couple est actif (il a été déclenché et n'a pas expiré)
 function lienActifEntre(a, b, lien){
@@ -2424,22 +2434,33 @@ function dessinerLiens(){
     const c = el && el.children[s];
     if (!c) return null;
     const r = c.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, hw: r.width / 2, hh: r.height / 2 };
   };
-  const trait = (a, b, type) => {
+  // Point du bord de la carte dans la direction de l'autre carte (légèrement à l'intérieur pour paraître accroché)
+  const bord = (C, dx, dy) => {
+    const t = Math.min(dx ? C.hw / Math.abs(dx) : Infinity, dy ? C.hh / Math.abs(dy) : Infinity) * 0.9;
+    return { x: C.x + dx * t, y: C.y + dy * t };
+  };
+  // Câbles d'énergie : arcs lumineux accrochés au bord des cartes (plus de trait au centre), une boule de Ki circule le long.
+  // Plusieurs liens entre deux mêmes cartes s'écartent les uns des autres.
+  const parPaire = {};
+  const trait = (a, b, type, camp) => {
     const A = ancre(a.p, a.s), B = ancre(b.p, b.s);
     if (!A || !B) return;
-    const ia = P[a.p].slots[a.s], ib = P[b.p].slots[b.s];
-    const cle = `${type}|${Math.min(uidDe(ia), uidDe(ib))}|${Math.max(uidDe(ia), uidDe(ib))}`;
-    const l = document.createElementNS(svg.namespaceURI, 'line');
-    l.setAttribute('x1', A.x); l.setAttribute('y1', A.y);
-    l.setAttribute('x2', B.x); l.setAttribute('y2', B.y);
-    l.setAttribute('stroke', couleurStable(cle));
-    l.setAttribute('class', 'lien-trait');
-    const titre = document.createElementNS(svg.namespaceURI, 'title');
-    titre.textContent = `${LIEN_NOM[type]} : ${CARDS[P[a.p].slots[a.s].id].n} – ${CARDS[P[b.p].slots[b.s].id].n}`;
-    l.appendChild(titre);
-    svg.appendChild(l);
+    const cp = `${a.p}:${Math.min(a.s, b.s)}:${Math.max(a.s, b.s)}`;
+    const k = parPaire[cp] = (parPaire[cp] === undefined ? 0 : parPaire[cp] + 1);
+    const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1;
+    const A2 = bord(A, dx, dy), B2 = bord(B, -dx, -dy);
+    const courbe = Math.max(26, Math.min(70, L * 0.14)) * (k % 2 ? -1 : 1) * (1 + Math.floor(k / 2) * 0.9);
+    const cx = (A2.x + B2.x) / 2 - dy / L * courbe, cy = (A2.y + B2.y) / 2 + dx / L * courbe;
+    const d = `M${A2.x.toFixed(1)},${A2.y.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${B2.x.toFixed(1)},${B2.y.toFixed(1)}`;
+    const coul = couleurLien(type, camp);
+    const g = document.createElementNS(svg.namespaceURI, 'g');
+    g.setAttribute('class', 'cable');
+    g.innerHTML = `<title>${esc(LIEN_NOM[type] + (camp && CAMP_NOM[camp] ? ' (' + CAMP_NOM[camp] + ')' : ''))} : ${esc(CARDS[P[a.p].slots[a.s].id].n)} – ${esc(CARDS[P[b.p].slots[b.s].id].n)}</title>`
+      + `<path class="cable-halo" d="${d}" stroke="${coul}"/><path class="cable-coeur" d="${d}" stroke="${coul}"/>`
+      + `<circle class="cable-ki" r="4.5" fill="#fff" stroke="${coul}"><animateMotion dur="${1.5 + (k % 3) * 0.3}s" begin="${-(k * 0.5)}s" repeatCount="indefinite" path="${d}"/></circle>`;
+    svg.appendChild(g);
   };
   const n = P[HUMAN].slots.length;
   for (const p of [HUMAN, AI]){
@@ -2447,7 +2468,7 @@ function dessinerLiens(){
       const a = P[p].slots[s]; if (!a) continue;
       for (let j = s + 1; j < n; j++){
         const b = P[p].slots[j]; if (!b) continue;
-        if (campsDe(a).some(c => campsDe(b).includes(c))) trait({ p, s }, { p, s: j }, 'camp');
+        { const c = campsDe(a).find(x => campsDe(b).includes(x)); if (c) trait({ p, s }, { p, s: j }, 'camp', c); }
         const fa = famOf(a.id), fb = famOf(b.id);
         if (fa && fb && paire(ALLIES, fa, fb)) trait({ p, s }, { p, s: j }, 'allie');
         const special = lienSpecial(a.id, b.id);
