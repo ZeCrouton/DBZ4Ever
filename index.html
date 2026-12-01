@@ -261,7 +261,6 @@ header.top button{padding:6px 10px;font-size:13px;white-space:nowrap}
 .dock .hand .card .camp-chip{font-size:8px}
 .dock .hand .card .icons{min-height:0}
 .dock .hand .card .ic svg,.ic svg{width:20px;height:20px}
-.board.vu{outline:3px solid var(--ki);outline-offset:3px}
 .board.cible{outline:3px solid var(--ok);outline-offset:3px;animation:cibleClig .6s ease-in-out infinite alternate}
 @keyframes cibleClig{from{outline-color:transparent}to{outline-color:var(--ok)}}
 .card.frappe{animation:frappeFx 2s ease-in-out 1 both}
@@ -279,6 +278,35 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 /* Ergonomie : messages en bulle, score fixe, cartes injouables, cibles */
 .dock #msg{position:fixed;top:84px;left:8px;right:8px;margin:0 auto;max-width:560px;z-index:6;opacity:0;pointer-events:none;transition:opacity .3s;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;box-shadow:0 4px 12px rgba(0,0,0,.25);text-align:center;min-height:0}
 .dock #msg.visible{opacity:1}
+/* Bandeau d'action : blanc sur la couleur du joueur, plus grand, étiquette de qui joue */
+.dock #msg{background:#1e5fb8;color:#fff;border:0;font-size:18px;font-weight:bold;line-height:1.3;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.dock #msg.tour-ia{background:#b3261e}
+.dock #msg[data-qui]:not([data-qui=""])::before{content:attr(data-qui);display:inline-block;margin-right:8px;padding:1px 7px;border-radius:6px;background:rgba(255,255,255,.22);font-size:12px;letter-spacing:.06em;vertical-align:2px}
+.dock #msg.alerte{color:#fff}
+.dock #msg svg circle{stroke:#fff;stroke-width:.8}
+/* Voile sur la main pendant le tour adverse */
+.dock .hand{position:relative}
+.dock.attente .hand{pointer-events:none}
+.dock.attente .hand .card{filter:grayscale(.6);opacity:.45}
+.dock.attente .hand::after{content:'Tour adverse…';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.28);color:#fff;font-weight:bold;font-size:16px;border-radius:inherit;text-shadow:0 1px 3px #000}
+.dock.attente #btnCharge,.dock.attente .actions button{opacity:.45}
+.dock.reveil .hand{animation:reveilMain .45s ease-out}
+@keyframes reveilMain{0%{transform:translateY(10px)}55%{transform:translateY(-6px)}100%{transform:none}}
+/* Carte qui vient d'être posée */
+.card.nouvelle{animation:nouvelleCarte 1.4s ease-out}
+@keyframes nouvelleCarte{0%{box-shadow:0 0 0 0 var(--you);transform:scale(1.12)}25%{box-shadow:0 0 0 5px var(--you);transform:scale(1)}100%{box-shadow:0 0 0 0 transparent}}
+.card.nouvelle.nv-ia{animation-name:nouvelleCarteIA}
+@keyframes nouvelleCarteIA{0%{box-shadow:0 0 0 0 var(--ai);transform:scale(1.12)}25%{box-shadow:0 0 0 5px var(--ai);transform:scale(1)}100%{box-shadow:0 0 0 0 transparent}}
+/* Score : totaux plus gros, « +N » flottant, pulse du Ki */
+.score-tot-fixe{font-size:17px}
+.score-tot-fixe b{font-size:22px}
+.delta-score{position:fixed;z-index:20;transform:translateX(-50%);font-weight:bold;font-size:18px;pointer-events:none;animation:deltaMonte 1.2s ease-out forwards;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.delta-score.plus{color:var(--ok)}
+.delta-score.moins{color:var(--danger)}
+@keyframes deltaMonte{0%{opacity:0;margin-top:0}15%{opacity:1}100%{opacity:0;margin-top:28px}}
+.kibadge.pulse{display:inline-block;animation:kiPulse .7s ease-out}
+@keyframes kiPulse{0%{transform:scale(1)}35%{transform:scale(1.35);text-shadow:0 0 8px var(--ki)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.card.nouvelle,.kibadge.pulse,.dock.reveil .hand,.delta-score{animation:none}}
 .dock .card.injouable{opacity:.55;filter:grayscale(.4)}
 .card.nontarget{opacity:.4;filter:grayscale(.6)}
 .card.target{outline:3px solid var(--ok);outline-offset:2px}
@@ -680,7 +708,8 @@ function msg(t){
   el.textContent = t || '';
   el.classList.toggle('visible', !!t);
   clearTimeout(msgTimer);
-  if (t && !pending) msgTimer = setTimeout(() => el.classList.remove('visible'), 3500);
+  // Pendant le tour adverse, le bandeau reste affiché jusqu'à ton tour
+  if (t && !pending && cur === HUMAN) msgTimer = setTimeout(() => el.classList.remove('visible'), 3500);
 }
 // Retour haptique (téléphones) et son court pour les KO
 function vib(ms){ try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
@@ -800,7 +829,7 @@ function degatsRayon(attInst, tp, ts, base){
 // Chance d'esquive : capacité Esquive + 10 % pour l'Univers 6, 40 % maximum
 function chanceEsq(id){ const b = abVal(id, 'esquive'); return Math.min(40, b + (aCamp(id, 'u6') ? 10 : 0)); }
 // Animation d'attaque : zoom, fond rouge pendant 2 s, vue figée sur le plateau de la carte touchée
-let frappeTimer = null;
+let frappeTimer = null, frappeFin = 0;
 function frappeFx(p, s){
   const row = document.getElementById(p === HUMAN ? 'myBoard' : 'oppBoard');
   const el = row && row.children[s];
@@ -809,6 +838,7 @@ function frappeFx(p, s){
   if (plateau) plateau.scrollIntoView({ behavior: 'smooth', block: 'center' });
   document.documentElement.classList.add('fxVue');
   clearTimeout(frappeTimer);
+  frappeFin = performance.now() + 2000;
   frappeTimer = setTimeout(() => document.documentElement.classList.remove('fxVue'), 2000);
 }
 function hit(p, s, n, src, from){
@@ -1188,20 +1218,25 @@ let vueTimer = null;
 function pauseVueIA(){
   cur = AI; // bloque les actions pendant la pause
   const plateau = $('oppBoard').closest('.board');
-  plateau.classList.add('vu');
   render();
-  // Vue figée sur le plateau adverse (4,5 s à vitesse normale, suit le réglage de vitesse)
-  plateau.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // Vue figée sur le plateau adverse : 1,8 s à vitesse normale (suit le réglage de vitesse),
+  // 0,8 s si une attaque vient d'être animée (le coup a déjà été vu). Un tap passe la pause.
+  const vientDeFrapper = document.documentElement.classList.contains('fxVue');
+  if (!vientDeFrapper) plateau.scrollIntoView({ behavior: 'smooth', block: 'center' });
   document.documentElement.classList.add('vueFigee');
   clearTimeout(vueTimer);
-  vueTimer = setTimeout(() => {
-    vueTimer = null;
-    plateau.classList.remove('vu');
+  const fin = () => {
+    document.removeEventListener('pointerdown', fin, true);
+    if (!vueTimer) return;
+    clearTimeout(vueTimer); vueTimer = null;
     document.documentElement.classList.remove('vueFigee');
     if (over || !inGame) return;
     cur = HUMAN;
     startTurn();
-  }, Math.round(4500 * VITESSES[vitesse][1] / 900));
+  };
+  const f = VITESSES[vitesse][1] / 900;
+  vueTimer = setTimeout(fin, vientDeFrapper ? Math.max(Math.round(800 * f), Math.round(frappeFin - performance.now() + 300)) : Math.round(1800 * f));
+  setTimeout(() => { if (vueTimer) document.addEventListener('pointerdown', fin, true); }, 250);
 }
 
 // Un joueur peut agir s'il peut poser une carte, ou charger son Ki
@@ -1656,7 +1691,7 @@ function jouable(p, i){ return idx().some(s => peutJouer(p, i, s)); }
 // Aperçu d'un coup pour un joueur : gain de total, ATT de la carte, bonus actifs
 function apercuPour(p, i, s){
   const me = P[p], avant = total(p), ancien = me.slots[s];
-  me.slots[s] = { id: me.hand[i], dmg: 0, bonus: 0 };
+  me.slots[s] = { id: me.hand[i], dmg: 0, bonus: 0, poseAt: Date.now() };
   const apres = total(p);
   const det = detailATT(p, s);
   me.slots[s] = ancien;
@@ -2032,7 +2067,7 @@ function fusionner(p, opt){
   me.hand.splice(opt.hi, 1);
   me.disc.push(a.id, b.id, ID[f.res]);
   me.slots[j] = null;
-  me.slots[i] = { id: ID[f.res], dmg: 0, bonus: 0 };
+  me.slots[i] = { id: ID[f.res], dmg: 0, bonus: 0, poseAt: Date.now() };
   sfx();
   jour(`${nom(p)} : fusion en ${f.nom} (−${f.ki} Ki).`);
   msg(`Fusion : ${f.nom} entre en jeu !`);
@@ -2251,6 +2286,9 @@ function slotHTML(player, s){
   const html = cardHTML(inst.id, { att: det.v, bonus: det.bonus, cls: valide ? 'target' : (isTarget ? 'nontarget' : ''), horiz: true, blesse: inst.dmg > 0, clig: depuis < 3000 ? depuis : null, attrs: `onclick="onSlot(${player},${s})"` });
   const frappe = inst.frappeAt ? Date.now() - inst.frappeAt : Infinity;
   if (frappe < 2000) return html.replace('<div class="card ', '<div class="card frappe ').replace('data-cid=', `style="animation-delay:-${Math.round(frappe)}ms" data-cid=`);
+  // Carte tout juste posée : un éclair de contour pour que l'œil la trouve tout de suite
+  const pose = inst.poseAt ? Date.now() - inst.poseAt : Infinity;
+  if (pose < 1400) return html.replace('<div class="card ', `<div class="card nouvelle ${player === AI ? 'nv-ia ' : ''}`).replace('data-cid=', `style="animation-delay:-${Math.round(pose)}ms" data-cid=`);
   return html;
 }
 
@@ -2286,6 +2324,27 @@ function ouvrirJournalManche(){
 }
 $('overSummary').addEventListener('click', e => { if (e.target.id === 'btnJournalManche') ouvrirJournalManche(); });
 
+// Repères pour le voile de la main, le pulse du Ki et les « +N » flottants du score
+let voileAvant = false, kiAvant = 0, kiPulseAt = 0, totAvant = null;
+function deltaScore(){
+  if (!inGame || over){ totAvant = null; return; }
+  const t = [total(HUMAN), total(AI)], cle = round;
+  if (totAvant && totAvant.r === cle){
+    const bs = $('scoreFixe').querySelectorAll('.score-tot-fixe b');
+    if (t[0] + t[1] > 0) [HUMAN, AI].forEach((p, k) => {
+      const d = t[p] - totAvant.t[p];
+      if (!d || !bs[k]) return;
+      const r = bs[k].getBoundingClientRect();
+      const el = document.createElement('div');
+      el.className = 'delta-score ' + (d > 0 ? 'plus' : 'moins');
+      el.textContent = (d > 0 ? '+' : '') + d;
+      el.style.left = (r.left + r.width / 2) + 'px'; el.style.top = (r.bottom) + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1300);
+    });
+  }
+  totAvant = { r: cle, t };
+}
 function render(){
   rendreJournalBarre();
   if (!P.length) return;
@@ -2296,7 +2355,20 @@ function render(){
   $('status').innerHTML = `<span>Manche <b>${round}/${MAX_ROUNDS}</b></span><span>Manches <b>${wins[HUMAN]} – ${wins[AI]}</b></span><span>Tour : <b>${cur === HUMAN ? 'toi' : oppNom()}</b></span><span>Ki <b>${me.ki}/${R.kiMax}</b></span><span>Rang <b>${r.nom}</b> · série ${stats.serie}</span>${modeInfo()}`;
   $('oppTitle').textContent = `${oppNom()} · total ${total(AI)} · main ${ai.hand.length} · Ki ${ai.ki}`;
   $('myTitle').textContent = `Toi · total ${total(HUMAN)}`;
-  $('handTitle').innerHTML = `Ta main (${me.hand.length}) · <span class="kibadge">Ki ${me.ki}/${R.kiMax}</span>`;
+  if (me.ki > kiAvant && inGame) kiPulseAt = Date.now();
+  kiAvant = me.ki;
+  const kiPulse = Date.now() - kiPulseAt;
+  $('handTitle').innerHTML = `Ta main (${me.hand.length}) · <span class="kibadge${kiPulse < 700 ? ' pulse' : ''}"${kiPulse < 700 ? ` style="animation-delay:-${kiPulse}ms"` : ''}>Ki ${me.ki}/${R.kiMax}</span>`;
+  // Bandeau d'action : couleur et étiquette du joueur qui agit
+  const tourIA = inGame && !over && cur === AI;
+  $('msg').classList.toggle('tour-ia', tourIA);
+  $('msg').dataset.qui = !inGame || over ? '' : (tourIA ? oppNom().toUpperCase() : 'À TOI');
+  // Voile sur la main pendant le tour adverse, levé avec un petit rebond à ton tour
+  const dock = $('dock');
+  if (voileAvant && !tourIA && inGame && !over){ dock.classList.remove('reveil'); void dock.offsetWidth; dock.classList.add('reveil'); vib(15); }
+  voileAvant = tourIA;
+  dock.classList.toggle('attente', tourIA);
+  deltaScore();
   $('oppBoard').innerHTML = idx().map(s => slotHTML(AI, s)).join('');
   $('myBoard').innerHTML = idx().map(s => slotHTML(HUMAN, s)).join('');
   dessinerLiens();
