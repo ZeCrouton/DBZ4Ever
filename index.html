@@ -568,6 +568,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <details class="aide" open><summary>Ton tour</summary><div class="aide-corps"><p>Au début de ton tour : <b><span class="rg-k">+1 Ki</span></b> (12 maximum) et <b>tu pioches une carte</b>. Le Ki non dépensé est gardé.</p><p>Puis <b>une seule action</b> :</p><ul class="rg-actions">
 <li><b class="rg-moi">Jouer une carte</b> : touche-la dans ta main. Elle paie son coût et se pose seule sur un emplacement libre.</li>
 <li><b class="rg-moi">Charger</b> : <span class="rg-k">+2 Ki</span> au lieu de jouer. Sert aussi à passer. Pas deux charges de suite, sauf si tu ne peux rien jouer.</li>
+<li><b class="rg-moi">Passer</b> : à <span class="rg-k">12 Ki</span>, le bouton Charger devient Passer. Tu peux ainsi garder ta Genkidama pour plus tard.</li>
 <li><b class="rg-moi">Fusion</b> : la carte du résultat en main et les deux combattants sur ton plateau (voir l'onglet Cartes).</li>
 <li><b class="rg-moi">Genkidama</b> (une fois par partie) : à <span class="rg-k">12 Ki</span>, lance-la. Elle part au début de ton prochain tour : <b>6 dégâts</b> à chaque combattant ennemi, puis ton Ki retombe à 0. L'adversaire l'annule en payant 12 Ki, ou en mettant KO un de tes combattants.</li></ul>
 <p>Si tu ne peux rien faire, ton tour est <b>sauté</b>.</p></div></details>
@@ -1346,7 +1347,7 @@ function startRound(){
   finDerniere = null;
   // Montée en puissance : le Ki de départ augmente de 2 à chaque manche (2, 4, 6), comme les sagas
   P.forEach(p => {
-    p.ki = Math.min(R.kiMax, R.kiDebut + 2 * (round - 1)); p.regenUsed = []; p.actions = 0; p.soutiens = 0; p.hakaiManche = false; p.aveugle = false;
+    p.ki = Math.min(R.kiMax, R.kiDebut + 2 * (round - 1)); p.regenUsed = []; p.actions = 0; p.soutiens = 0; p.hakaiManche = false; p.aveugle = false; p.passe = false;
     p.slots.forEach(x => { if (x) p.disc.push(x.id); });
     p.slots = Array(NB).fill(null);
     while (p.hand.length < HAND_SIZE && p.deck.length) draw(p);
@@ -1460,7 +1461,8 @@ function startTurn(){
     if (finDerniere && cur === finDerniere.adversaire) return endRound('L’adversaire ne peut plus agir.');
     jour(`${nom(cur)} ne peut rien jouer : son tour est sauté.`);
     const autre = 1 - cur;
-    if (!peutAgir(autre)) return endRound('Plus personne ne peut agir.');
+    // Un joueur qui a passé et ne peut que repasser (ou lancer son Genkidama) ne relance pas un tour sans fin
+    if (!peutAgir(autre) || (P[autre].passe && seulementPasser(autre))) return endRound('Plus personne ne peut agir.');
     cur = autre;
     return startTurn();
   }
@@ -1500,6 +1502,7 @@ function afterAction(estCharge){
   koSiSansAtt();
   P[cur].actions++;
   P[cur].aCharge = !!estCharge;
+  P[cur].passe = passeEnCours; passeEnCours = false;
   const jouaIA = cur === AI;
   // Les bonus de liens spéciaux durent deux tours du propriétaire, après celui de la pose (la pose compte déjà une fin d'action).
   P[cur].slots.forEach(o => {
@@ -1621,9 +1624,21 @@ function charger(p){
   if (p === HUMAN) msg(`Tu charges ton Ki (+${gain}). ${oppNom()} joue.`);
   afterAction(true);
 }
+// Passer : possible quand le Ki est au maximum (plus de charge possible), par ex. pour garder son Genkidama
+let passeEnCours = false;
+function passer(p){
+  jour(`${nom(p)} passe son tour${genkiLancable(p) ? ' et garde son Genkidama' : ''}.`);
+  if (p === HUMAN) msg(`Tu passes. ${oppNom()} joue.`);
+  passeEnCours = true;
+  afterAction(false);
+}
+// Le joueur n'a plus que « passer » ou le Genkidama : aucune carte jouable, Ki au maximum
+function seulementPasser(p){
+  return P[p].ki >= R.kiMax && !genkiAnnulable(p) && !P[p].hand.some((id, i) => idx().some(s => peutJouer(p, i, s)));
+}
 function onCharger(){
   if (over || cur !== HUMAN || pending) return;
-  if (P[HUMAN].ki >= R.kiMax){ msg('Ton Ki est déjà au maximum.'); return; }
+  if (P[HUMAN].ki >= R.kiMax){ sel = null; passer(HUMAN); return; }
   if (!chargeAutorisee(HUMAN)){ msg('Tu ne peux pas charger deux tours de suite. Joue une carte ce tour-ci : la charge redevient possible si tu ne peux rien jouer.'); return; }
   sel = null;
   charger(HUMAN);
@@ -2768,7 +2783,8 @@ function render(){
     }
     return cardHTML(id, { cls: [ok ? 'jouable' : '', (monTour && !ok) ? 'injouable' : '', (mullMode && monTour) ? 'mull' : ''].join(' '), extra: '', attrs: `onclick="onHand(${i})" data-apercu="${esc(apercuTxt)}"` });
   }).join('') || '<p style="color:var(--muted)">Main vide.</p>';
-  $('btnCharge').title = me.ki >= R.kiMax ? 'Ki déjà au maximum' : (!chargeAutorisee(HUMAN) ? 'Tu as chargé au tour précédent : joue une carte d\'abord' : 'Gagne +2 Ki à la place de jouer une carte');
+  $('btnCharge').textContent = me.ki >= R.kiMax ? 'Passer' : 'Charger (+2 Ki)';
+  $('btnCharge').title = me.ki >= R.kiMax ? (genkiLancable(HUMAN) ? 'Ki au maximum : passe ton tour en gardant ton Genkidama' : 'Ki au maximum : passe ton tour') : (!chargeAutorisee(HUMAN) ? 'Tu as chargé au tour précédent : joue une carte d\'abord' : 'Gagne +2 Ki à la place de jouer une carte');
   $('btnMull').title = 'Échange une carte de ta main : une seule fois, au premier tour';
   $('btnFusion').title = 'Fusionne deux combattants liés en payant le Ki';
   $('btnCancel').textContent = pending ? 'Annuler le coup' : (mullMode ? 'Annuler le Mulligan' : 'Annuler la sélection');
@@ -2778,7 +2794,7 @@ function render(){
   $('oppBoard').className = 'row n' + NB;
   $('msg').classList.toggle('alerte', !!pending);
   if (pending) $('msg').classList.add('visible');
-  $('btnCharge').disabled = !monTour || me.ki >= R.kiMax;
+  $('btnCharge').disabled = !monTour;
   $('btnCharge').classList.toggle('grise', monTour && me.ki < R.kiMax && !chargeAutorisee(HUMAN));
   const genkiOk = monTour && genkiLancable(HUMAN);
   $('btnGenki').hidden = !genkiOk;
