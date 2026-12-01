@@ -285,10 +285,11 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 .dock #msg.alerte{color:#fff}
 .dock #msg svg circle{stroke:#fff;stroke-width:.8}
 /* Voile sur la main pendant le tour adverse */
-.dock .hand{position:relative}
-.dock.attente .hand{pointer-events:none}
+/* Positionnée seulement pendant le voile : sinon la main (marge haute négative) couvrirait la poignée */
+.dock.attente .hand{position:relative;pointer-events:none}
 .dock.attente .hand .card{filter:grayscale(.6);opacity:.45}
 .dock.attente .hand::after{content:'Tour adverse…';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.28);color:#fff;font-weight:bold;font-size:16px;border-radius:inherit;text-shadow:0 1px 3px #000}
+.dock.reduit.attente .hand::after{top:50px}
 .dock.attente #btnCharge,.dock.attente .actions button{opacity:.45}
 .dock.reveil .hand{animation:reveilMain .45s ease-out}
 @keyframes reveilMain{0%{transform:translateY(10px)}55%{transform:translateY(-6px)}100%{transform:none}}
