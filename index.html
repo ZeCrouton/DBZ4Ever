@@ -100,6 +100,64 @@ header.top button{padding:6px 10px;font-size:13px;white-space:nowrap}
 .rules-box .leg{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--text);font-size:14px}
 .rules-box .leg svg{width:20px;height:20px;flex:none}
 .rules-box button{margin-top:8px}
+.rules-box{max-width:560px;width:calc(100vw - 20px);max-height:90vh;padding-top:0}
+.rules-box,.rules-box .aide-corps,.rules-box .rg-essentiel{text-align:left}
+.rules-box [hidden]{display:none!important}
+.over .box.rules-box{padding-top:0}
+.rg-haut{position:sticky;top:0;z-index:3;background:var(--surface);border-bottom:1px solid var(--border);margin-bottom:8px}
+.rg-tete{display:flex;align-items:center;justify-content:space-between;background:var(--surface);padding:12px 0 6px;margin:0}
+.rg-tete h2{margin:0;font-size:20px}
+.rules-box .rg-x{margin:0;padding:4px 10px;font-size:16px;line-height:1}
+.rg-recherche{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:15px;margin:2px 0 8px}
+.rg-onglets{display:flex;gap:4px;padding:2px 0 8px}
+.rules-box .rg-onglets button{flex:1;margin:0;padding:8px 4px;font-size:14px;border-radius:9px;background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+.rules-box .rg-onglets button.actif{background:var(--you);color:#fff;border-color:var(--you);font-weight:bold}
+.rg-cherche .rg-onglets,.rg-cherche .rg-essentiel,.rg-cherche #btnTutoRevoir{display:none}
+.rg-panneau{display:none}.rg-panneau.actif,.rg-cherche .rg-panneau{display:block}
+.rg-vide{text-align:center;color:var(--muted)}
+.rg-essentiel{border:2px solid var(--ki);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:linear-gradient(135deg,rgba(255,193,7,.12),rgba(30,95,184,.08))}
+.rg-essentiel h3{margin:0 0 8px;font-size:16px}
+.rg-essentiel ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rg-essentiel li{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.35}
+.rg-num{flex:none;width:22px;height:22px;border-radius:50%;background:var(--you);color:#fff;font-weight:bold;font-size:13px;display:flex;align-items:center;justify-content:center}
+.rg-pic{flex:none;width:34px;height:34px;border-radius:9px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:19px}
+.rg-pic.rg-ki{color:var(--ki);font-weight:900;font-size:14px}
+.rg-pic.rg-att{color:#d7261e}.rg-pic .att-ico{width:24px;height:24px}
+.rg-astuce{margin:8px 0 0!important;font-size:13px!important;color:var(--muted)!important}
+.rules-box .aide-corps{padding:0 12px 10px;font-size:14px;line-height:1.45}
+.rules-box .aide-corps ul{margin:6px 0;padding-left:18px}
+.rules-box .aide-corps li{margin:4px 0}
+.rules-box .att-ico{width:16px;height:16px;vertical-align:-3px;color:#d7261e}
+.rg-k{color:var(--ki);font-weight:bold}
+.rg-moi{color:var(--you)}
+.rg-ok{color:var(--ok)}
+.rg-barre{display:inline-block;width:60px;height:6px;border-radius:3px;background:#b3261e;vertical-align:middle;overflow:hidden}.rg-barre i{display:block;width:62%;height:100%;background:#1e5fb8}
+.rg-fam{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.rg-qui{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.rules-box .leg{align-items:flex-start}
+.rules-box .leg svg{margin-top:1px}
+.rg-camp,.rg-lien{display:flex;align-items:flex-start;gap:8px;margin:7px 0}
+.rg-camp .camp-chip{flex:none;color:#fff;font-size:11px;padding:2px 7px;border-radius:8px;margin-top:1px;min-width:62px;text-align:center}
+.rg-cable{flex:none;width:44px;height:14px;margin-top:2px}
+.rg-sans{display:inline-flex;justify-content:center;color:var(--muted)}
+.rg-nuancier{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+.rg-nuancier span{display:inline-flex;align-items:center;gap:3px}
+.rg-nuancier .rg-cable{width:30px;margin:0}
+.rg-ray{flex:none;width:20px;height:20px;border-radius:50%;background:#29a3f0;color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
+/* Carte d'exemple annotée */
+.rg-exemple{display:flex;gap:14px;align-items:center;margin:6px 0}
+.rg-exemple .card{flex:none;width:118px;pointer-events:none;cursor:default}
+.rg-exemple .card .nm,.rg-exemple .card .camps,.rg-exemple .card .st span:first-child,.rg-exemple .card .st span:last-child,.rg-exemple .card .icons{position:relative;outline:2px dashed var(--ki);outline-offset:1px;border-radius:4px}
+.rg-exemple .card .nm::after,.rg-exemple .card .camps::after,.rg-exemple .card .st span:first-child::after,.rg-exemple .card .st span:last-child::after,.rg-exemple .card .icons::after{position:absolute;top:-9px;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--ki);color:#000;font:bold 10px/16px sans-serif;text-align:center;z-index:2}
+.rg-exemple .card .nm::after{content:'1'}
+.rg-exemple .card .camps::after{content:'2'}
+.rg-exemple .card .st span:first-child::after{content:'3'}
+.rg-exemple .card .st span:last-child::after{content:'4'}
+.rg-exemple .card .icons:not(.bons)::after{content:'5'}
+.rg-exemple .card .icons.bons::after{content:'6'}
+.rg-legende{margin:0;padding-left:20px;font-size:13px}
+.rg-legende li::marker{color:var(--ki);font-weight:bold}
+#btnTutoRevoir{margin-top:12px}
 #inspImg{width:150px;height:auto;border-radius:10px;display:block;margin:0 auto 10px}
 #inspect{cursor:pointer}
 #zoomCarte{cursor:pointer;z-index:12;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -445,36 +503,70 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <div class="over hidden" id="journalModal"><div class="box"><h2 id="journalTitre" style="margin-top:0">Journal de la partie</h2><ol class="journal-liste" id="journalListe"></ol><button class="primary" id="btnJournalClose" type="button">Fermer</button></div></div>
 <div class="over hidden" id="inspect"><div class="box"><img id="inspImg" alt=""><h2 id="inspName" style="margin:0"></h2><p id="inspTxt"></p><div id="inspCartes" class="inspcartes" hidden></div><p class="insp-hint">Touchez pour fermer</p></div></div>
 <div class="over hidden" id="zoomCarte"><div class="box"><img id="zoomImg" alt=""><h2 id="zoomName" style="margin:0"></h2><div id="zoomTxt"></div><p id="zoomExpl" class="zexpl">Touche une caractéristique pour l'expliquer.</p><p class="insp-hint">Touchez pour fermer</p></div></div>
-<div class="over hidden" id="rulesModal"><div class="box rules-box"><h2 style="margin-top:0">Règles et aide</h2>
-<p class="aide-intro">Touche un titre pour afficher son explication.</p>
-<h3 class="regle-groupe">La partie</h3>
-<details class="aide"><summary>Le but</summary><div class="aide-corps"><p>Gagne <b>2 manches sur 3</b>. La partie s'arrête dès qu'un joueur a gagné 2 manches, ou après 3 manches. Si les deux joueurs ont le même nombre de manches à la fin, la partie est <b>nulle</b> ; en tournoi, le même adversaire est rejoué.</p><p><b>Améliorer ton deck en mode Tournoi</b> : tu progresses en battant les adversaires, pas en mettant leurs combattants KO.</p><ul><li>À la fin d'une partie gagnée contre l'adversaire du moment, tu reçois <b>2 nouvelles cartes</b>. Elles sont tirées en priorité parmi les combattants de cet adversaire que tu ne possèdes pas encore.</li><li>Si tu possèdes déjà tous ses combattants, les cartes sont tirées parmi toutes celles qui te manquent. Les cartes avec une faible ATT sont tirées plus souvent.</li><li>Tu affrontes ensuite l'adversaire suivant. Après le dernier, le tournoi est gagné et repart du premier.</li></ul><p>Un combattant mis KO ne te rapporte pas de carte, seulement 1 Ki. Les nouvelles cartes entrent dans ton deck automatiquement, sauf si tu as enregistré un deck personnalisé.</p></div></details>
-<details class="aide"><summary>Modes de jeu</summary><div class="aide-corps"><ul><li><b>Rapide</b> : une partie contre l'ordinateur.</li><li><b>Tournoi</b> : 8 adversaires à la suite (Hawkeye, Iron Man, Thor, Spider-Man, Hulk, Captain America, Doctor Strange, Wanda). Battre un adversaire te rapporte 2 cartes. Une défaite te ramène au premier adversaire.</li><li><b>Défi du jour</b> : une règle spéciale change chaque jour (Ki de départ à 4, Ki par tour à 3, pas de rayon, ou Ki max à 6).</li></ul><p><b>Niveau</b> : Facile (3 emplacements, l'ordinateur joue plus au hasard), Normal (6 emplacements), Difficile (6 emplacements, l'ordinateur évalue chaque coup selon son effet réel). Le niveau s'applique à la prochaine partie.</p></div></details>
-<details class="aide"><summary>Mise en place</summary><div class="aide-corps"><p>Chaque joueur pioche 5 cartes. Ton plateau compte <b>3 emplacements</b> (niveau Facile), <b>6</b> (Normal) ou <b>6</b> (Difficile). Chaque manche commence avec <b>2 Ki</b>.</p><p><b>Sursaut du héros</b> : le perdant d'une manche gagne <b>+1 Ki</b> et commence la manche suivante.</p></div></details>
-<details class="aide"><summary>Mulligan</summary><div class="aide-corps"><p>Au premier tour de la première manche, tu peux échanger <b>une</b> carte de ta main : touche le bouton <b>Mulligan</b>, puis la carte à changer. Une seule fois par partie.</p></div></details>
-<details class="aide"><summary>Ton tour</summary><div class="aide-corps"><p>Au début de ton tour, tu gagnes <b>1 Ki</b> (12 au maximum) et tu pioches <b>une carte</b>. Ensuite, tu fais <b>une seule action</b> :</p><ul><li><b>Jouer une carte</b> : touche-la dans ta main. Elle paie son coût en Ki et se pose toute seule sur un emplacement libre. Les plus grands combattants coûtent jusqu'à 8 Ki : il faut parfois patienter pour les poser.</li><li><b>Charger</b> : gagne <b>+2 Ki</b> au lieu de jouer une carte. Charger sert aussi à passer ton tour. Pas deux charges de suite, sauf si tu ne peux rien jouer.</li><li><b>Genkidama</b> (une fois par partie) : à 12 Ki, tu peux le lancer. Il part au début de ton prochain tour : chaque combattant ennemi subit <b>6 dégâts</b>, puis ton Ki retombe à 0. L'adversaire peut l'annuler en payant 12 Ki, ou en mettant KO un de tes combattants pendant son tour.</li><li><b>Tour sauté</b> : si tu ne peux plus rien faire, ton tour passe. La manche se termine quand plus personne ne peut agir, ou quand les deux plateaux sont pleins.</li><li><b>Fusion</b> : la carte du résultat doit être dans ta main et les deux combattants sur ton plateau. Goku + Vegeta → <b>Gogeta blue</b> (7 Ki, fusion de 3 tours) ou <b>Vegetto</b> (6 Ki, permanent) ; Goten + Trunks → <b>Gotenks</b> (4 Ki) ; Kale + Caulifla → <b>Kefla</b> (5 Ki). Goku Black et Goku enfant ne fusionnent pas.</li></ul><p>Le Ki non dépensé reste d'un tour à l'autre, dans la limite de 12.</p></div></details>
-<details class="aide"><summary>Pourquoi une carte est grisée ?</summary><div class="aide-corps"><p>Une carte grisée dans ta main, c'est qu'elle <b>ne peut pas être jouée maintenant</b>. Il y a trois raisons possibles :</p><ul><li><b>Pas assez de Ki</b> : son coût est supérieur à ton Ki. Charger te rapproche de ce coût.</li><li><b>Pas d'emplacement</b> : ton plateau est plein. Attends qu'un combattant soit mis KO.</li><li><b>Évolution sans son combattant</b> : une évolution se pose sur le combattant qu'elle fait évoluer. Si ce combattant n'est pas sur ton plateau, elle reste grisée.</li><li><b>Carte de fusion</b> (Gogeta blue, Vegetto, Gotenks, Kefla) : elle ne se pose jamais seule, seulement par fusion.</li><li><b>Vegeta Majin</b> : elle ne se pose que si Babidi est sur ton plateau.</li></ul><p>Une carte en couleur (avec un contour vert) est jouable. Si ce n'est pas ton tour, toutes les cartes sont grisées.</p><p><b>Pendant un rayon</b>, les combattants ennemis grisés ne peuvent pas être visés. C'est le cas des Divins (Beerus, Whis), sauf si le rayon vient d'un Dieu.</p></div></details>
-<h3 class="regle-groupe">Le combat</h3>
-<details class="aide"><summary>La <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg> et la manche</summary><div class="aide-corps"><p><b><svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></b> = la force d'un combattant, écrite sur sa carte. À la fin d'une manche, on additionne la <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg> de tous tes combattants et celle de l'adversaire. <b>Le total le plus élevé gagne la manche.</b> En cas d'égalité, personne ne gagne.</p></div></details>
-<details class="aide"><summary>Combat : KO et Ki de combat</summary><div class="aide-corps"><p>Un combattant est <b>mis KO</b> quand sa <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg> tombe à 0 ou moins. Il part à la défausse, sauf s'il a la Régénération. Les dégâts ne durent que pour la manche en cours.</p><p>Chaque fois qu'un de <b>tes</b> combattants est mis KO, tu gagnes <b>1 Ki</b>.</p></div></details>
-<h3 class="regle-groupe">Les cartes</h3>
-<details class="aide"><summary>Lire une carte</summary><div class="aide-corps"><ul><li><b>Nom</b> : en haut de la carte.</li><li><b>Camps</b> : les étiquettes colorées (Saiyan, Terrien, Namek, Démon, Dieu, Cyborg, Boss, Univers 6, Univers 11). Une carte peut en avoir plusieurs. Certaines capacités dépendent du camp, comme le Saiyan enragé.</li><li><b>ATT</b> (chiffre rouge avec l'icône <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>) : l’ATT de base du combattant, sans les bonus.</li><li><b>Ki</b> (chiffre orange) : le coût pour poser la carte.</li><li><b>Icônes en bas</b> : les capacités de la carte, expliquées dans « Capacités sur les cartes » ci-dessous.</li><li><b>ÉVO</b> (badge violet) : carte d'évolution, à poser sur le combattant qu'elle remplace.</li><li><b>Si jouée</b> : touche une carte de ta main longuement. La carte agrandie indique l’ATT qu'elle aurait sur un emplacement libre, avec le détail de ses bonus, et son coût en Ki.</li></ul></div></details>
-<details class="aide"><summary>Les camps</summary><div class="aide-corps"><p>Chaque combattant appartient à <b>un ou plusieurs camps</b>, selon le manga (Broly : Saiyan et Boss ; Piccolo : Namek et Démon ; Gohan : Saiyan et Terrien...).</p><p><b>Tempérament</b> : un combattant gagne <b>+1 ATT par camp</b> qu'il partage avec au moins un allié, <b>+2 au maximum</b>.</p><div id="aideCamps"></div><p>Liens à effet : <b>Amour de Yamcha</b> et <b>Serviteur</b> (Yamcha protège Bulma, Whis protège Beerus), <b>Père spirituel</b>, <b>Maître sorcier</b>, <b>Amis d'enfance</b>, <b>Universe 6</b>, <b>Couple</b>, <b>Duel</b> et <b>Vengeance</b>. Rivaux : Gohan / Cell, Goku / Freezer, Vegeta / Freezer, Goku / Jiren, Goku / Hit, Gohan / Buu.</p></div></details>
-<details class="aide"><summary>Capacités sur les cartes</summary><div class="aide-corps"><p>Les icônes en bas de la carte indiquent ses capacités. Le chiffre à côté d'une icône est sa valeur. Touche longuement une carte pour lire le détail.</p><div id="aideCaps"></div></div></details>
-<details class="aide"><summary>Pourquoi une icône est grisée ?</summary><div class="aide-corps"><p>Les icônes de bonus sous une carte montrent les bonus de <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg> que cette carte peut recevoir :</p><ul><li><b>En couleur</b> : le bonus est <b>actif</b> maintenant.</li><li><b>Grisée</b> : le bonus est <b>possible</b>, mais pas actif. Il dépend de ce qui est sur ton plateau.</li></ul><p>Exemple : Trunks est grisé pour « Allié » tant qu'aucun allié n'est posé à côté de lui.</p></div></details>
-<details class="aide"><summary>Bonus de <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></summary><div class="aide-corps"><p>La <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg> affichée peut dépasser la valeur de base. Chaque carte affiche son <b>camp</b> (étiquette colorée sous le nom). Touche une carte longuement pour voir le détail de ses bonus.</p><div class="leg"><svg viewBox="0 0 24 24"><path d="M5 13l7-6 7 6M5 19l7-6 7 6" stroke="#1e5fb8" stroke-width="2.5" fill="none"/></svg><span><b>Soutien</b> : tes autres combattants gagnent +1 <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>.</span></div>
-<div class="leg"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5" fill="#6a2c91"/><circle cx="16" cy="12" r="4.5" fill="#6a2c91"/></svg><span><b>Tempérament de camp</b> : deux cartes du même camp sur ton plateau donnent +1 <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg> à chacune. Camps : Saiyan, Terrien, Namek, Démon, Dieu.</span></div>
-<div class="leg"><svg viewBox="0 0 24 24"><polygon points="12,2 17,11 14,11 19,22 5,9 10,9 7,2" fill="#d7261e"/></svg><span><b>Saiyan enragé</b> : un Saiyan gagne +1 <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg> si ton total est inférieur à celui de l'adversaire (les bonus Enragé et Survie ne comptent pas dans ce total).</span></div>
-<div class="leg"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="#2e9e44" stroke-width="2.5"/><circle cx="16" cy="12" r="4" fill="none" stroke="#2e9e44" stroke-width="2.5"/></svg><span><b>Allié à côté</b> : +1 <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg> si un allié est sur ton plateau (Goku + Vegeta, Gohan + Piccolo, Krillin + Tenshinhan, Trunks + Goku ou Vegeta, Gohan + Trunks). Les liens spéciaux <b>Touche pas à ma Bulma !</b> (Vegeta + Bulma) et <b>Père fils</b> (Goku adulte + Gohan ou Goten, Vegeta + Trunks) donnent +2 ATT à chacun pendant deux tours.</span></div>
-<div class="leg"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z" fill="#1f6e8c"/></svg><span><b>Survie de l'univers</b> : si ton total est inférieur à celui de l'adversaire (les bonus Enragé et Survie ne comptent pas dans ce total), +1 ATT à chaque combattant de ce camp.</span></div>
-<div class="leg"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#b3261e" stroke-width="3"/></svg><span><b>Rival en face</b> : +1 <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg> si un rival est en face (Gohan face à Cell, Goku ou Vegeta face à Freezer).</span></div>
-<div class="leg"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="#2e9e44" opacity=".75"/></svg><span><b>Namek</b> (Piccolo) : en début de ton tour, tes combattants blessés se soignent de 1 dégât.</span></div>
-</div></details>
-<details class="aide"><summary>Évolution</summary><div class="aide-corps"><p>Une évolution (par exemple Goku → Goku Super Saiyan) se pose <b>directement sur le combattant qu'elle remplace</b>. Tu ne paies que la <b>différence de Ki</b> entre les deux formes. Elle soigne aussi entièrement le combattant remplacé. Les cartes d'évolution portent le badge violet <b>ÉVO</b>.</p></div></details>
-<h3 class="regle-groupe">Interface et progression</h3>
-<details class="aide"><summary>Commandes</summary><div class="aide-corps"><ul><li><b>Lire une carte</b> : touche-la longuement. Tu vois sa <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>, son coût, ses capacités et ses bonus actifs.</li><li><b>Agrandir la main</b> : glisse la poignée (la petite barre en haut de la main) vers le haut. Vers le bas, elle se réduit.</li><li><b>Boule de Dragon</b> : collection et succès.</li><li><b>Annuler le coup</b> : pendant un choix de cible, annule la carte posée.</li></ul></div></details>
-<details class="aide"><summary>Collection et deck</summary><div class="aide-corps"><p>La <b>collection</b> est l'ensemble des cartes que tu possèdes. Au départ, tu as les cartes simples. Tu en gagnes <b>2 nouvelles</b> après chaque adversaire battu en mode Tournoi.</p><p>Ouvre-la avec la <b>boule de Dragon</b>, puis « Collection et deck » :</p><ul><li>Les cartes <b>en couleur</b> sont possédées. Les cartes <b>grisées</b> ne le sont pas encore.</li><li>Touche une carte possédée pour l'ajouter au <b>deck</b>, ou la retirer. Le deck fait <b>20 cartes au maximum</b>.</li><li><b>Enregistrer le deck</b> le garde pour les prochaines parties. <b>Réinitialiser</b> supprime ton deck : à chaque partie, 20 cartes sont alors tirées <b>au hasard dans toute ta collection</b>, évolutions comprises.</li></ul></div></details>
-<details class="aide"><summary>Succès et rangs</summary><div class="aide-corps"><p>Ouvre-les avec la <b>boule de Dragon</b>, puis « Succès et rangs ».</p><p><b>Rangs</b> : ils dépendent du nombre de <b>victoires</b> (parties gagnées) : Terrien dès le début, Super Saiyan à 5 victoires, Dieu à 15.</p><p><b>Série</b> : le nombre de victoires consécutives. La meilleure série est gardée.</p><p><b>Succès</b> :</p><ul><li><b>Kaio-ken</b> : gagner une manche avec 1 <svg class="att-ico" viewBox="0 0 24 24" aria-hidden="true" role="img" aria-label="ATT"><path fill="currentColor" d="M9 5.5h7.5a2.2 2.2 0 0 1 2.2 2.2v4.2a2 2 0 0 1-.4 1.2l-1.3 1.8c-.6.8-1.5 1.3-2.5 1.3H12c-1.6 0-2.9-.9-3.6-2.3L6.9 11a1.6 1.6 0 0 1 .9-2.1L9 8.5z"/><path d="M9.2 9.6v-1.7M12 9.6v-2.1M14.6 9.6v-1.9" stroke="#15142A" stroke-width=".7" stroke-linecap="round"/><path d="M2 9.5h3M1.5 12.5h3.5M2.5 15.5h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg> d'écart.</li><li><b>Esprit d'équipe</b> : poser 3 cartes avec Soutien dans une même manche.</li></ul></div></details><button class="primary" id="btnTutoRevoir" type="button">Revoir le tutoriel</button>
+<div class="over hidden" id="rulesModal"><div class="box rules-box">
+<div class="rg-haut"><div class="rg-tete"><h2>Règles et aide</h2><button type="button" class="rg-x" id="btnRulesX" aria-label="Fermer">✕</button></div>
+<input type="search" id="rgRecherche" class="rg-recherche" placeholder="Rechercher : esquive, Goku, Ki…" autocomplete="off">
+<nav class="rg-onglets" role="tablist"><button type="button" data-onglet="bases" class="actif">Bases</button><button type="button" data-onglet="combat">Combat</button><button type="button" data-onglet="cartes">Cartes</button><button type="button" data-onglet="progression">Progression</button></nav></div>
+<p class="rg-vide" id="rgVide" hidden>Aucun résultat.</p>
+
+<section class="rg-panneau actif" data-panneau="bases">
+<div class="rg-essentiel"><h3>L'essentiel en 30 secondes</h3><ol>
+<li><span class="rg-num">1</span><span class="rg-pic">🃏</span><span><b>Pose des combattants</b> de ta main sur ton plateau, un par tour.</span></li>
+<li><span class="rg-num">2</span><span class="rg-pic rg-ki">Ki</span><span><b>Paie leur coût en Ki</b>. Tu gagnes du Ki à chaque tour, ou en <b>chargeant</b> (+2).</span></li>
+<li><span class="rg-num">3</span><span class="rg-pic rg-att"><i data-ico="att"></i></span><span>À la fin de la manche, <b>le plus grand total d'ATT gagne</b>. Les rayons font baisser l'ATT adverse.</span></li>
+<li><span class="rg-num">4</span><span class="rg-pic">🏆</span><span><b>Gagne 2 manches</b> sur 3 pour remporter la partie.</span></li>
+</ol><p class="rg-astuce">Astuce : reste appuyé sur une carte pour tout savoir sur elle.</p></div>
+
+<details class="aide"><summary>Le but</summary><div class="aide-corps"><p>Gagne <b>2 manches sur 3</b>. La partie s'arrête dès qu'un joueur a gagné 2 manches, ou après 3 manches. Si les deux joueurs ont autant de manches à la fin, la partie est nulle.</p><p>Une manche se termine quand <b>les deux plateaux sont pleins</b>, ou quand <b>plus personne ne peut agir</b>.</p></div></details>
+
+<details class="aide"><summary>Mise en place</summary><div class="aide-corps"><ul><li>Chaque joueur a <b>5 cartes</b> en main.</li><li>Ton plateau a <b>3 emplacements en Facile</b>, <b>6 sinon</b>.</li><li><b>Ki de départ</b> : <span class="rg-k">2</span> à la manche 1, <span class="rg-k">4</span> à la manche 2, <span class="rg-k">6</span> à la manche 3 (la puissance monte, comme les sagas).</li><li><b>Sursaut du héros</b> : le perdant d'une manche gagne +1 Ki et commence la suivante.</li></ul></div></details>
+
+<details class="aide" open><summary>Ton tour</summary><div class="aide-corps"><p>Au début de ton tour : <b><span class="rg-k">+1 Ki</span></b> (12 maximum) et <b>tu pioches une carte</b>. Le Ki non dépensé est gardé.</p><p>Puis <b>une seule action</b> :</p><ul class="rg-actions">
+<li><b class="rg-moi">Jouer une carte</b> : touche-la dans ta main. Elle paie son coût et se pose seule sur un emplacement libre.</li>
+<li><b class="rg-moi">Charger</b> : <span class="rg-k">+2 Ki</span> au lieu de jouer. Sert aussi à passer. Pas deux charges de suite, sauf si tu ne peux rien jouer.</li>
+<li><b class="rg-moi">Fusion</b> : la carte du résultat en main et les deux combattants sur ton plateau (voir l'onglet Cartes).</li>
+<li><b class="rg-moi">Genkidama</b> (une fois par partie) : à <span class="rg-k">12 Ki</span>, lance-la. Elle part au début de ton prochain tour : <b>6 dégâts</b> à chaque combattant ennemi, puis ton Ki retombe à 0. L'adversaire l'annule en payant 12 Ki, ou en mettant KO un de tes combattants.</li></ul>
+<p>Si tu ne peux rien faire, ton tour est <b>sauté</b>.</p></div></details>
+
+<details class="aide"><summary>Mulligan</summary><div class="aide-corps"><p>Au tout premier tour de la partie, tu peux échanger <b>une</b> carte de ta main : bouton <b>Mulligan</b>, puis la carte à changer.</p></div></details>
+
+<details class="aide"><summary>Pourquoi une carte est grisée ?</summary><div class="aide-corps"><p>Une carte grisée ne peut pas être jouée maintenant. Une carte <b class="rg-ok">contour vert</b> est jouable.</p><ul><li><b>Pas assez de Ki</b> : charge pour t'en rapprocher.</li><li><b>Plateau plein</b> : attends qu'un combattant soit mis KO.</li><li><b>Évolution</b> : elle se pose seulement sur le combattant qu'elle fait évoluer.</li><li><b>Carte de fusion</b> (Gogeta blue, Vegetto, Gotenks, Kefla) : seulement par fusion.</li><li><b>Vegeta Majin</b> : seulement si Babidi est sur ton plateau.</li><li><b>Pas ton tour</b> : pendant le tour adverse, ta main est voilée.</li></ul></div></details>
+</section>
+
+<section class="rg-panneau" data-panneau="combat">
+<details class="aide" open><summary>L'ATT et la manche</summary><div class="aide-corps"><p><i data-ico="att"></i> <b>ATT</b> = la force d'un combattant. À la fin de la manche, on additionne l'ATT de tous tes combattants : <b>le plus grand total gagne</b>. Égalité : personne ne gagne.</p><p>La barre <span class="rg-barre"><i></i></span> sous le score montre qui mène.</p></div></details>
+
+<details class="aide"><summary>Rayons, dégâts et KO</summary><div class="aide-corps"><ul><li><b>Rayon d'énergie</b> : quand tu poses une carte à rayon, tu choisis un combattant ennemi. Il perd autant d'ATT que la valeur du rayon. Le rayon n'est tiré <b>qu'une fois</b>, à la pose.</li><li><b>KO</b> : un combattant à 0 ATT ou moins part à la défausse (sauf Régénération). Les dégâts durent jusqu'à la fin de la manche.</li><li><b>Ki de combat</b> : chaque fois qu'un de <b>tes</b> combattants est mis KO, tu gagnes <span class="rg-k">+1 Ki</span>.</li><li><b>Esquive</b> : certains combattants ont une chance d'éviter un coup (40 % maximum, +10 % pour l'Univers 6). Jamais deux esquives de suite. Les attaques perçantes ne s'esquivent pas.</li><li><b>Divins</b> (Beerus, Whis) : insensibles aux rayons, sauf ceux d'un Dieu.</li></ul></div></details>
+
+<details class="aide"><summary>Bonus de rayon</summary><div class="aide-corps"><p>Certains rayons font plus mal selon le lore. <b>Un seul bonus par tir</b>, +2 au maximum.</p><div id="rgBonusRayon"></div></div></details>
+
+<details class="aide"><summary>Bonus d'ATT</summary><div class="aide-corps"><p>L'ATT affichée peut dépasser la valeur de base. Sous chaque carte, les icônes de bonus sont <b>en couleur si actives</b>, <b>grisées si seulement possibles</b>.</p><div id="rgBonusAtt"></div></div></details>
+</section>
+
+<section class="rg-panneau" data-panneau="cartes">
+<details class="aide" open><summary>Lire une carte</summary><div class="aide-corps"><div class="rg-exemple"><div id="rgCarteEx"></div><ol class="rg-legende"><li><b>Nom</b> du combattant</li><li><b>Camps</b> : une carte peut en avoir plusieurs</li><li><b>ATT</b> : sa force</li><li><b>Ki</b> : son coût</li><li><b>Capacités</b> : icône + valeur</li><li><b>Bonus</b> : en couleur = actif</li></ol></div><p>Le badge violet <b>ÉVO</b> marque une évolution, <b>FUSION</b> une carte de fusion. Reste appuyé sur une carte de ta main : tu vois aussi l'ATT qu'elle aurait si tu la jouais.</p></div></details>
+
+<details class="aide"><summary>Les camps</summary><div class="aide-corps"><p><b>Tempérament</b> : un combattant gagne <b>+1 ATT par camp qu'il partage</b> avec un autre de tes combattants (<b>+2 au maximum</b>).</p><div id="aideCamps"></div></div></details>
+
+<details class="aide"><summary>Les liens (câbles d'énergie)</summary><div class="aide-corps"><p>Un câble lumineux relie deux de tes cartes liées. Sa couleur indique le type de lien.</p><div id="rgLiens"></div></div></details>
+
+<details class="aide"><summary>Capacités</summary><div class="aide-corps"><p>Le chiffre à côté d'une icône est sa valeur.</p><div id="aideCaps"></div></div></details>
+
+<details class="aide"><summary>Évolution et fusion</summary><div class="aide-corps"><p><b>Évolution</b> (ex. Goku → Goku Super Saiyan) : se pose <b>sur</b> le combattant qu'elle remplace. Tu ne paies que la <b>différence de Ki</b>, et le combattant est entièrement soigné.</p><p><b>Fusion</b> : la carte du résultat en main, les deux combattants sur ton plateau.</p><div id="rgFusions"></div></div></details>
+</section>
+
+<section class="rg-panneau" data-panneau="progression">
+<details class="aide" open><summary>Modes et niveaux</summary><div class="aide-corps"><ul><li><b>Rapide</b> : une partie contre l'ordinateur.</li><li><b>Tournoi</b> : 8 adversaires à la suite (Hawkeye, Iron Man, Thor, Spider-Man, Hulk, Captain America, Doctor Strange, Wanda). Une défaite te ramène au premier. Une partie nulle fait rejouer le même adversaire.</li><li><b>Défi du jour</b> : une règle spéciale change chaque jour (Ki de départ à 4, Ki par tour à 3, pas de rayon, ou Ki max à 6).</li></ul><p><b>Niveau</b> : Facile (3 emplacements, ordinateur plus hasardeux), Normal (6 emplacements), Difficile (6 emplacements, ordinateur qui évalue chaque coup). Il s'applique à la partie suivante.</p></div></details>
+
+<details class="aide"><summary>Gagner des cartes (Tournoi)</summary><div class="aide-corps"><ul><li>Chaque adversaire battu te donne <b>2 nouvelles cartes</b>, tirées d'abord parmi ses combattants que tu n'as pas.</li><li>Si tu les as tous, elles sont tirées parmi toutes celles qui te manquent (les faibles ATT plus souvent).</li><li>Après le dernier adversaire, le tournoi est gagné et repart du premier.</li><li>Mettre un combattant KO ne rapporte pas de carte.</li></ul></div></details>
+
+<details class="aide"><summary>Collection et deck</summary><div class="aide-corps"><p>Ouvre la <b>boule de Dragon</b>, puis « Collection et deck ».</p><ul><li>Cartes en couleur : possédées. Grisées : pas encore.</li><li>Touche une carte possédée pour l'ajouter au deck ou la retirer (<b>20 cartes</b> maximum).</li><li><b>Enregistrer</b> garde ton deck. <b>Réinitialiser</b> le supprime : 20 cartes sont alors tirées au hasard dans ta collection à chaque partie.</li><li>Les cartes gagnées entrent dans ton deck automatiquement, sauf si tu as enregistré un deck.</li></ul></div></details>
+
+<details class="aide"><summary>Succès et rangs</summary><div class="aide-corps"><p>Boule de Dragon, puis « Succès et rangs ».</p><ul><li><b>Rangs</b> selon tes victoires : Terrien au début, Super Saiyan à 5, Dieu à 15.</li><li><b>Série</b> : victoires consécutives ; la meilleure est gardée.</li><li><b>Kaio-ken</b> : gagner une manche avec 1 ATT d'écart.</li><li><b>Esprit d'équipe</b> : poser 3 cartes avec Soutien dans une même manche.</li></ul></div></details>
+
+<details class="aide"><summary>Commandes</summary><div class="aide-corps"><ul><li><b>Lire une carte</b> : reste appuyé dessus.</li><li><b>Agrandir la main</b> : glisse la poignée vers le haut (vers le bas pour réduire).</li><li><b>Passer la pause</b> après le coup adverse : touche l'écran.</li><li><b>Annuler le coup</b> : pendant un choix de cible, annule la carte posée.</li></ul></div></details>
+<button class="primary" id="btnTutoRevoir" type="button">Revoir le tutoriel</button>
+</section>
 <button class="primary" id="btnRulesClose" type="button">Fermer</button></div></div>
 <div class="over hidden" id="bouleModal"><div class="box"><h2 style="margin-top:0">Collection et succès</h2><div class="actions"><button class="primary" id="btnColl" type="button">Collection et deck</button><button class="primary" id="btnSucc" type="button">Succès et rangs</button></div><button id="btnBouleClose" type="button">Fermer</button></div></div>
 <div class="over hidden" id="tutoModal"><div class="box"><h2 id="tutoTitre" style="margin-top:0"></h2><p id="tutoTxt"></p><button class="primary" id="tutoBtn" type="button">Suivant</button></div></div>
@@ -2982,11 +3074,95 @@ function sfx(f1 = 660, f2 = 990, type = 'triangle'){
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 let installPrompt = null;
 // Version de test : pas de service worker (la version principale garde le sien)
-(function aideLore(){
-  const zc = document.getElementById('aideCaps');
-  if (zc) zc.innerHTML = Object.keys(CAP_TXT).filter(k => ICONS[k] && CARDS.some(c => c.a.some(x => x[0] === k))).map(k => { const t = CAP_TXT[k], i = t.indexOf(' : '); return `<div class="leg">${ICONS[k]}<span>${i > 0 ? `<b>${esc(t.slice(0, i))}</b> : ${esc(t.slice(i + 3))}` : esc(t)}</span></div>`; }).join('');
-  const zk = document.getElementById('aideCamps');
-  if (zk) zk.innerHTML = '<ul>' + ORDRE_CAMPS.map(k => { const t = (CAMP_TXT[k] || '').split(' Tempérament : ')[0], i = t.indexOf(' : '); return `<li><b>${esc(t.slice(0, i))}</b> : ${esc(t.slice(i + 3))} <i>(${CAMPS[k].join(', ')})</i></li>`; }).join('') + '</ul>';
+// Règles : contenus générés depuis les données du jeu (toujours à jour), onglets et recherche
+(function construireRegles(){
+  const box = document.querySelector('#rulesModal .rules-box');
+  if (!box) return;
+  box.querySelectorAll('[data-ico="att"]').forEach(e => { e.outerHTML = ATT_ICO; });
+  const titreDesc = t => { const i = t.indexOf(' : '); return i > 0 ? `<b>${esc(t.slice(0, i))}</b> : ${esc(t.slice(i + 3))}` : esc(t); };
+  // Exemple de carte annotée
+  const ex = $('rgCarteEx'); if (ex && ID['Piccolo'] !== undefined) ex.innerHTML = cardHTML(ID['Piccolo'], { bonus: ['camp'] });
+  // Capacités, rangées par famille, avec les cartes qui les ont
+  const FAMILLES_CAP = [
+    ['Attaque', ['rayon', 'double', 'percant', 'onde', 'explosion', 'finalexp', 'epee', 'hakai', 'bonbon', 'petrif', 'mafuba', 'contre', 'taiyoken']],
+    ['Défense', ['esquive', 'barriere', 'immortel', 'solitaire', 'divin', 'regen', 'leurre', 'ultraego', 'senzu']],
+    ['Ki et soutien', ['ki', 'absorbKi', 'soutien', 'sorcier', 'scouter', 'copie', 'retour']],
+    ['Puissance et transformation', ['furie', 'absorb', 'ozaru', 'legendaire', 'cellabs', 'absorbAllie', 'temps']]
+  ];
+  const porteurs = k => CARDS.filter(c => c.a.some(x => x[0] === k)).map(c => c.n);
+  const deja = new Set();
+  const zc = $('aideCaps');
+  if (zc) zc.innerHTML = FAMILLES_CAP.map(([titre, cles]) => {
+    const items = cles.filter(k => CAP_TXT[k] && ICONS[k] && porteurs(k).length && !deja.has(k)).map(k => {
+      deja.add(k);
+      const qui = porteurs(k);
+      return `<div class="leg">${ICONS[k]}<span>${titreDesc(CAP_TXT[k])}<small class="rg-qui">${qui.length > 4 ? qui.length + ' cartes' : esc(qui.join(', '))}</small></span></div>`;
+    }).join('');
+    return items ? `<h4 class="rg-fam">${titre}</h4>${items}` : '';
+  }).join('');
+  // Camps : chip coloré, effet, membres
+  const zk = $('aideCamps');
+  if (zk) zk.innerHTML = ORDRE_CAMPS.map(k => {
+    const t = (CAMP_TXT[k] || '').split(' Tempérament : ')[0], i = t.indexOf(' : ');
+    return `<div class="rg-camp"><span class="camp-chip c-${k}">${CAMP_LABEL[k]}</span><span>${esc(t.slice(i + 3))}<small class="rg-qui">${esc(CAMPS[k].join(', '))}</small></span></div>`;
+  }).join('');
+  // Liens, avec la couleur de leur câble
+  const nomsEffets = LIENS_EFFETS.map(l => l.nom);
+  const cable = c => `<svg class="rg-cable" viewBox="0 0 44 14"><path d="M3 11 Q22 -3 41 11" stroke="${c}" stroke-width="7" opacity=".35" fill="none" stroke-linecap="round"/><path d="M3 11 Q22 -3 41 11" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="22" cy="4" r="3" fill="#fff" stroke="${c}" stroke-width="1.5"/></svg>`;
+  const lien = (coul, titre, txt) => `<div class="rg-lien">${coul ? cable(coul) : '<span class="rg-cable rg-sans">—</span>'}<span><b>${esc(titre)}</b> : ${txt}</span></div>`;
+  const zl = $('rgLiens');
+  if (zl) zl.innerHTML =
+    `<h4 class="rg-fam">Tempérament (couleur du camp)</h4><div class="rg-nuancier">${ORDRE_CAMPS.map(k => `<span>${cable(couleurLien('camp', k))}${CAMP_LABEL[k]}</span>`).join('')}</div>`
+    + '<h4 class="rg-fam">Bonus d\'ATT</h4>'
+    + lien(couleurLien('allie'), 'Alliés', '+1 ATT (Goku + Vegeta, Gohan + Piccolo, Krillin + Tenshinhan, Trunks + Goku ou Vegeta, Gohan + Trunks).')
+    + lien(couleurLien('bulma'), 'Touche pas à ma Bulma !', 'Vegeta + Bulma : +2 ATT chacun pendant deux tours.')
+    + lien(couleurLien('pere-fils-goku'), 'Père fils', 'Goku adulte + Gohan ou Goten, Vegeta + Trunks : +2 ATT chacun pendant deux tours.')
+    + lien(null, 'Rivaux (pas de câble)', '+1 ATT si un rival est en face : Gohan / Cell, Goku ou Vegeta / Freezer, Goku / Jiren, Goku / Hit, Gohan / Buu.')
+    + '<h4 class="rg-fam">Liens à effet</h4>'
+    + LIENS_INFO.filter(l => nomsEffets.includes(l.nom)).map(l => {
+        const e = LIENS_EFFETS.find(x => x.nom === l.nom);
+        return lien(couleurLien(e.key), l.nom, `${esc(l.texte)}<small class="rg-qui">${esc([...new Set(l.cartes.map(n => n.replace(/ (Super Saiyan.*|Ultra Instinct|enfant)$/, '')))].join(' + '))}</small>`);
+      }).join('');
+  const zr = $('rgBonusRayon');
+  if (zr) zr.innerHTML = LIENS_INFO.filter(l => !nomsEffets.includes(l.nom)).map(l => `<div class="leg"><span class="rg-ray">+</span><span><b>${esc(l.nom)}</b> : ${esc(l.texte)}</span></div>`).join('');
+  const zb = $('rgBonusAtt');
+  if (zb) zb.innerHTML = Object.keys(BONUS_INFO).map(k => `<div class="leg">${BONUS_INFO[k].svg}<span>${titreDesc(BONUS_INFO[k].titre)}</span></div>`).join('');
+  const zf = $('rgFusions');
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  if (zf) zf.innerHTML = '<ul>' + FUSIONS.map(fu => {
+    const tps = (CARDS[ID[fu.res]].a.find(x => x[0] === 'temps') || [])[1];
+    return `<li><b>${cap(fu.a)} + ${cap(fu.b)}</b> → ${esc(fu.nom)} (<span class="rg-k">${fu.ki} Ki</span>${tps ? `, ${tps} tours` : ', permanent'})</li>`;
+  }).join('') + '<li>Goku Black et Goku enfant ne fusionnent pas.</li></ul>';
+  // Onglets
+  const onglets = box.querySelectorAll('.rg-onglets button'), panneaux = box.querySelectorAll('.rg-panneau');
+  const montrer = nom => {
+    onglets.forEach(b => b.classList.toggle('actif', b.dataset.onglet === nom));
+    panneaux.forEach(p => p.classList.toggle('actif', p.dataset.panneau === nom));
+    box.scrollTop = 0;
+  };
+  onglets.forEach(b => b.onclick = () => { $('rgRecherche').value = ''; chercher(''); montrer(b.dataset.onglet); });
+  // Recherche : filtre les sections et, dedans, les lignes qui correspondent
+  const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const sections = [...box.querySelectorAll('.rg-panneau details')];
+  const ouvertes = new Map(sections.map(d => [d, d.open]));
+  function chercher(q){
+    q = norm(q.trim());
+    box.classList.toggle('rg-cherche', !!q);
+    let n = 0;
+    sections.forEach(d => {
+      const lignes = d.querySelectorAll('.aide-corps li, .aide-corps .leg, .aide-corps .rg-lien, .aide-corps .rg-camp');
+      lignes.forEach(l => { l.hidden = false; });
+      d.querySelectorAll('.rg-fam, .rg-nuancier').forEach(h => { h.hidden = false; });
+      if (!q){ d.hidden = false; d.open = ouvertes.get(d); return; }
+      const titreOk = norm(d.querySelector('summary').textContent).includes(q);
+      const ok = titreOk || norm(d.textContent).includes(q);
+      d.hidden = !ok; d.open = ok;
+      if (ok){ n++; if (!titreOk){ lignes.forEach(l => { l.hidden = !norm(l.textContent).includes(q); }); d.querySelectorAll('.rg-fam, .rg-nuancier').forEach(h => { h.hidden = true; }); } }
+    });
+    $('rgVide').hidden = !q || n > 0;
+  }
+  $('rgRecherche').addEventListener('input', e => chercher(e.target.value));
+  $('btnRulesX').onclick = () => fermerModal('rulesModal');
 })();
 $('btnAddHome').hidden = isStandalone;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
