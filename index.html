@@ -169,7 +169,51 @@ header.top button{padding:6px 10px;font-size:13px;white-space:nowrap}
 #zoomCarte .zcap{font-size:14px}
 #zoomCarte .zliens{font-size:13px;margin-top:6px}
 #zoomCarte .zneed{font-size:13px;color:#7a4a00;background:#fff3d6;border-radius:8px;padding:6px 8px;margin:6px 0}
-#zoomImg{width:150px;max-width:40vw;height:auto;border-radius:10px;display:block;margin:0 auto 8px}
+#zoomImg{width:104px;flex:none;height:auto;border-radius:10px;display:block;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+/* Fiche de carte : en-tête image + nom + chiffres clés, puis sections alignées à gauche */
+#zoomCarte .box{text-align:left}
+.zf-tete{display:flex;gap:12px;align-items:flex-start}
+.zf-id{flex:1;min-width:0}
+#zoomCarte .zf-id h2{margin:0 0 6px;font-size:20px;line-height:1.15}
+.zf-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.zf-chips .camp-chip{font-size:12px;padding:2px 8px;margin:0;border:0;color:#fff}
+.zf-badge{font-size:11px;font-weight:bold;padding:2px 7px;border-radius:6px;background:#6a2c91;color:#fff}
+.zf-badge.fus{background:#c07a00}
+.zf-stats{display:flex;gap:8px}
+.zk.zf-tuile{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 4px 4px;border-radius:10px;border:2px solid;line-height:1.05}
+.zf-tuile b{font-size:28px;font-weight:900}
+.zf-tuile small{font-size:11px;font-weight:bold;opacity:.85}
+.zf-tuile.att{color:#d7261e;background:rgba(215,38,30,.08)}
+.zf-tuile.att .att-ico{width:20px;height:20px}
+.zf-tuile.ki{color:#c77700;background:rgba(255,193,7,.12)}
+.zf-tuile.ki i{font-style:normal;font-weight:900;font-size:13px;line-height:20px}
+#zoomCarte .zexpl{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:13px;text-align:left}
+#zoomCarte .zexpl p{margin:0 0 4px}
+.zf-si{margin:12px 0 0;padding:8px 10px;border-radius:10px;background:rgba(46,125,50,.12);color:var(--ok);font-size:14px}
+.zf-note{margin:8px 0 0;padding:7px 10px;border-radius:10px;background:#fff3d6;color:#7a4a00;font-size:13px}
+.zf-sec{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.zf-cap{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px}
+.zf-ico{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.zf-ico svg{width:22px;height:22px}
+.zf-cap b{font-size:15px}
+.zf-val{display:inline-block;margin-left:6px;padding:0 7px;border-radius:8px;background:var(--text);color:var(--surface);font-weight:bold;font-size:13px;vertical-align:1px}
+.zf-cap p,.zf-camp p{margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
+.zf-camp{display:flex;gap:8px;align-items:flex-start;margin:0 0 6px}
+.zf-camp .camp-chip{flex:none;font-size:11px;padding:2px 7px;margin:1px 0 0;color:#fff;min-width:58px;text-align:center}
+.zf-camp p{margin:0}
+.zf-petit{font-size:12px;color:var(--muted);margin:2px 0 0}
+.zf-rien{font-size:13px;color:var(--muted);margin:0}
+.zf-bons{display:flex;flex-direction:column;gap:5px}
+.zf-bon{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--c);padding:4px 8px;border-radius:8px;background:color-mix(in srgb,var(--c) 12%,transparent)}
+.zf-bon svg{width:18px;height:18px;flex:none}
+.zf-liens{margin:0;padding:0;border:0;background:none}
+.zf-liens summary{list-style:none;cursor:pointer;padding:0;margin:0}
+.zf-liens summary::-webkit-details-marker{display:none}
+.zf-liens summary h3::after{content:' ▸';font-size:12px}
+.zf-liens[open] summary h3::after{content:' ▾'}
+.zf-lien{border-left:4px solid var(--c);padding:3px 0 3px 8px;margin:0 0 6px;font-size:13px;line-height:1.4}
+.zf-lien b{display:block;font-size:13px}
+#zoomCarte .insp-hint{text-align:center;margin-top:12px}
 .insp-hint{font-size:12px;color:var(--muted)}
 #inspect .box.large{max-width:420px;max-height:90vh;overflow:auto}
 .inspcartes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
@@ -502,7 +546,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <div class="over hidden" id="over"><div class="box"><h2 id="overTitle" style="margin-top:0"></h2><p id="overText"></p><div id="overSummary" hidden></div><button class="primary" id="btnOver"></button><button id="btnStay" type="button" hidden>Continuer</button></div></div>
 <div class="over hidden" id="journalModal"><div class="box"><h2 id="journalTitre" style="margin-top:0">Journal de la partie</h2><ol class="journal-liste" id="journalListe"></ol><button class="primary" id="btnJournalClose" type="button">Fermer</button></div></div>
 <div class="over hidden" id="inspect"><div class="box"><img id="inspImg" alt=""><h2 id="inspName" style="margin:0"></h2><p id="inspTxt"></p><div id="inspCartes" class="inspcartes" hidden></div><p class="insp-hint">Touchez pour fermer</p></div></div>
-<div class="over hidden" id="zoomCarte"><div class="box"><img id="zoomImg" alt=""><h2 id="zoomName" style="margin:0"></h2><div id="zoomTxt"></div><p id="zoomExpl" class="zexpl">Touche une caractéristique pour l'expliquer.</p><p class="insp-hint">Touchez pour fermer</p></div></div>
+<div class="over hidden" id="zoomCarte"><div class="box"><div class="zf-tete"><img id="zoomImg" alt=""><div class="zf-id"><h2 id="zoomName"></h2><div id="zoomChips" class="zf-chips"></div><div id="zoomStats" class="zf-stats"></div></div></div><p id="zoomExpl" class="zexpl" hidden></p><div id="zoomTxt"></div><p class="insp-hint">Touche pour fermer</p></div></div>
 <div class="over hidden" id="rulesModal"><div class="box rules-box">
 <div class="rg-haut"><div class="rg-tete"><h2>Règles et aide</h2><button type="button" class="rg-x" id="btnRulesX" aria-label="Fermer">✕</button></div>
 <input type="search" id="rgRecherche" class="rg-recherche" placeholder="Rechercher : esquive, Goku, Ki…" autocomplete="off">
@@ -1868,21 +1912,56 @@ function explique(ex){
 }
 function zoomCarte(id, attVal, bonusActuels, apercuTxt){
   const c = CARDS[id];
-  const v = (attVal === undefined || attVal === null || attVal === '') ? c.p : attVal;
-  const bons = (bonusActuels || []).filter(b => BONUS_INFO[b]).map(b => `<span style="color:${BONUS_COULEUR[b] || '#222'};font-weight:600">${esc(BONUS_INFO[b].titre)}</span>`);
-  const camp = campsId(id).map(k => `<span class="zk camp-chip c-${k}" data-ex="camp:${k}">Camp ${CAMP_LABEL[k]}</span>`).join(' ');
-  const evo = c.e >= 0 ? `<span class="zk" data-ex="evo">Évolution de ${esc(CARDS[c.e].n)}</span>${c.n === 'Vegeta Majin' ? ' <span class="zk">Nécessite Babidi sur ton plateau.</span>' : ''}` : (FUSION_RES.includes(c.n) ? '<span class="zk">Carte de fusion : se pose seulement par fusion.</span>' : '');
-  const caps = c.a.map(([k, v]) => `<div class="zcap"><span class="zk" data-ex="cap:${k}:${v}">${ICONS[k]}${v && k !== 'esquive' ? v : ''}</span><b>${NAMES[k]}</b></div>`).join('') || '<span>Aucune capacité</span>';
+  const v = (attVal === undefined || attVal === null || attVal === '') ? c.p : +attVal;
+  // En-tête : nom, camps et badge, puis les deux chiffres clés en grand
   $('zoomImg').src = c.img; $('zoomImg').alt = c.n;
   $('zoomName').textContent = c.n;
-  $('zoomTxt').innerHTML = `${apercuTxt ? `<div class="zcalc"><b>Si jouée :</b> ${esc(apercuTxt)}</div>` : ''}${CONDITION_TXT[c.n] ? `<p class="zneed">${esc(CONDITION_TXT[c.n])}</p>` : ''}<div class="zstats"><span class="zk" data-ex="att:${c.p}:${v}"><b>ATT</b> ${v}</span><span class="zk" data-ex="ki"><b>Ki</b> ${c.k}</span>${camp}${evo}</div><div class="zsec"><b>Capacités</b></div><div class="zcaps">${caps}</div>${lienInfosCarte(id)}${bons.length ? `<div class="zbon"><b>Bonus actifs :</b> ${bons.join(' ; ')}</div>` : ''}`;
-  $('zoomExpl').textContent = "Touche une caractéristique pour l'expliquer.";
+  const badge = c.e >= 0 ? '<span class="zf-badge">ÉVO</span>' : (FUSION_RES.includes(c.n) ? '<span class="zf-badge fus">FUSION</span>' : '');
+  $('zoomChips').innerHTML = campsId(id).map(k => `<span class="zk camp-chip c-${k}" data-ex="camp:${k}">${CAMP_LABEL[k]}</span>`).join('') + badge;
+  const diff = v - c.p;
+  $('zoomStats').innerHTML = `<span class="zk zf-tuile att" data-ex="att:${c.p}:${v}">${ATT_ICO}<b>${v}</b><small>ATT${diff ? ` (base ${c.p})` : ''}</small></span>`
+    + `<span class="zk zf-tuile ki" data-ex="ki"><i>Ki</i><b>${c.k}</b><small>coût</small></span>`;
+  const blocs = [];
+  if (apercuTxt) blocs.push(`<div class="zf-si">Si tu la joues : <b>${esc(apercuTxt)}</b></div>`);
+  if (c.e >= 0) blocs.push(`<div class="zf-note">Évolution de <b>${esc(CARDS[c.e].n)}</b> : se pose sur lui, tu ne paies que la différence de Ki.</div>`);
+  if (CONDITION_TXT[c.n]) blocs.push(`<div class="zf-note">${esc(CONDITION_TXT[c.n])}</div>`);
+  // Capacités : explication visible tout de suite
+  const maj = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const caps = c.a.map(([k, val]) => {
+    const d = CAP_TXT[k] || '', i = d.indexOf(' : ');
+    const chiffre = val && k !== 'esquive' ? `<span class="zf-val">${val}</span>` : '';
+    return `<div class="zf-cap"><span class="zf-ico">${ICONS[k] || ''}</span><div><b>${esc(NAMES[k])}</b>${chiffre}<p>${esc(maj(i > 0 ? d.slice(i + 3) : d))}</p></div></div>`;
+  }).join('');
+  blocs.push(`<h3 class="zf-sec">Capacités</h3>${caps || '<p class="zf-rien">Aucune capacité.</p>'}`);
+  // Camps : leur effet en une ligne
+  const camps = campsId(id).map(k => {
+    const t = (CAMP_TXT[k] || '').split(' Tempérament : ')[0], i = t.indexOf(' : ');
+    return `<div class="zf-camp"><span class="camp-chip c-${k}">${CAMP_LABEL[k]}</span><p>${esc(maj(t.slice(i + 3)))}</p></div>`;
+  }).join('');
+  if (camps) blocs.push(`<h3 class="zf-sec">Camp${campsId(id).length > 1 ? 's' : ''}</h3>${camps}<p class="zf-petit">+ Tempérament : +1 ATT par camp partagé avec un autre de tes combattants (+2 max).</p>`);
+  // Bonus actifs : pastilles colorées
+  const bons = (bonusActuels || []).filter(b => BONUS_INFO[b]);
+  if (bons.length) blocs.push(`<h3 class="zf-sec">Bonus actifs</h3><div class="zf-bons">${bons.map(b => `<span class="zf-bon" style="--c:${BONUS_COULEUR[b] || '#555'}">${BONUS_INFO[b].svg}${esc(BONUS_INFO[b].titre)}</span>`).join('')}</div>`);
+  // Liens : repliés s'ils sont nombreux, barre de couleur selon le type
+  const effets = LIENS_EFFETS.map(l => l.nom);
+  const liens = LIENS_INFO.filter(l => l.cartes.includes(c.n));
+  if (liens.length){
+    const items = liens.map(l => {
+      const e = LIENS_EFFETS.find(x => x.nom === l.nom);
+      return `<div class="zf-lien" style="--c:${e ? couleurLien(e.key) : '#29a3f0'}"><b>${esc(l.nom)}</b> ${esc(l.texte)}</div>`;
+    }).join('');
+    blocs.push(`<details class="zf-liens"${liens.length <= 2 ? ' open' : ''}><summary><h3 class="zf-sec">Liens (${liens.length})</h3></summary>${items}</details>`);
+  }
+  $('zoomTxt').innerHTML = blocs.join('');
+  $('zoomExpl').hidden = true;
   $('zoomCarte').classList.remove('hidden');
 }
 $('zoomCarte').querySelector('.box').addEventListener('click', e => {
+  if (e.target.closest('summary')){ e.stopPropagation(); return; } // ouvrir/fermer les liens sans fermer la fiche
   const z = e.target.closest('.zk');
   if (!z) return;
   e.stopPropagation();
+  $('zoomExpl').hidden = false;
   explique(z.dataset.ex);
 });
 $('zoomCarte').onclick = e => { e.stopPropagation(); $('zoomCarte').classList.add('hidden'); render(); resumeAI(); };
