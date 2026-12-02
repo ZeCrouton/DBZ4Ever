@@ -2436,9 +2436,10 @@ function fusionner(p, opt){
   const me = P[p], f = opt.f, i = opt.i, j = opt.j;
   const a = me.slots[i], b = me.slots[j];
   me.ki -= f.ki;
-  // La carte du résultat quitte la main ; les deux combattants fusionnés et elle vont à la défausse
+  // La carte du résultat quitte la main pour le plateau ; seuls les deux combattants fusionnés vont à la défausse
+  // (la carte fusionnée y ira à son tour quand elle quittera le plateau : sinon elle serait en double)
   me.hand.splice(opt.hi, 1);
-  me.disc.push(a.id, b.id, ID[f.res]);
+  me.disc.push(a.id, b.id);
   me.slots[j] = null;
   me.slots[i] = { id: ID[f.res], dmg: 0, bonus: 0, poseAt: Date.now() };
   sfx();
