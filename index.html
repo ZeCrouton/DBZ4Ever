@@ -471,6 +471,15 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 .annonce-fx b{font-size:clamp(34px,11vw,64px);font-weight:900;font-style:italic;color:#fff;letter-spacing:.02em;-webkit-text-stroke:2px #000;text-shadow:0 5px 0 #000,0 0 24px var(--glow,#fff);white-space:nowrap}
 .annonce-fx span{font-size:20px;font-weight:bold;color:#fff;text-shadow:0 2px 4px #000}
 .annonce-fx.bleu{--glow:#29a3f0}.annonce-fx.rouge{--glow:#ff3b2f}.annonce-fx.or{--glow:#ffc107}.annonce-fx.neutre{--glow:#ffd23f}
+.modes-choix{display:flex;flex-direction:column;gap:10px;margin:10px 0 4px}
+.mode-tuile{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;cursor:pointer}
+.mode-tuile .ico{font-size:28px;line-height:1;flex:0 0 auto}
+.mode-tuile b{display:block;font-size:16px}
+.mode-tuile small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.mode-tuile.actif{border-color:var(--you);box-shadow:0 0 0 2px var(--you) inset}
+.mode-tuile:active{transform:scale(.98)}
+.fin-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.fin-actions button{width:100%;padding:10px;font-size:15px}
 .annonce-fx.violet{--glow:#b46cff}.annonce-fx.violet b{color:#e6ccff}
 .annonce-fx.or b{color:#ffe27a}.annonce-fx.rouge b{color:#ffd0cc}
 @keyframes annonceFond{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
@@ -630,7 +639,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <div class="over hidden" id="tutoModal"><div class="box"><h2 id="tutoTitre" style="margin-top:0"></h2><p id="tutoTxt"></p><button class="primary" id="tutoBtn" type="button">Suivant</button></div></div>
 <div class="over hidden" id="collModal"><div class="box rules-box coll-box"><h2 style="margin-top:0">Collection et deck</h2><p id="collCompte"></p><div class="collgrid" id="collGrille"></div><div class="actions"><button class="primary" id="btnCollSave" type="button">Enregistrer le deck</button><button id="btnCollReset" type="button">Réinitialiser</button><button id="btnCollClose" type="button">Fermer</button></div></div></div>
 <div class="over hidden" id="fusionModal"><div class="box"><h2 style="margin-top:0">Quelle fusion ?</h2><p>Goku et Vegeta peuvent fusionner de deux façons. Choisis.</p><div class="actions" id="fusionChoix"></div></div></div>
-<div class="over hidden" id="newModal"><div class="box"><h2 style="margin-top:0">Nouvelle partie</h2><p>Que veux-tu faire avant de commencer ?</p><div class="actions"><button class="primary" id="btnNewStart" type="button">Commencer la partie</button><button id="btnNewDeck" type="button">Modifier mon deck</button><button id="btnNewAnnul" type="button">Annuler</button></div></div></div>
+<div class="over hidden" id="newModal"><div class="box"><h2 style="margin-top:0">Choisis ton combat</h2><div class="modes-choix" id="modesChoix"></div><div class="actions"><button id="btnNewDeck" type="button">Modifier mon deck</button><button id="btnNewAnnul" type="button">Annuler</button></div></div></div>
 <div class="over hidden" id="succModal"><div class="box rules-box"><h2 style="margin-top:0">Succès et rangs</h2><div id="succContenu"></div><button class="primary" id="btnSuccClose" type="button">Fermer</button></div></div>
 
 <script>
@@ -1712,7 +1721,16 @@ function endRound(raison){
     if (issue === 'victoire') setTimeout(() => { sfx(523, 1046, 'triangle'); setTimeout(() => sfx(659, 1318, 'triangle'), 180); }, 150);
     const bilan = `Manches : ${wins[HUMAN]} – ${wins[AI]}. Dernière manche : toi ${tt[0]} – ${tt[1]} ${oppNom()}.`;
     annonceFin(winner);
-    setTimeout(() => showOver(final, `${bilan} ${extra}`.trim(), 'Rejouer', newGame, { html: fete + html }), 1300);
+    // Choix de fin de partie, selon le mode et l'issue
+    let principal = 'Rejouer';
+    if (partieMode === 'defi') principal = 'Rejouer le défi';
+    else if (partieMode === 'tournoi'){
+      if (issue === 'victoire') principal = tournoi.etape === 0 ? 'Nouveau tournoi' : `Combat suivant : ${ADVERSAIRES[tournoi.etape].nom}`;
+      else if (issue === 'nul') principal = `Revanche contre ${oppNom()}`;
+      else principal = 'Recommencer le tournoi';
+    }
+    const relancer = () => { mode = partieMode; ecrire('dbzLoreMode', mode); newGame(); };
+    setTimeout(() => showOver(final, `${bilan} ${extra}`.trim(), principal, relancer, { html: fete + html, stayLabel: 'Changer de mode', stayCb: proposerNouvellePartie }), 1300);
   } else {
     sursaut = winner === null ? null : 1 - winner;
     first = winner === null ? 1 - first : 1 - winner;
@@ -2942,8 +2960,24 @@ $('btnNiveau').onclick = () => {
 $('btnNew').onclick = () => { if (inGame && !over) askQuit(); else proposerNouvellePartie(); };
 // Choix au lancement d'une nouvelle partie : commencer, modifier le deck, ou annuler
 let apresDeck = false;
-function proposerNouvellePartie(){ $('newModal').classList.remove('hidden'); }
-$('btnNewStart').onclick = () => { $('newModal').classList.add('hidden'); newGame(); };
+// Menu de sélection du mode : une tuile par mode, avec où tu en es (tournoi) et le défi du jour
+function proposerNouvellePartie(){
+  const etape = Math.min(tournoi.etape, ADVERSAIRES.length - 1);
+  const defi = DEFIS[Math.floor(Date.now() / 86400000) % DEFIS.length];
+  const tuiles = [
+    { m: 'rapide', ico: '⚡', titre: 'Partie rapide', sous: 'Un combat contre un adversaire au hasard' },
+    { m: 'tournoi', ico: '🏆', titre: 'Tournoi', sous: `Combat ${etape + 1}/${ADVERSAIRES.length} contre ${ADVERSAIRES[etape].nom} · gagne des cartes` },
+    { m: 'defi', ico: '🎯', titre: 'Défi du jour', sous: defi.nom }
+  ];
+  $('modesChoix').innerHTML = tuiles.map(t => `<button type="button" class="mode-tuile${t.m === mode ? ' actif' : ''}" data-m="${t.m}"><span class="ico">${t.ico}</span><span><b>${esc(t.titre)}</b><small>${esc(t.sous)}</small></span></button>`).join('');
+  $('modesChoix').querySelectorAll('.mode-tuile').forEach(b => b.onclick = () => lancerMode(b.dataset.m));
+  $('newModal').classList.remove('hidden');
+}
+function lancerMode(m){
+  mode = m; ecrire('dbzLoreMode', mode);
+  $('newModal').classList.add('hidden');
+  newGame();
+}
 $('btnNewAnnul').onclick = () => $('newModal').classList.add('hidden');
 $('btnNewDeck').onclick = () => { $('newModal').classList.add('hidden'); apresDeck = true; ouvrirCollection(); };
 function ouvrirCollection(){
