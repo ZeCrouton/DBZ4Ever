@@ -621,7 +621,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 
 <details class="aide"><summary>Capacités</summary><div class="aide-corps"><p>Le chiffre à côté d'une icône est sa valeur.</p><div id="aideCaps"></div></div></details>
 
-<details class="aide"><summary>Évolution et fusion</summary><div class="aide-corps"><p><b>Évolution</b> (ex. Goku → Goku Super Saiyan) : se pose <b>sur</b> le combattant qu'elle remplace. Tu ne paies que la <b>différence de Ki</b>, et le combattant est entièrement soigné. Il <b>garde ses bonus acquis</b> et gagne un <b>power-up de transformation</b> : +25 % de l'ATT de sa nouvelle forme (au moins +2). Ex. Goku → Goku Super Saiyan : 13 + 4 = <b>17 ATT</b>. Quand une évolution est jouable, la carte et le combattant pulsent en violet.</p><p><b>Fusion</b> : la carte du résultat en main, les deux combattants sur ton plateau. Les deux combattants brillent en doré et le bouton <b>⚡</b> apparaît à côté de Charger.</p><p>Le combattant fusionné a toujours <b>plus que la somme</b> des deux : leur ATT additionnée <b>+25 %</b> (au moins +3). Ex. 9 + 10 = 19 → <b>24 ATT</b>. Si la carte de fusion est plus forte, c'est son ATT qui compte.</p><div id="rgFusions"></div></div></details>
+<details class="aide"><summary>Évolution et fusion</summary><div class="aide-corps"><p><b>Évolution</b> (ex. Goku → Goku Super Saiyan) : se pose <b>sur</b> le combattant qu'elle remplace. Tu ne paies que la <b>différence de Ki</b>, et le combattant est entièrement soigné. Il <b>garde ses bonus acquis</b> et gagne un <b>power-up de transformation</b> : +25 % de l'ATT de sa nouvelle forme, ou de la puissance déjà acquise si elle est plus grande (au moins +2). Ex. Super Buu qui a absorbé un allié. Ex. Goku → Goku Super Saiyan : 13 + 4 = <b>17 ATT</b>. Quand une évolution est jouable, la carte et le combattant pulsent en violet.</p><p><b>Fusion</b> : la carte du résultat en main, les deux combattants sur ton plateau. Les deux combattants brillent en doré et le bouton <b>⚡</b> apparaît à côté de Charger.</p><p>Le combattant fusionné a toujours <b>plus que la somme</b> des deux : leur ATT additionnée <b>+25 %</b> (au moins +3). Ex. 9 + 10 = 19 → <b>24 ATT</b>. Si la carte de fusion est plus forte, c'est son ATT qui compte.</p><div id="rgFusions"></div></div></details>
 </section>
 
 <section class="rg-panneau" data-panneau="progression">
@@ -2092,8 +2092,9 @@ function jouable(p, i){ return idx().some(s => peutJouer(p, i, s)); }
 // Aperçu : ATT de la carte posée, gain sur le total, et bonus actifs
 // Aperçu d'un coup pour un joueur : gain de total, ATT de la carte, bonus actifs
 // Transformation (évolution) : le combattant garde ses bonus acquis et gagne un power-up de +25 % de l'ATT de sa nouvelle forme (au moins +2)
-function transfoBoost(id){ return Math.max(2, Math.ceil(CARDS[id].p * 0.25)); }
-function bonusEvolution(ancien, id){ return (ancien && CARDS[id].e === ancien.id) ? (ancien.bonus || 0) + transfoBoost(id) : 0; }
+// Le +25 % se calcule sur la plus grande des deux : l'ATT imprimée de la nouvelle forme ou la puissance déjà acquise par l'ancienne (ex. Super Buu qui a absorbé un allié)
+function transfoBoost(id, ancien){ const ref = Math.max(CARDS[id].p, ancien ? CARDS[ancien.id].p + (ancien.bonus || 0) : 0); return Math.max(2, Math.ceil(ref * 0.25)); }
+function bonusEvolution(ancien, id){ return (ancien && CARDS[id].e === ancien.id) ? (ancien.bonus || 0) + transfoBoost(id, ancien) : 0; }
 function apercuPour(p, i, s){
   const me = P[p], avant = total(p), ancien = me.slots[s];
   me.slots[s] = { id: me.hand[i], dmg: 0, bonus: bonusEvolution(ancien, me.hand[i]), liensActifs: ancien && CARDS[me.hand[i]].e === ancien.id ? (ancien.liensActifs || []) : [] };
