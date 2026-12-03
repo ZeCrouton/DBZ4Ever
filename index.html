@@ -2805,10 +2805,10 @@ function render(){
   let fb = sf.querySelector('.force-bar');
   if (!fb){ sf.innerHTML = '<div class="force-bar" title="Rapport de force de la manche"><i></i></div>'; fb = sf.firstChild; }
   sf.querySelectorAll(':scope > span').forEach(e => e.remove());
-  fb.insertAdjacentHTML('beforebegin', `<span class="score-tot-fixe">Toi <b>${total(HUMAN)}</b> – <b>${total(AI)}</b> ${esc(oppNom())}</span><span>Manches <b>${wins[HUMAN]} – ${wins[AI]}</b></span><span>Manche <b>${round}/${MAX_ROUNDS}</b></span>`);
+  fb.insertAdjacentHTML('beforebegin', `<span class="score-tot-fixe">Toi <b>${total(HUMAN)}</b> – <b>${total(AI)}</b> ${esc(oppNom())}</span><span>Manche <b>${round}/${MAX_ROUNDS}</b> · gagnées <b>${wins[HUMAN]} – ${wins[AI]}</b></span>`);
   const sTot = Math.max(0, total(HUMAN)) + Math.max(0, total(AI));
   fb.firstChild.style.width = (sTot ? Math.max(0, total(HUMAN)) / sTot * 100 : 50) + '%';
-  $('status').innerHTML = `<span>Manche <b>${round}/${MAX_ROUNDS}</b></span><span>Manches <b>${wins[HUMAN]} – ${wins[AI]}</b></span><span>Tour : <b>${cur === HUMAN ? 'toi' : oppNom()}</b></span><span>Ki <b>${me.ki}/${R.kiMax}</b></span><span>Rang <b>${r.nom}</b> · série ${stats.serie}</span>${modeInfo()}`;
+  $('status').innerHTML = `<span>Manche <b>${round}/${MAX_ROUNDS}</b> · gagnées <b>${wins[HUMAN]} – ${wins[AI]}</b></span><span>Tour : <b>${cur === HUMAN ? 'toi' : oppNom()}</b></span><span>Ki <b>${me.ki}/${R.kiMax}</b></span><span>Rang <b>${r.nom}</b> · série ${stats.serie}</span>${modeInfo()}`;
   $('oppTitle').textContent = `${oppNom()} · total ${total(AI)} · main ${ai.hand.length} · Ki ${ai.ki}`;
   $('myTitle').textContent = `Toi · total ${total(HUMAN)}`;
   if (me.ki > kiAvant && inGame) kiPulseAt = Date.now();
