@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DBZ Tournoi">
 <style>
-:root{--bg:#f4f5f7;--surface:#ffffff;--text:#1d1f24;--muted:#5f6670;--border:#d9dde3;--you:#1e5fb8;--you-bg:#e4eefb;--ai:#b3261e;--ai-bg:#fbe7e5;--ki:#c77700;--danger:#b3261e;--ok:#2e7d32}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15171c;--surface:#1f2229;--text:#eceef2;--muted:#9aa3ae;--border:#363b45;--you:#7fb2ff;--you-bg:#1a2438;--ai:#ff8a80;--ai-bg:#3a1f22;--ki:#ffc94d;--danger:#ff8a80;--ok:#81c784}}
-:root[data-theme="dark"]{--bg:#15171c;--surface:#1f2229;--text:#eceef2;--muted:#9aa3ae;--border:#363b45;--you:#7fb2ff;--you-bg:#1a2438;--ai:#ff8a80;--ai-bg:#3a1f22;--ki:#ffc94d;--danger:#ff8a80;--ok:#81c784}
+:root{--bg:#f4f5f7;--surface:#ffffff;--text:#1d1f24;--muted:#5f6670;--border:#d9dde3;--you:#1e5fb8;--you-bg:#e4eefb;--ai:#b3261e;--ai-bg:#fbe7e5;--ki:#c77700;--kic:#00798a;--danger:#b3261e;--ok:#2e7d32}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15171c;--surface:#1f2229;--text:#eceef2;--muted:#9aa3ae;--border:#363b45;--you:#7fb2ff;--you-bg:#1a2438;--ai:#ff8a80;--ai-bg:#3a1f22;--ki:#ffc94d;--kic:#5ce1f0;--danger:#ff8a80;--ok:#81c784}}
+:root[data-theme="dark"]{--bg:#15171c;--surface:#1f2229;--text:#eceef2;--muted:#9aa3ae;--border:#363b45;--you:#7fb2ff;--you-bg:#1a2438;--ai:#ff8a80;--ai-bg:#3a1f22;--ki:#ffc94d;--kic:#5ce1f0;--danger:#ff8a80;--ok:#81c784}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg) center/cover fixed no-repeat;color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:15px;position:relative;min-height:100vh}
 body::before{content:'';position:fixed;inset:0;background:var(--bg);opacity:.8;z-index:-1}
@@ -35,7 +35,7 @@ main{padding:12px 16px 24px;max-width:960px;margin:0 auto}
 .card .nm{font-size:12px;font-weight:bold;margin:6px 0 4px;min-height:30px;display:flex;align-items:center;justify-content:center;line-height:1.2}
 .card .st{display:flex;justify-content:space-between;font-size:12px}
 .card .st span:first-child{color:var(--danger);font-weight:bold}
-.card .st span:last-child{color:var(--ki);font-weight:bold}
+.card .st span:last-child{color:var(--kic);font-weight:800}
 .att-ico{width:1.05em;height:1.05em;vertical-align:-0.15em;display:inline-block;fill:none}
 .card .st .rdot{display:inline-block;width:9px;height:9px;align-self:center}
 .card .st .rdot svg{width:100%;height:100%;display:block}
@@ -339,7 +339,7 @@ header.top button{padding:6px 10px;font-size:13px;white-space:nowrap}
 .collgrid .card .badge-evo{font-size:9px;padding:1px 4px}
 
 /* Ki affiché en permanence au-dessus de la main */
-.kibadge{color:var(--ki);font-weight:bold;font-size:15px}
+.kibadge{color:var(--kic);font-weight:800;font-size:15px}
 .card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 
 /* Cartes : aucune sélection de texte, aucune image glissable, aucun menu natif sur appui long */
