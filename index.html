@@ -380,6 +380,14 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 .handline .handhead{margin:0}
 .handline button{padding:4px 10px;font-size:13px}
 .handbtns{display:flex;gap:6px;flex:0 0 auto}
+/* Fusion disponible : bouton doré qui pulse, et les deux combattants concernés brillent sur le plateau */
+#btnFusion{background:linear-gradient(135deg,#ffe066,#ffb300 55%,#ff7b00);color:#3a1d00;border:2px solid #fff3b0;font-weight:800;letter-spacing:.3px;text-shadow:0 1px 0 rgba(255,255,255,.5);animation:fusionPulse 1.1s ease-in-out infinite}
+@keyframes fusionPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,193,7,.85)}50%{transform:scale(1.08);box-shadow:0 0 0 7px rgba(255,193,7,0),0 0 16px 4px rgba(255,170,0,.75)}}
+#btnFusion.arrivee{animation:fusionArrivee .7s ease-out,fusionPulse 1.1s ease-in-out .7s infinite}
+@keyframes fusionArrivee{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
+.card.fusionnable{outline:3px solid #ffc107;outline-offset:2px;animation:fusionCarte 1.1s ease-in-out infinite}
+@keyframes fusionCarte{0%,100%{box-shadow:0 0 4px 1px rgba(255,193,7,.5)}50%{box-shadow:0 0 16px 6px rgba(255,170,0,.95)}}
+@media (prefers-reduced-motion: reduce){#btnFusion,#btnFusion.arrivee,.card.fusionnable{animation:none}}
 
 /* Ergonomie : messages en bulle, score fixe, cartes injouables, cibles */
 .dock #msg{position:fixed;top:84px;left:8px;right:8px;margin:0 auto;max-width:560px;z-index:6;opacity:0;pointer-events:none;transition:opacity .3s;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;box-shadow:0 4px 12px rgba(0,0,0,.25);text-align:center;min-height:0}
@@ -542,7 +550,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
   <button class="journal-bar" id="btnJournal" type="button" hidden></button>
   <section class="board p0"><h2 id="myTitle"></h2><div class="row" id="myBoard"></div></section>
 </main>
-<footer class="dock reduit" id="dock"><div class="poignee" id="poignee" title="Glisse vers le haut pour agrandir la main"><span></span><button id="btnMain" type="button">▲</button></div><div id="msg"></div><div class="handline"><h2 class="handhead" id="handTitle"></h2><span class="handbtns"><button id="btnCharge" type="button">Charger (+2 Ki)</button></span></div><div class="hand" id="hand"></div><div class="actions"><button id="btnFusion" type="button" hidden>Fusion</button><button id="btnGenki" type="button" hidden>Genkidama</button><button id="btnAnnGenki" type="button" hidden>Annuler la Genkidama adverse</button><button id="btnMull" type="button" hidden>Mulligan</button><button id="btnCancel">Annuler la sélection</button><button id="btnFull" type="button" hidden>Plein écran</button><button id="btnAddHome" type="button">Ajouter à l'écran d'accueil</button></div></footer>
+<footer class="dock reduit" id="dock"><div class="poignee" id="poignee" title="Glisse vers le haut pour agrandir la main"><span></span><button id="btnMain" type="button">▲</button></div><div id="msg"></div><div class="handline"><h2 class="handhead" id="handTitle"></h2><span class="handbtns"><button id="btnFusion" type="button" hidden>Fusion</button><button id="btnCharge" type="button">Charger (+2 Ki)</button></span></div><div class="hand" id="hand"></div><div class="actions"><button id="btnGenki" type="button" hidden>Genkidama</button><button id="btnAnnGenki" type="button" hidden>Annuler la Genkidama adverse</button><button id="btnMull" type="button" hidden>Mulligan</button><button id="btnCancel">Annuler la sélection</button><button id="btnFull" type="button" hidden>Plein écran</button><button id="btnAddHome" type="button">Ajouter à l'écran d'accueil</button></div></footer>
 <div class="over hidden" id="over"><div class="box"><h2 id="overTitle" style="margin-top:0"></h2><p id="overText"></p><div id="overSummary" hidden></div><button class="primary" id="btnOver"></button><button id="btnStay" type="button" hidden>Continuer</button></div></div>
 <div class="over hidden" id="journalModal"><div class="box"><h2 id="journalTitre" style="margin-top:0">Journal de la partie</h2><ol class="journal-liste" id="journalListe"></ol><button class="primary" id="btnJournalClose" type="button">Fermer</button></div></div>
 <div class="over hidden" id="inspect"><div class="box"><img id="inspImg" alt=""><h2 id="inspName" style="margin:0"></h2><p id="inspTxt"></p><div id="inspCartes" class="inspcartes" hidden></div><p class="insp-hint">Touchez pour fermer</p></div></div>
@@ -569,7 +577,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <li><b class="rg-moi">Jouer une carte</b> : touche-la dans ta main. Elle paie son coût et se pose seule sur un emplacement libre.</li>
 <li><b class="rg-moi">Charger</b> : <span class="rg-k">+2 Ki</span> au lieu de jouer. Sert aussi à passer. Pas deux charges de suite, sauf si tu ne peux rien jouer.</li>
 <li><b class="rg-moi">Passer</b> : à <span class="rg-k">12 Ki</span>, le bouton Charger devient Passer. Tu peux ainsi garder ta Genkidama pour plus tard.</li>
-<li><b class="rg-moi">Fusion</b> : la carte du résultat en main et les deux combattants sur ton plateau (voir l'onglet Cartes).</li>
+<li><b class="rg-moi">Fusion</b> : la carte du résultat en main et les deux combattants sur ton plateau (voir l'onglet Cartes). Le bouton doré ⚡ apparaît à côté de Charger dès qu'elle est possible.</li>
 <li><b class="rg-moi">Genkidama</b> (une fois par partie) : à <span class="rg-k">12 Ki</span>, lance-la. Elle part au début de ton prochain tour : <b>6 dégâts</b> à chaque combattant ennemi, puis ton Ki retombe à 0. L'adversaire l'annule en payant 12 Ki, ou en mettant KO un de tes combattants.</li></ul>
 <p>Si tu ne peux rien faire, ton tour est <b>sauté</b>.</p></div></details>
 
@@ -597,7 +605,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 
 <details class="aide"><summary>Capacités</summary><div class="aide-corps"><p>Le chiffre à côté d'une icône est sa valeur.</p><div id="aideCaps"></div></div></details>
 
-<details class="aide"><summary>Évolution et fusion</summary><div class="aide-corps"><p><b>Évolution</b> (ex. Goku → Goku Super Saiyan) : se pose <b>sur</b> le combattant qu'elle remplace. Tu ne paies que la <b>différence de Ki</b>, et le combattant est entièrement soigné.</p><p><b>Fusion</b> : la carte du résultat en main, les deux combattants sur ton plateau.</p><div id="rgFusions"></div></div></details>
+<details class="aide"><summary>Évolution et fusion</summary><div class="aide-corps"><p><b>Évolution</b> (ex. Goku → Goku Super Saiyan) : se pose <b>sur</b> le combattant qu'elle remplace. Tu ne paies que la <b>différence de Ki</b>, et le combattant est entièrement soigné.</p><p><b>Fusion</b> : la carte du résultat en main, les deux combattants sur ton plateau. Les deux combattants brillent en doré et le bouton <b>⚡</b> apparaît à côté de Charger.</p><p>Le combattant fusionné a toujours <b>plus que la somme</b> des deux : leur ATT additionnée <b>+25 %</b> (au moins +3). Ex. 9 + 10 = 19 → <b>24 ATT</b>. Si la carte de fusion est plus forte, c'est son ATT qui compte.</p><div id="rgFusions"></div></div></details>
 </section>
 
 <section class="rg-panneau" data-panneau="progression">
@@ -2432,6 +2440,26 @@ function fusionsPossibles(p){
   });
   return out;
 }
+// ATT d'une fusion : toujours au-dessus de la somme des deux combattants (+25 %, au moins +3), jamais sous l'ATT de la carte
+function fusionBonusATT(somme){ return Math.max(3, Math.ceil(somme * 0.25)); }
+// Pose la carte fusionnée dans le slot i (j vidé) en lui donnant l'ATT voulue ; renvoie { somme, v }
+function poserFusion(p, opt){
+  const me = P[p], f = opt.f, i = opt.i, j = opt.j;
+  const somme = att(p, i) + att(p, j), vise = somme + fusionBonusATT(somme);
+  me.slots[j] = null;
+  const inst = { id: ID[f.res], dmg: 0, bonus: 0, poseAt: Date.now() };
+  me.slots[i] = inst;
+  const v0 = att(p, i);
+  if (v0 < vise) inst.bonus = vise - v0;
+  return { somme, v: att(p, i) };
+}
+// Aperçu sans rien modifier (texte du bouton)
+function fusionApercu(p, opt){
+  const sl = P[p].slots, a = sl[opt.i], b = sl[opt.j];
+  const r = poserFusion(p, opt);
+  sl[opt.i] = a; sl[opt.j] = b;
+  return r;
+}
 function fusionner(p, opt){
   const me = P[p], f = opt.f, i = opt.i, j = opt.j;
   const a = me.slots[i], b = me.slots[j];
@@ -2440,15 +2468,15 @@ function fusionner(p, opt){
   // (la carte fusionnée y ira à son tour quand elle quittera le plateau : sinon elle serait en double)
   me.hand.splice(opt.hi, 1);
   me.disc.push(a.id, b.id);
-  me.slots[j] = null;
-  me.slots[i] = { id: ID[f.res], dmg: 0, bonus: 0, poseAt: Date.now() };
+  const r = poserFusion(p, opt);
   sfx();
-  jour(`${nom(p)} : fusion en ${f.nom} (−${f.ki} Ki).`);
-  msg(`Fusion : ${f.nom} entre en jeu !`);
-  annonce('FUSION !', f.nom, 'or', 1500, true); flashEcran(); vib([30, 40, 30, 40, 120]);
+  jour(`${nom(p)} : fusion en ${f.nom} (−${f.ki} Ki) : ATT ${r.v} (les deux combattants faisaient ${r.somme}).`);
+  msg(`Fusion : ${f.nom} entre en jeu avec ${r.v} ATT !`);
+  annonce('FUSION !', `${f.nom} · ATT ${r.somme} → ${r.v}`, 'or', 1800, true); flashEcran(); vib([30, 40, 30, 40, 120]);
   if (effetsEntree(p, ID[f.res], me.slots[i])) return;
   afterAction();
 }
+let derniereFusionVue = '';
 function onFusion(){
   if (over || cur !== HUMAN || pending) return;
   const fus = fusionsPossibles(HUMAN);
@@ -2669,6 +2697,11 @@ function dessinerLiens(){
 window.addEventListener('resize', () => dessinerLiens());
 window.addEventListener('scroll', () => dessinerLiens(), { passive: true });
 
+// Combattants qui peuvent fusionner maintenant (à toi de jouer) : ils brillent en doré
+function fusionSlots(player){
+  if (player !== HUMAN || cur !== HUMAN || over || pending || !inGame) return [];
+  return fusionsPossibles(HUMAN).flatMap(o => [o.i, o.j]);
+}
 function slotHTML(player, s){
   const inst = P[player].slots[s];
   if (!inst) return `<div class="slot" onclick="onSlot(${player},${s})">Emplacement libre</div>`;
@@ -2676,7 +2709,7 @@ function slotHTML(player, s){
   const valide = isTarget && !immuniseRayon(inst, pending.from ? pending.from.id : null);
   const det = detailATT(player, s);
   const depuis = inst.attTouche ? Date.now() - inst.attTouche : Infinity;
-  const html = cardHTML(inst.id, { att: det.v, bonus: det.bonus, cls: (valide ? 'target' : (isTarget ? 'nontarget' : '')) + (det.v >= SEUIL_AURA ? ' puissant' : ''), horiz: true, blesse: inst.dmg > 0, clig: depuis < 3000 ? depuis : null, attrs: `onclick="onSlot(${player},${s})"` });
+  const html = cardHTML(inst.id, { att: det.v, bonus: det.bonus, cls: (valide ? 'target' : (isTarget ? 'nontarget' : '')) + (det.v >= SEUIL_AURA ? ' puissant' : '') + (fusionSlots(player).includes(s) ? ' fusionnable' : ''), horiz: true, blesse: inst.dmg > 0, clig: depuis < 3000 ? depuis : null, attrs: `onclick="onSlot(${player},${s})"` });
   const frappe = inst.frappeAt ? Date.now() - inst.frappeAt : Infinity;
   if (frappe < 2000) return html.replace('<div class="card ', '<div class="card frappe ').replace('data-cid=', `style="animation-delay:-${Math.round(frappe)}ms" data-cid=`);
   // Carte tout juste posée : un éclair de contour pour que l'œil la trouve tout de suite
@@ -2787,7 +2820,6 @@ function render(){
   $('btnCharge').textContent = me.ki >= R.kiMax ? 'Passer' : 'Charger (+2 Ki)';
   $('btnCharge').title = me.ki >= R.kiMax ? (genkiLancable(HUMAN) ? 'Ki au maximum : passe ton tour en gardant ton Genkidama' : 'Ki au maximum : passe ton tour') : (!chargeAutorisee(HUMAN) ? 'Tu as chargé au tour précédent : joue une carte d\'abord' : 'Gagne +2 Ki à la place de jouer une carte');
   $('btnMull').title = 'Échange une carte de ta main : une seule fois, au premier tour';
-  $('btnFusion').title = 'Fusionne deux combattants liés en payant le Ki';
   $('btnCancel').textContent = pending ? 'Annuler le coup' : (mullMode ? 'Annuler le Mulligan' : 'Annuler la sélection');
   $('btnMull').textContent = mullMode ? 'Mulligan : choisis une carte' : 'Mulligan';
   $('btnNiveau').textContent = `Niveau : ${NIVEAUX[niveau].nom}`;
@@ -2803,9 +2835,22 @@ function render(){
   const annOk = monTour && genkiAnnulable(HUMAN);
   $('btnAnnGenki').hidden = !annOk;
   if (annOk) $('btnAnnGenki').textContent = `Annuler la Genkidama adverse (${R.kiMax} Ki)`;
-  const fus = monTour ? fusionsPossibles(HUMAN) : [];
-  $('btnFusion').hidden = !fus.length;
-  if (fus.length) $('btnFusion').textContent = fus.length > 1 ? 'Fusion : choisir' : `Fusion : ${fus[0].f.nom} (${fus[0].f.ki} Ki)`;
+  const fus = monTour && !pending ? fusionsPossibles(HUMAN) : [];
+  const bf = $('btnFusion');
+  bf.hidden = !fus.length;
+  if (fus.length){
+    const ap = fusionApercu(HUMAN, fus[0]);
+    bf.textContent = fus.length > 1 ? '⚡ FUSION !' : `⚡ ${fus[0].f.nom} ${ap.v}`;
+    bf.title = fus.length > 1 ? 'Plusieurs fusions possibles : choisis' : `Fusion ${fus[0].f.nom} (${fus[0].f.ki} Ki) : ATT ${ap.somme} → ${ap.v}`;
+  }
+  // Une fusion vient de devenir possible : le bouton arrive en grand, vibration et message
+  const cleFus = fus.map(o => o.f.nom).join(',');
+  if (cleFus && cleFus !== derniereFusionVue){
+    bf.classList.remove('arrivee'); void bf.offsetWidth; bf.classList.add('arrivee');
+    vib([20, 30, 20]);
+    msg(fus.length > 1 ? '⚡ Fusion possible ! Touche le bouton doré.' : `⚡ Fusion ${fus[0].f.nom} possible ! Touche le bouton doré.`);
+  }
+  derniereFusionVue = cleFus;
   $('btnMull').hidden = !mulliganDispo();
   ajusterMarge();
   $('oppBoard').closest('.board').classList.toggle('cible', !!pending && pending.tp === AI);
