@@ -42,6 +42,15 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.57
+
+- 27 nouvelles cartes : Goku Super Saiyan God, Goku Super Saiyan Blue, Trunks enfant, Broly (base), Goku Super Saiyan 3, Raditz, Nappa, Bardock, Maître Kaïo, Mr Satan, Videl, Janemba, Chichi, Mr Popo, Nail, Ginyu, Butta, Vieux Kaïoshin, Roi Cold, Guldo, Zarbon, Jesse, Reacum, Dr Gero, C-19, Paikuhan, Tapion.
+- Broly (légendaire) devient l'évolution de Broly (base). Goku Super Saiyan 3 évolue de Goku Super Saiyan (rayon perçant, Épuisement : −1 Ki par tour). Lignée de Goku : Son Goku → Goku Super Saiyan → Super Saiyan 3 (16 ATT, 6 Ki) → Super Saiyan God (18 ATT, 7 Ki, Ki divin : soigne tes Saiyans) → Super Saiyan Blue (21 ATT, 8 Ki, Kaio-ken Blue : rayon 8, contrecoup de 2) → Ultra Instinct (22 ATT, 8 Ki, évolue désormais de Goku Blue).
+- Nouveau camp Commando Ginyu (pose de combat : +1 ATT aux autres membres quand un membre est posé).
+- Nouvelles capacités : Kaio-ken, Victoire volée, Appel au peuple, Mère poule, Salle de l'Esprit et du Temps, Fusion namek, Changement de corps, Déblocage du potentiel, Empereur, Transformation, Increvable, Créateur, Flûte magique.
+- Nouveaux liens : Père fils (Bardock + Goku), Père fils (Roi Cold + Freezer), Père fille (Satan + Videl), Great Saiyaman (Gohan + Videl), Révolte de Bardock, et alliés / rivaux.
+- Service worker : cache `dbz-v62`.
+
 ## Version 2.56
 
 - Contrôle mental (Babidi) et Télékinésie (Chaozu) : cinématique à la pose, et grand « M » violet sur la carte contrôlée.

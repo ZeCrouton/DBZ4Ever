@@ -3,7 +3,7 @@
 // chaque nouvelle version s'affiche tout de suite ; la copie en cache ne sert qu'hors ligne.
 // Images et musiques : « cache d'abord » avec mise à jour en arrière-plan.
 // Pour publier une nouvelle version des fichiers, incrémenter VERSION.
-const VERSION = 'dbz-v61';
+const VERSION = 'dbz-v62';
 const STATIQUES = [
   './',
   './index.html',
@@ -70,7 +70,34 @@ const STATIQUES = [
   './img/card-47.jpg',
   './img/card-48.jpg',
   './img/card-49.jpg',
-  './img/card-50.jpg'
+  './img/card-50.jpg',
+  './img/card-51.jpg',
+  './img/card-52.jpg',
+  './img/card-53.jpg',
+  './img/card-54.jpg',
+  './img/card-55.jpg',
+  './img/card-56.jpg',
+  './img/card-57.jpg',
+  './img/card-58.jpg',
+  './img/card-59.jpg',
+  './img/card-60.jpg',
+  './img/card-61.jpg',
+  './img/card-62.jpg',
+  './img/card-63.jpg',
+  './img/card-64.jpg',
+  './img/card-65.jpg',
+  './img/card-66.jpg',
+  './img/card-67.jpg',
+  './img/card-68.jpg',
+  './img/card-69.jpg',
+  './img/card-70.jpg',
+  './img/card-71.jpg',
+  './img/card-72.jpg',
+  './img/card-73.jpg',
+  './img/card-74.jpg',
+  './img/card-75.jpg',
+  './img/card-76.jpg',
+  './img/card-77.jpg'
 ];
 
 self.addEventListener('install', event => {
