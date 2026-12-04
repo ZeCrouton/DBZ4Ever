@@ -510,6 +510,14 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 @keyframes cineEclat{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(18)}}
 @keyframes cineNom{to{opacity:1}}
 .cine.mafuba{background:radial-gradient(circle,rgba(20,110,60,.94),rgba(2,12,6,.97))}.cine.mafuba h3{text-shadow:0 0 14px #4caf50}
+.cine.majin{background:radial-gradient(circle,rgba(110,20,140,.95),rgba(10,0,16,.97))}.cine.majin h3{text-shadow:0 0 14px #d36bff}
+.cine.kinesis{background:radial-gradient(circle,rgba(20,90,150,.95),rgba(0,6,16,.97))}.cine.kinesis h3{text-shadow:0 0 14px #29a3f0}
+.cine.majin .cible,.cine.kinesis .cible{animation:cineMarque 1.2s ease-out .5s forwards}
+.cine.kinesis .cible{animation-name:cineFige}
+.cine .grosM{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(0);font:900 110px/1 Impact,'Arial Black',sans-serif;color:#d36bff;text-shadow:0 0 18px #7b1fa2,0 0 4px #fff;animation:cineObjet .5s cubic-bezier(.2,.8,.3,1.6) 1.3s forwards;z-index:3}
+@keyframes cineMarque{0%{filter:none}60%{filter:brightness(1.6) saturate(2) hue-rotate(250deg)}100%{filter:saturate(1.4) hue-rotate(250deg) brightness(.9);box-shadow:0 0 30px 8px rgba(160,40,220,.9)}}
+@keyframes cineFige{0%{filter:none;transform:none}40%{transform:translateX(-6px)}55%{transform:translateX(6px)}70%{transform:none}100%{filter:grayscale(1) brightness(.85) sepia(.3) hue-rotate(170deg);box-shadow:0 0 30px 8px rgba(41,163,240,.85)}}
+.card.ctl-majin::after{content:'M';position:absolute;left:6px;top:24px;font:900 30px/1 Impact,'Arial Black',sans-serif;color:#d36bff;text-shadow:0 0 6px #4a0a63,0 0 2px #fff;pointer-events:none;z-index:4}
 .cine.bonbon{background:radial-gradient(circle,rgba(170,40,120,.94),rgba(20,2,14,.97))}.cine.bonbon h3{text-shadow:0 0 14px #ff6fc8}
 .cine .lanceur{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 16px rgba(255,255,255,.6)}
 .cine .cible{animation:cineAspire 1.4s ease-in .5s forwards}
@@ -1135,11 +1143,13 @@ function cinematique(p, de, vers, attAvant, attApres){
 // Cinématique d'un effet spécial (Mafuba, Bonbon) : le lanceur, puis la cible aspirée ou changée en bonbon
 let cineJusqua = 0;
 function cineEffet(type, p, lanceurId, cibleId){
-  const T = { mafuba: { titre: 'MAFUBA !', objet: '🏺', fin: `${CARDS[cibleId].n} est scellé dans le pot !` }, bonbon: { titre: 'BONBON !', objet: '🍬', fin: `${CARDS[cibleId].n} est changé en bonbon… et mangé !` } }[type];
+  const T = { majin: { titre: 'CONTRÔLE MENTAL !', objet: '', fin: `${CARDS[cibleId].n} est marqué du M : il se bat pour ${nom(p)} tant que ${CARDS[lanceurId].n} est en vie.` },
+    kinesis: { titre: 'TÉLÉKINÉSIE !', objet: '', fin: `${CARDS[cibleId].n} est figé : il ne compte plus tant que ${CARDS[lanceurId].n} est en vie.` },
+    mafuba: { titre: 'MAFUBA !', objet: '🏺', fin: `${CARDS[cibleId].n} est scellé dans le pot !` }, bonbon: { titre: 'BONBON !', objet: '🍬', fin: `${CARDS[cibleId].n} est changé en bonbon… et mangé !` } }[type];
   const el = document.createElement('div');
   el.className = 'cine ' + type;
   el.innerHTML = `<span class="qui${p === AI ? ' ia' : ''}">${esc(nom(p))}</span><img class="lanceur" src="${CARDS[lanceurId].img}" alt=""><h3>${T.titre}</h3>
-    <div class="scene">${type === 'mafuba' ? '<i class="tourbillon"></i>' : ''}<img class="cible" src="${CARDS[cibleId].img}" alt=""><span class="objet">${T.objet}</span></div>
+    <div class="scene">${type === 'mafuba' ? '<i class="tourbillon"></i>' : ''}<img class="cible" src="${CARDS[cibleId].img}" alt="">${type === 'majin' ? '<span class="grosM">M</span>' : T.objet ? `<span class="objet">${T.objet}</span>` : ''}</div>
     <div class="nom">${esc(T.fin)}</div>`;
   // Carte du joueur encore en vol : la cinématique démarre à son atterrissage
   const d = p === HUMAN ? Math.max(0, animJusquA - performance.now()) : 0;
@@ -2558,13 +2568,13 @@ function effetsEntree(p, id, inst){
   const kin = abVal(id, 'kinesis');
   if (kin){
     const t = meilleureCible(opp, (o, j) => libre(o, j) && att(opp, j) <= kin);
-    if (t >= 0){ P[opp].slots[t].fige = uidDe(inst); jour(`Télékinésie : ${CARDS[id].n} fige ${CARDS[P[opp].slots[t].id].n} tant qu'il est en vie.`); fxCase(opp, t, 'onde-fx forte', '', 900); }
+    if (t >= 0){ P[opp].slots[t].fige = uidDe(inst); jour(`Télékinésie : ${CARDS[id].n} fige ${CARDS[P[opp].slots[t].id].n} tant qu'il est en vie.`); cineEffet('kinesis', p, id, P[opp].slots[t].id); }
     else jour(`Télékinésie : aucun ennemi à figer (${kin} ATT maximum).`);
   }
   const mj = abVal(id, 'majin');
   if (mj){
     const t = meilleureCible(opp, (o, j) => libre(o, j) && att(opp, j) <= mj);
-    if (t >= 0){ P[opp].slots[t].majin = uidDe(inst); jour(`Contrôle mental : ${CARDS[id].n} marque ${CARDS[P[opp].slots[t].id].n} du M, il se bat pour ${nom(p)}.`); fxCase(opp, t, 'onde-fx forte', '', 900); }
+    if (t >= 0){ P[opp].slots[t].majin = uidDe(inst); jour(`Contrôle mental : ${CARDS[id].n} marque ${CARDS[P[opp].slots[t].id].n} du M, il se bat pour ${nom(p)}.`); cineEffet('majin', p, id, P[opp].slots[t].id); }
     else jour(`Contrôle mental : aucun ennemi à contrôler (${mj} ATT maximum).`);
   }
   // Mafuba (Tortue Géniale) : scelle un Démon adverse, au prix de sa vie

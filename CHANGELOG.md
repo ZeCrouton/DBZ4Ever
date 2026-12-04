@@ -42,6 +42,11 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.56
+
+- Contrôle mental (Babidi) et Télékinésie (Chaozu) : cinématique à la pose, et grand « M » violet sur la carte contrôlée.
+- Service worker : cache `dbz-v61`.
+
 ## Version 2.55
 
 - Une évolution paie désormais son coût en Ki complet (ex. Golden Freezer : 7 Ki), et non plus la différence. Cell parfait reste gratuit si Cell absorbe un androïde.
