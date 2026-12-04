@@ -328,6 +328,7 @@ header.top button{padding:6px 10px;font-size:13px;white-space:nowrap}
 /* Coche bleue sur les cartes du deck */
 .coll.sel::after{content:'✓';position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:#1e5fb8;color:#fff;font-size:15px;font-weight:700;line-height:24px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:none;z-index:2}
 .coll-box{max-width:620px}
+.coll.neuve::before{content:'NOUVEAU';position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#ffd34d;color:#222;font-size:10px;font-weight:800;padding:2px 5px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:none;z-index:2}
 .succ{text-align:left;font-size:14px;line-height:1.5}
 .succ li.ok{color:var(--ok)}
 #overSummary[hidden]{display:none}
@@ -567,7 +568,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
   <section class="board p0"><h2 id="myTitle"></h2><div class="row" id="myBoard"></div></section>
 </main>
 <footer class="dock reduit" id="dock"><div class="poignee" id="poignee" title="Glisse vers le haut pour agrandir la main"><span></span><button id="btnMain" type="button">▲</button></div><div id="msg"></div><div class="handline"><h2 class="handhead" id="handTitle"></h2><span class="handbtns"><button id="btnFusion" type="button" hidden>Fusion</button><button id="btnCharge" type="button">Charger (+2 Ki)</button></span></div><div class="hand" id="hand"></div><div class="actions"><button id="btnGenki" type="button" hidden>Genkidama</button><button id="btnAnnGenki" type="button" hidden>Annuler la Genkidama adverse</button><button id="btnMull" type="button" hidden>Mulligan</button><button id="btnCancel">Annuler la sélection</button><button id="btnFull" type="button" hidden>Plein écran</button><button id="btnAddHome" type="button">Ajouter à l'écran d'accueil</button></div></footer>
-<div class="over hidden" id="over"><div class="box"><h2 id="overTitle" style="margin-top:0"></h2><p id="overText"></p><div id="overSummary" hidden></div><button class="primary" id="btnOver"></button><button id="btnStay" type="button" hidden>Continuer</button></div></div>
+<div class="over hidden" id="over"><div class="box"><h2 id="overTitle" style="margin-top:0"></h2><p id="overText"></p><div id="overSummary" hidden></div><button class="primary" id="btnOver"></button><button id="btnOverDeck" type="button" hidden></button><button id="btnStay" type="button" hidden>Continuer</button></div></div>
 <div class="over hidden" id="journalModal"><div class="box"><h2 id="journalTitre" style="margin-top:0">Journal de la partie</h2><ol class="journal-liste" id="journalListe"></ol><button class="primary" id="btnJournalClose" type="button">Fermer</button></div></div>
 <div class="over hidden" id="inspect"><div class="box"><img id="inspImg" alt=""><h2 id="inspName" style="margin:0"></h2><p id="inspTxt"></p><div id="inspCartes" class="inspcartes" hidden></div><p class="insp-hint">Touchez pour fermer</p></div></div>
 <div class="over hidden" id="zoomCarte"><div class="box"><div class="zf-tete"><img id="zoomImg" alt=""><div class="zf-id"><h2 id="zoomName"></h2><div id="zoomChips" class="zf-chips"></div><div id="zoomStats" class="zf-stats"></div></div></div><p id="zoomExpl" class="zexpl" hidden></p><div id="zoomTxt"></div><p class="insp-hint">Touche pour fermer</p></div></div>
@@ -629,7 +630,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 
 <details class="aide"><summary>Gagner des cartes (Tournoi)</summary><div class="aide-corps"><ul><li>Chaque adversaire battu te donne <b>2 nouvelles cartes</b>, tirées d'abord parmi ses combattants que tu n'as pas.</li><li>Si tu les as tous, elles sont tirées parmi toutes celles qui te manquent (les faibles ATT plus souvent).</li><li>Après le dernier adversaire, le tournoi est gagné et repart du premier.</li><li>Mettre un combattant KO ne rapporte pas de carte.</li></ul></div></details>
 
-<details class="aide"><summary>Collection et deck</summary><div class="aide-corps"><p>Ouvre la <b>boule de Dragon</b>, puis « Collection et deck ».</p><ul><li>Cartes en couleur : possédées. Grisées : pas encore.</li><li>Touche une carte possédée pour l'ajouter au deck ou la retirer (<b>20 cartes</b> maximum).</li><li><b>Enregistrer</b> garde ton deck. <b>Réinitialiser</b> le supprime : 20 cartes sont alors tirées au hasard dans ta collection à chaque partie.</li><li>Les cartes gagnées entrent dans ton deck automatiquement, sauf si tu as enregistré un deck.</li></ul></div></details>
+<details class="aide"><summary>Collection et deck</summary><div class="aide-corps"><p>Ouvre la <b>boule de Dragon</b>, puis « Collection et deck ».</p><ul><li>Cartes en couleur : possédées. Grisées : pas encore.</li><li>Touche une carte possédée pour l'ajouter au deck ou la retirer (<b>20 cartes</b> maximum).</li><li><b>Enregistrer</b> garde ton deck. <b>Réinitialiser</b> le supprime : 20 cartes sont alors tirées au hasard dans ta collection à chaque partie.</li><li>En fin de partie, tu peux modifier ton deck avant la suivante ; les cartes gagnées sont affichées en premier.</li><li>Les cartes gagnées entrent dans ton deck automatiquement, sauf si tu as enregistré un deck.</li></ul></div></details>
 
 <details class="aide"><summary>Succès et rangs</summary><div class="aide-corps"><p>Boule de Dragon, puis « Succès et rangs ».</p><ul><li><b>Rangs</b> selon tes victoires : Terrien au début, Super Saiyan à 5, Dieu à 15.</li><li><b>Série</b> : victoires consécutives ; la meilleure est gardée.</li><li><b>Kaio-ken</b> : gagner une manche avec 1 ATT d'écart.</li><li><b>Esprit d'équipe</b> : poser 3 cartes avec Soutien dans une même manche.</li></ul></div></details>
 
@@ -913,7 +914,7 @@ const NIVEAUX = { facile: { nom: 'Facile', slots: 3 }, normal: { nom: 'Normal', 
 let niveau = lire('dbzLoreNiveau', 'normal');
 let NB = NIVEAUX[niveau].slots, mullMode = false;
 let advIdx = -1, sursaut = null, mullUsed = false, journal = [], deckEdit = [], compteMsg = '', journalDebutManche = 0;
-let overCb = null, stayCb = null, tutoEtape = 0, avantCoup = null, msgTimer = null;
+let nouvellesCartes = [], deckRetour = null, overDeckCb = null, overCb = null, stayCb = null, tutoEtape = 0, avantCoup = null, msgTimer = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
@@ -1363,6 +1364,7 @@ function draw(p, tour){
 function newGame(){
   clearTimeout(vueTimer); vueTimer = null; document.documentElement.classList.remove('vueFigee');
   pickBg();
+  nouvellesCartes = []; deckRetour = null;
   inGame = true; over = false; finDerniere = null; history.pushState({ g: 1 }, ''); startMusic();
   partieMode = mode;
   R = { kiDebut: 2, kiTour: 1, kiMax: 12, noRayon: false, nom: '' };
@@ -1736,6 +1738,7 @@ function endRound(raison){
     }
     const final = issue === 'victoire' ? 'Tu remportes la partie !' : (issue === 'nul' ? 'Partie nulle !' : `${oppNom()} remporte la partie.`);
     jour(final);
+    nouvellesCartes = gainsVictoire.slice();
     const fete = gainsVictoire.length ? victoireHTML(gainsVictoire) : '';
     gainsVictoire = [];
     if (issue === 'victoire') setTimeout(() => { sfx(523, 1046, 'triangle'); setTimeout(() => sfx(659, 1318, 'triangle'), 180); }, 150);
@@ -1750,7 +1753,10 @@ function endRound(raison){
       else principal = 'Recommencer le tournoi';
     }
     const relancer = () => { mode = partieMode; ecrire('dbzLoreMode', mode); newGame(); };
-    setTimeout(() => showOver(final, `${bilan} ${extra}`.trim(), principal, relancer, { html: fete + html, stayLabel: 'Changer de mode', stayCb: proposerNouvellePartie }), 1300);
+    // L'écran de fin propose de revoir son deck avant la partie suivante, puis revient ici
+    const ecranFin = () => showOver(final, `${bilan} ${extra}`.trim(), principal, relancer, { html: fete + html, stayLabel: 'Changer de mode', stayCb: proposerNouvellePartie,
+      deckLabel: nouvellesCartes.length ? 'Ajouter mes nouvelles cartes au deck' : 'Modifier mon deck', deckCb: () => { deckRetour = ecranFin; ouvrirCollection(); } });
+    setTimeout(ecranFin, 1300);
   } else {
     sursaut = winner === null ? null : 1 - winner;
     first = winner === null ? 1 - first : 1 - winner;
@@ -1845,6 +1851,9 @@ function showOver(titre, texte, bouton, cb, opts){
   res.hidden = !opts.html;
   $('btnStay').hidden = !opts.stayLabel;
   $('btnStay').textContent = opts.stayLabel || '';
+  overDeckCb = opts.deckCb || null;
+  $('btnOverDeck').hidden = !opts.deckLabel;
+  $('btnOverDeck').textContent = opts.deckLabel || '';
   $('over').classList.remove('hidden');
   if (opts.html) setTimeout(() => document.querySelectorAll('#overSummary .barre i').forEach(el => { el.style.width = el.dataset.w + '%'; }), 60);
 }
@@ -1852,6 +1861,7 @@ function fermerOver(){
   $('over').classList.add('hidden');
   $('overSummary').innerHTML = '';
   $('btnStay').hidden = true;
+  $('btnOverDeck').hidden = true;
 }
 function onOverButton(){
   const cb = overCb;
@@ -3043,9 +3053,10 @@ function ouvrirCollection(){
   renderColl();
   $('collModal').classList.remove('hidden');
 }
-function retourAuChoix(){ if (apresDeck){ apresDeck = false; proposerNouvellePartie(); } }
+function retourAuChoix(){ if (deckRetour){ const f = deckRetour; deckRetour = null; f(); return; } if (apresDeck){ apresDeck = false; proposerNouvellePartie(); } }
 $('btnOver').onclick = onOverButton;
 $('btnStay').onclick = onStay;
+$('btnOverDeck').onclick = () => { const cb = overDeckCb; overCb = null; stayCb = null; overDeckCb = null; fermerOver(); if (cb) cb(); };
 $('btnCancel').onclick = () => {
   if (pending && avantCoup){
     P = avantCoup.P; journal = avantCoup.journal;
@@ -3074,8 +3085,12 @@ $('btnMode').onclick = () => {
 function renderColl(){
   const enCours = inGame && !over ? 'Partie en cours : ce deck sera utilisé à la prochaine partie. ' : '';
   $('collCompte').textContent = enCours + (compteMsg || `Deck : ${deckEdit.length}/${DECK_MAX} · Cartes possédées : ${collection.length}/${CARDS.length}.${enCours ? '' : ' Le deck sert à la prochaine partie.'}`);
-  $('collGrille').innerHTML = CARDS.map((c, i) => {
-    const cls = (collection.includes(i) ? '' : 'nope') + (deckEdit.includes(i) ? ' sel' : '');
+  // Les cartes tout juste gagnées sont affichées en premier
+  const ordre = [...nouvellesCartes, ...CARDS.map((_, i) => i).filter(i => !nouvellesCartes.includes(i))];
+  if (!compteMsg && deckEdit.length >= DECK_MAX && nouvellesCartes.some(i => !deckEdit.includes(i))) $('collCompte').textContent += ' Pour ajouter une nouvelle carte, retire d’abord une carte cochée.';
+  $('collGrille').innerHTML = ordre.map(i => {
+    const c = CARDS[i];
+    const cls = (collection.includes(i) ? '' : 'nope') + (deckEdit.includes(i) ? ' sel' : '') + (nouvellesCartes.includes(i) ? ' neuve' : '');
     return cardHTML(i, { att: c.p, cls: 'coll ' + cls, attrs: `onclick="toggleDeck(${i})"` });
   }).join('');
 }
