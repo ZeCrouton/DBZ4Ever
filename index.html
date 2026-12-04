@@ -81,6 +81,9 @@ header.top{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-co
 header.top h1{font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 header.top .tools{display:flex;gap:6px;flex:0 0 auto}
 header.top button{padding:6px 10px;font-size:13px;white-space:nowrap}
+header.top #btnComplet{flex:0 0 auto;margin-right:auto;padding:4px 8px;border-radius:99px;border-color:#ffb300;background:#ffd34d;color:#222}
+header.top #btnComplet[hidden]{display:none}
+@media (max-width:420px){header.top h1:has(+ #btnComplet:not([hidden])){display:none}}
 .status{justify-content:center;margin:0 0 10px;font-size:13px}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -6px 14px rgba(0,0,0,.18);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
 .dock #msg{min-height:0;padding:6px 10px;margin:0 0 6px;font-size:13px}
@@ -585,7 +588,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 </style>
 </head>
 <body>
-<header class="top"><h1>DBZ4Ever</h1><span class="tools"><button id="btnRules" type="button">Règles</button><button id="btnSound" type="button" aria-pressed="false">Son : on</button><button id="btnNew" type="button">Nouvelle partie</button></span></header>
+<header class="top"><h1>DBZ4Ever</h1><button id="btnComplet" type="button" hidden title="Collection complète" aria-label="Collection complète">🏆</button><span class="tools"><button id="btnRules" type="button">Règles</button><button id="btnSound" type="button" aria-pressed="false">Son : on</button><button id="btnNew" type="button">Nouvelle partie</button></span></header>
 <div id="scoreFixe" class="score-fixe" hidden></div>
 <main>
   <div class="menu"><button id="btnMode" type="button">Mode</button><button id="btnNiveau" type="button">Niveau</button><button id="btnBoule" type="button" class="boule" title="Collection et succès"><img src="./icons/dragonball.webp" alt="Collection et succès"></button></div>
@@ -657,7 +660,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 
 <details class="aide"><summary>Gagner des cartes (Tournoi)</summary><div class="aide-corps"><ul><li>Chaque adversaire battu te donne <b>2 nouvelles cartes</b>, tirées d'abord parmi ses combattants que tu n'as pas.</li><li>Si tu les as tous, elles sont tirées parmi toutes celles qui te manquent (les faibles ATT plus souvent).</li><li>Après le dernier adversaire, le tournoi est gagné et repart du premier.</li><li>Mettre un combattant KO ne rapporte pas de carte.</li></ul></div></details>
 
-<details class="aide"><summary>Collection et deck</summary><div class="aide-corps"><p>Ouvre la <b>boule de Dragon</b>, puis « Collection et deck ».</p><ul><li>Cartes en couleur : possédées. Grisées : pas encore.</li><li>Touche une carte possédée pour l'ajouter au deck ou la retirer (<b>20 cartes</b> maximum).</li><li><b>Enregistrer</b> garde ton deck. <b>Réinitialiser</b> le supprime : 20 cartes sont alors tirées au hasard dans ta collection à chaque partie.</li><li>En fin de partie, tu peux modifier ton deck avant la suivante ; les cartes gagnées sont affichées en premier.</li><li>Les cartes gagnées entrent dans ton deck automatiquement, sauf si tu as enregistré un deck.</li></ul></div></details>
+<details class="aide"><summary>Collection et deck</summary><div class="aide-corps"><p>Ouvre la <b>boule de Dragon</b>, puis « Collection et deck ».</p><ul><li>Cartes en couleur : possédées. Grisées : pas encore.</li><li>Touche une carte possédée pour l'ajouter au deck ou la retirer (<b>20 cartes</b> maximum).</li><li><b>Enregistrer</b> garde ton deck. <b>Réinitialiser</b> le supprime : 20 cartes sont alors tirées au hasard dans ta collection à chaque partie.</li><li>Collection complète : un 🏆 reste affiché en haut ; il permet de recommencer à zéro.</li><li>En fin de partie, tu peux modifier ton deck avant la suivante ; les cartes gagnées sont affichées en premier.</li><li>Les cartes gagnées entrent dans ton deck automatiquement, sauf si tu as enregistré un deck.</li></ul></div></details>
 
 <details class="aide"><summary>Succès et rangs</summary><div class="aide-corps"><p>Boule de Dragon, puis « Succès et rangs ».</p><ul><li><b>Rangs</b> selon tes victoires : Terrien au début, Super Saiyan à 5, Dieu à 15.</li><li><b>Série</b> : victoires consécutives ; la meilleure est gardée.</li><li><b>Kaio-ken</b> : gagner une manche avec 1 ATT d'écart.</li><li><b>Esprit d'équipe</b> : poser 3 cartes avec Soutien dans une même manche.</li></ul></div></details>
 
@@ -2947,6 +2950,7 @@ function deltaScore(){
   totAvant = { r: cle, t };
 }
 function render(){
+  majComplet();
   rendreJournalBarre();
   if (!P.length) return;
   const me = P[HUMAN], ai = P[AI];
@@ -3113,6 +3117,20 @@ function lancerMode(m){
 }
 $('btnNewAnnul').onclick = () => $('newModal').classList.add('hidden');
 $('btnNewDeck').onclick = () => { $('newModal').classList.add('hidden'); apresDeck = true; ouvrirCollection(); };
+// Collection complète : indicateur permanent dans la barre du haut, avec la remise à zéro
+function majComplet(){ $('btnComplet').hidden = collection.length < CARDS.length; }
+$('btnComplet').onclick = () => {
+  montrerInfo({ nom: '🏆 Collection complète', texte: `Bravo, tu possèdes les ${CARDS.length} cartes !`, cartes: '<button type="button" onclick="demanderRaz()">Recommencer à zéro</button>' });
+};
+function demanderRaz(){
+  $('inspect').classList.add('hidden');
+  showOver('Recommencer à zéro ?', 'Tes cartes gagnées, ton deck, le tournoi, tes victoires, tes succès et la partie en cours seront effacés définitivement.', 'Tout effacer', razProgression, { stayLabel: 'Annuler' });
+}
+function razProgression(){
+  inGame = false;
+  try { ['dbzLoreColl', 'dbzLoreDeck', 'dbzLoreStats', 'dbzLoreSucces', 'dbzLoreTournoi', SAVE_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.reload();
+}
 function ouvrirCollection(){
   compteMsg = '';
   deckEdit = deckEditionDepart();
