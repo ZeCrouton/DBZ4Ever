@@ -991,9 +991,25 @@ const FUSION_RES = FUSIONS.map(f => f.res);
 /* ---------- Sauvegardes locales ---------- */
 const lire = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return (v === null || v === undefined) ? d : v; } catch (e) { return d; } };
 const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-const STARTER = CARDS.map((_, i) => i).filter(i => CARDS[i].e < 0 && CARDS[i].k <= 4 && !FUSION_RES.includes(CARDS[i].n)); // cartes de base (coût 4 Ki ou moins) : de quoi composer un deck de 20
+const NB_CARTES_ORIGINE = 51; // nombre de cartes avant la v2.57
+// Cartes de départ (22) : de quoi faire un deck de 20, avec des combattants faibles ou moyens. Tout le reste se gagne en tournoi.
+const DEPART = ['Son Goku', 'Son Gohan', 'Goten', 'Trunks enfant', 'Krillin', 'Tenshinhan', 'Yamcha', 'Chaozu', 'Videl', 'Son Goku enfant', 'Raditz',
+  'Bulma', 'Tortue Géniale', 'Oolong', 'Puar', 'Yajirobé', 'Chichi', 'Mr Satan', 'Mr Popo', 'Dr Gero', 'Guldo', 'Babidi'];
+const STARTER = DEPART.map(n => ID[n]).filter(i => i !== undefined);
 // Index valides uniquement (une sauvegarde corrompue ne doit pas faire planter le jeu)
 const valideIndex = a => Array.isArray(a) ? [...new Set(a.filter(i => Number.isInteger(i) && i >= 0 && i < CARDS.length))] : [];
+// v2.58 : une seule fois, retire les cartes données d'office par l'ancienne règle (coût 4 Ki ou moins) et les nouvelles cartes de la v2.57.
+// Les cartes gagnées en tournoi avant la v2.57 sont gardées ; les cartes de départ (liste DEPART) sont redonnées juste après.
+if (!lire('dbzLoreMigr258', false)){
+  const ancienDepart = i => i < NB_CARTES_ORIGINE && CARDS[i].e < 0 && CARDS[i].k <= 4 && !FUSION_RES.includes(CARDS[i].n);
+  const garde = i => i < NB_CARTES_ORIGINE && !ancienDepart(i);
+  const coll = valideIndex(lire('dbzLoreColl', [])).filter(garde);
+  ecrire('dbzLoreColl', coll);
+  const deck = valideIndex(lire('dbzLoreDeck', []));
+  const deck2 = deck.filter(i => coll.includes(i) || STARTER.includes(i));
+  ecrire('dbzLoreDeck', deck2.length >= DECK_MAX ? deck2 : []); // deck devenu incomplet : retour au deck aléatoire
+  ecrire('dbzLoreMigr258', true);
+}
 let collection = [...new Set([...valideIndex(lire('dbzLoreColl', [])), ...STARTER])];
 let deckPerso = valideIndex(lire('dbzLoreDeck', [])); if (!deckPerso.length) deckPerso = null;
 let stats = lire('dbzLoreStats', { victoires: 0, serie: 0, meilleure: 0, tournois: 0, nuls: 0, decks: {} });
@@ -3362,7 +3378,7 @@ function demanderRaz(){
 }
 function razProgression(){
   inGame = false;
-  try { ['dbzLoreColl', 'dbzLoreDeck', 'dbzLoreStats', 'dbzLoreSucces', 'dbzLoreTournoi', SAVE_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { ['dbzLoreColl', 'dbzLoreDeck', 'dbzLoreStats', 'dbzLoreSucces', 'dbzLoreTournoi', SAVE_KEY].forEach(k => localStorage.removeItem(k)); ecrire('dbzLoreMigr258', true); } catch (e) {}
   location.reload();
 }
 function ouvrirCollection(){

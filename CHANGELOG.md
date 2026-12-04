@@ -42,6 +42,12 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.58
+
+- Progression : au départ, le joueur n'a que les combattants de base faibles ou moyens (22 cartes : Goku, Gohan, Goten, Trunks enfant, Krillin, Tenshinhan, Yamcha, Chaozu, Videl, Goku enfant, Raditz et des petites cartes de soutien). Tous les autres se gagnent en tournoi.
+- Une seule fois : les cartes données d'office par l'ancienne règle (coût 4 Ki ou moins) et les nouvelles cartes de la v2.57 sont retirées de la collection et du deck. Les cartes gagnées en tournoi sont gardées.
+- Service worker : cache `dbz-v63`.
+
 ## Version 2.57
 
 - 27 nouvelles cartes : Goku Super Saiyan God, Goku Super Saiyan Blue, Trunks enfant, Broly (base), Goku Super Saiyan 3, Raditz, Nappa, Bardock, Maître Kaïo, Mr Satan, Videl, Janemba, Chichi, Mr Popo, Nail, Ginyu, Butta, Vieux Kaïoshin, Roi Cold, Guldo, Zarbon, Jesse, Reacum, Dr Gero, C-19, Paikuhan, Tapion.
