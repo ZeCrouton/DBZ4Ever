@@ -42,6 +42,22 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.53
+
+- Petites cartes plus tactiques : leur effet dure tant qu'elles sont en vie.
+  - Chaozu, **Télékinésie** : fige l'ennemi le plus fort d'ATT ≤ 12 (hors Dieu) : il ne compte plus, ne peut ni évoluer ni fusionner.
+  - Babidi, **Contrôle mental** : marque du M l'ennemi le plus fort d'ATT ≤ 8 (hors Dieu) : son ATT compte pour toi.
+  - Bulma, **Chambre de gravité** : tes Saiyans gagnent +1 ATT par tour (+3 maximum chacun).
+  - Tortue Géniale, **Maître Kame** : tes autres Terriens +2 ATT.
+  - Krillin, **École Kame** : tes autres Terriens +1 ATT, +1 Ki par tour.
+  - Yajirobé : en plus du Senzu de pose, soigne 2 dégâts par tour.
+  - Tenshinhan, **Taiyoken** : chaque rayon adverse a 25 % de chances de rater.
+  - Oolong : ne prend que les rayons qui mettraient un allié KO ; survit au premier.
+  - Puar : prend l'apparence du partenaire manquant pour déclencher un lien spécial.
+- **Énergie de la Terre** : la Genkidama fait +1 dégât par combattant à 3 ATT ou moins sur ton plateau.
+- L'IA joue ces cartes et vise en priorité Chaozu ou Babidi pour libérer ses combattants.
+- Service worker : cache `dbz-v58`.
+
 ## Version 2.52
 
 - Collection complète : indicateur 🏆 permanent en haut, avec une option pour recommencer à zéro (après confirmation).

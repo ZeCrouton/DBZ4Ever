@@ -515,6 +515,11 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 @keyframes neufPulse{from{opacity:.35;box-shadow:0 0 3px currentColor}to{opacity:1;box-shadow:0 0 14px 3px #b46cff}}
 .card.neuf.neuf-fus::after{animation-name:neufPulseF}
 @keyframes neufPulseF{from{opacity:.35}to{opacity:1;box-shadow:0 0 14px 3px #ffb300}}
+.card.ctl-fige{filter:grayscale(.85) brightness(.9)}
+.card.ctl-fige::before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(135deg,rgba(41,163,240,.18) 0 6px,transparent 6px 12px);pointer-events:none;z-index:3}
+.card.ctl-majin{box-shadow:0 0 0 3px #7b1fa2,0 0 14px 3px rgba(123,31,162,.7)!important}
+.tag-ctl{position:absolute;left:50%;top:-9px;transform:translateX(-50%);z-index:4;border-radius:99px;padding:2px 8px;font-size:10px;font-weight:800;white-space:nowrap;background:#29a3f0;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+.ctl-majin .tag-ctl{background:#7b1fa2}
 .tag-neuf{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);z-index:4;border:0;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:800;white-space:nowrap;background:#7b3fc4;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .neuf-fus .tag-neuf{background:#ffb300;color:#222}
 .flash-fx{position:fixed;inset:0;z-index:39;background:#fff;pointer-events:none;animation:flashFx .6s ease-out forwards}
@@ -625,7 +630,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <li><b class="rg-moi">Charger</b> : <span class="rg-k">+2 Ki</span> au lieu de jouer. Sert aussi à passer. Pas deux charges de suite, sauf si tu ne peux rien jouer.</li>
 <li><b class="rg-moi">Passer</b> : à <span class="rg-k">12 Ki</span>, le bouton Charger devient Passer. Tu peux ainsi garder ta Genkidama pour plus tard.</li>
 <li><b class="rg-moi">Fusion</b> : la carte du résultat en main et les deux combattants sur ton plateau (voir l'onglet Cartes). Le bouton doré ⚡ apparaît à côté de Charger dès qu'elle est possible.</li>
-<li><b class="rg-moi">Genkidama</b> (une fois par partie) : à <span class="rg-k">12 Ki</span>, lance-la. Elle part au début de ton prochain tour : <b>6 dégâts</b> à chaque combattant ennemi, puis ton Ki retombe à 0. L'adversaire l'annule en payant 12 Ki, ou en mettant KO un de tes combattants.</li></ul>
+<li><b class="rg-moi">Genkidama</b> (une fois par partie) : à <span class="rg-k">12 Ki</span>, lance-la. Elle part au début de ton prochain tour : <b>6 dégâts</b> à chaque combattant ennemi, <b>+1</b> par combattant à 3 ATT ou moins sur ton plateau (Énergie de la Terre), puis ton Ki retombe à 0. L'adversaire l'annule en payant 12 Ki, ou en mettant KO un de tes combattants.</li></ul>
 <p>Si tu ne peux rien faire, ton tour est <b>sauté</b>.</p></div></details>
 
 <details class="aide"><summary>Mulligan</summary><div class="aide-corps"><p>Au tout premier tour de la partie, tu peux échanger <b>une</b> carte de ta main : bouton <b>Mulligan</b>, puis la carte à changer.</p></div></details>
@@ -676,7 +681,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <div class="over hidden" id="succModal"><div class="box rules-box"><h2 style="margin-top:0">Succès et rangs</h2><div id="succContenu"></div><button class="primary" id="btnSuccClose" type="button">Fermer</button></div></div>
 
 <script>
-const CARDS = [{"n": "Son Goku", "p": 7, "k": 3, "e": -1, "a": [["rayon", 4]], "img": "./img/card-00.jpg"}, {"n": "Goku Super Saiyan", "p": 13, "k": 5, "e": 0, "a": [["rayon", 5], ["colere", 3]], "img": "./img/card-01.jpg"}, {"n": "Vegeta", "p": 8, "k": 3, "e": -1, "a": [["rayon", 4]], "img": "./img/card-02.jpg"}, {"n": "Vegeta Super Saiyan", "p": 13, "k": 5, "e": 2, "a": [["rayon", 5], ["fierte", 2]], "img": "./img/card-03.jpg"}, {"n": "Son Gohan", "p": 5, "k": 2, "e": -1, "a": [["rayon", 3], ["furie", 3]], "img": "./img/card-04.jpg"}, {"n": "Gohan Super Saiyan 2", "p": 16, "k": 6, "e": 4, "a": [["rayon", 5], ["furie", 2], ["perefils", 2]], "img": "./img/card-05.jpg"}, {"n": "Piccolo", "p": 8, "k": 3, "e": -1, "a": [["rayon", 4], ["percant", 0], ["ki", 1]], "img": "./img/card-06.jpg"}, {"n": "Krillin", "p": 4, "k": 2, "e": -1, "a": [["rayon", 3], ["percant", 0], ["ki", 1]], "img": "./img/card-07.jpg"}, {"n": "Yamcha", "p": 3, "k": 1, "e": -1, "a": [["furie", 1]], "img": "./img/card-08.jpg"}, {"n": "Tenshinhan", "p": 5, "k": 2, "e": -1, "a": [["taiyoken", 0], ["ki", 1]], "img": "./img/card-09.jpg"}, {"n": "Chaozu", "p": 2, "k": 1, "e": -1, "a": [["explosion", 4]], "img": "./img/card-10.jpg"}, {"n": "Bulma", "p": 1, "k": 1, "e": -1, "a": [["scouter", 1], ["ki", 1]], "img": "./img/card-11.jpg"}, {"n": "Tortue Géniale", "p": 3, "k": 2, "e": -1, "a": [["mafuba", 12]], "img": "./img/card-12.jpg"}, {"n": "Oolong", "p": 1, "k": 1, "e": -1, "a": [["leurre", 0]], "img": "./img/card-13.jpg"}, {"n": "Puar", "p": 1, "k": 1, "e": -1, "a": [["copie", 0]], "img": "./img/card-14.jpg"}, {"n": "Yajirobé", "p": 2, "k": 1, "e": -1, "a": [["senzu", 0]], "img": "./img/card-15.jpg"}, {"n": "C-18", "p": 10, "k": 4, "e": -1, "a": [], "img": "./img/card-16.jpg"}, {"n": "C-17", "p": 11, "k": 4, "e": -1, "a": [["barriere", 2], ["esquive", 10]], "img": "./img/card-17.jpg"}, {"n": "C-16", "p": 9, "k": 4, "e": -1, "a": [["explosion", 6]], "img": "./img/card-18.jpg"}, {"n": "Cell", "p": 10, "k": 4, "e": -1, "a": [["cellabs", 0]], "img": "./img/card-19.jpg"}, {"n": "Cell parfait", "p": 16, "k": 6, "e": 19, "a": [["rayon", 6], ["cellulaire", 2]], "img": "./img/card-20.jpg"}, {"n": "Freezer", "p": 8, "k": 3, "e": -1, "a": [["rayon", 4]], "img": "./img/card-21.jpg"}, {"n": "Freezer (forme finale)", "p": 12, "k": 5, "e": 21, "a": [["rayon", 5], ["deathball", 2]], "img": "./img/card-22.jpg"}, {"n": "Golden Freezer", "p": 17, "k": 7, "e": 22, "a": [["rayon", 6], ["percant", 0]], "img": "./img/card-23.jpg"}, {"n": "Majin Buu", "p": 13, "k": 5, "e": -1, "a": [["bonbon", 5], ["regen", 1]], "img": "./img/card-24.jpg"}, {"n": "Kid Buu", "p": 18, "k": 7, "e": 26, "a": [["regen", 2]], "img": "./img/card-25.jpg"}, {"n": "Super Buu", "p": 16, "k": 6, "e": 24, "a": [["absorbAllie", 0]], "img": "./img/card-26.jpg"}, {"n": "Dabra", "p": 8, "k": 3, "e": -1, "a": [["petrif", 8]], "img": "./img/card-27.jpg"}, {"n": "Babidi", "p": 1, "k": 2, "e": -1, "a": [["sorcier", 2]], "img": "./img/card-28.jpg"}, {"n": "Vegeta Majin", "p": 15, "k": 5, "e": 2, "a": [["rayon", 5], ["finalexp", 5]], "img": "./img/card-29.jpg"}, {"n": "Son Goku enfant", "p": 3, "k": 1, "e": -1, "a": [["ozaru", 4]], "img": "./img/card-30.jpg"}, {"n": "Trunks", "p": 6, "k": 3, "e": -1, "a": [["rayon", 3], ["epee", 0]], "img": "./img/card-31.jpg"}, {"n": "Trunks Super Saiyan", "p": 12, "k": 4, "e": 31, "a": [["rayon", 4], ["epee", 0], ["burning", 2]], "img": "./img/card-32.jpg"}, {"n": "Gotenks", "p": 15, "k": 4, "e": -1, "a": [["explosion", 5], ["esquive", 10], ["ghost", 3]], "img": "./img/card-33.jpg"}, {"n": "Vegetto", "p": 19, "k": 6, "e": -1, "a": [["rayon", 7], ["double", 2], ["esquive", 10], ["superiorite", 2]], "img": "./img/card-34.jpg"}, {"n": "Vegetto Super Saiyan", "p": 25, "k": 8, "e": 34, "a": [["rayon", 7], ["double", 2], ["esquive", 10]], "img": "./img/card-35.jpg"}, {"n": "Gogeta blue", "p": 22, "k": 7, "e": -1, "a": [["rayon", 7], ["double", 2], ["temps", 3], ["esquive", 15], ["percant", 0]], "img": "./img/card-36.jpg"}, {"n": "Zamasu", "p": 13, "k": 5, "e": -1, "a": [["rayon", 4], ["immortel", 0]], "img": "./img/card-37.jpg"}, {"n": "Goku Black", "p": 17, "k": 7, "e": -1, "a": [["rayon", 6], ["esquive", 15]], "img": "./img/card-38.jpg"}, {"n": "Hit", "p": 15, "k": 6, "e": -1, "a": [["rayon", 5], ["percant", 0], ["esquive", 35]], "img": "./img/card-39.jpg"}, {"n": "Beerus", "p": 20, "k": 8, "e": -1, "a": [["divin", 0], ["hakai", 0]], "img": "./img/card-40.jpg"}, {"n": "Whis", "p": 22, "k": 8, "e": -1, "a": [["divin", 0], ["retour", 0]], "img": "./img/card-41.jpg"}, {"n": "Broly", "p": 18, "k": 7, "e": -1, "a": [["rayon", 6], ["legendaire", 6]], "img": "./img/card-42.jpg"}, {"n": "Jiren", "p": 20, "k": 8, "e": -1, "a": [["onde", 2], ["solitaire", 0]], "img": "./img/card-43.jpg"}, {"n": "Toppo", "p": 17, "k": 7, "e": -1, "a": [["rayon", 8]], "img": "./img/card-44.jpg"}, {"n": "Kale", "p": 7, "k": 3, "e": -1, "a": [["furie", 2]], "img": "./img/card-45.jpg"}, {"n": "Caulifla", "p": 8, "k": 3, "e": -1, "a": [["rayon", 4]], "img": "./img/card-46.jpg"}, {"n": "Kefla", "p": 18, "k": 5, "e": -1, "a": [["rayon", 6], ["gigantic", 0]], "img": "./img/card-47.jpg"}, {"n": "Goku Ultra Instinct", "p": 21, "k": 8, "e": 1, "a": [["rayon", 5], ["esquive", 40], ["contre", 4]], "img": "./img/card-48.jpg"}, {"n": "Vegeta Ultra Ego", "p": 20, "k": 8, "e": 3, "a": [["rayon", 5], ["ultraego", 3]], "img": "./img/card-49.jpg"}, {"n": "Goten", "p": 5, "k": 2, "e": -1, "a": [["rayon", 3]], "img": "./img/card-50.jpg"}];
+const CARDS = [{"n": "Son Goku", "p": 7, "k": 3, "e": -1, "a": [["rayon", 4]], "img": "./img/card-00.jpg"}, {"n": "Goku Super Saiyan", "p": 13, "k": 5, "e": 0, "a": [["rayon", 5], ["colere", 3]], "img": "./img/card-01.jpg"}, {"n": "Vegeta", "p": 8, "k": 3, "e": -1, "a": [["rayon", 4]], "img": "./img/card-02.jpg"}, {"n": "Vegeta Super Saiyan", "p": 13, "k": 5, "e": 2, "a": [["rayon", 5], ["fierte", 2]], "img": "./img/card-03.jpg"}, {"n": "Son Gohan", "p": 5, "k": 2, "e": -1, "a": [["rayon", 3], ["furie", 3]], "img": "./img/card-04.jpg"}, {"n": "Gohan Super Saiyan 2", "p": 16, "k": 6, "e": 4, "a": [["rayon", 5], ["furie", 2], ["perefils", 2]], "img": "./img/card-05.jpg"}, {"n": "Piccolo", "p": 8, "k": 3, "e": -1, "a": [["rayon", 4], ["percant", 0], ["ki", 1]], "img": "./img/card-06.jpg"}, {"n": "Krillin", "p": 4, "k": 2, "e": -1, "a": [["rayon", 3], ["percant", 0], ["ecole", 1]], "img": "./img/card-07.jpg"}, {"n": "Yamcha", "p": 3, "k": 1, "e": -1, "a": [["furie", 1]], "img": "./img/card-08.jpg"}, {"n": "Tenshinhan", "p": 5, "k": 2, "e": -1, "a": [["taiyoken", 25], ["ki", 1]], "img": "./img/card-09.jpg"}, {"n": "Chaozu", "p": 2, "k": 1, "e": -1, "a": [["kinesis", 12], ["explosion", 4]], "img": "./img/card-10.jpg"}, {"n": "Bulma", "p": 1, "k": 1, "e": -1, "a": [["gravite", 3], ["scouter", 1]], "img": "./img/card-11.jpg"}, {"n": "Tortue Géniale", "p": 3, "k": 2, "e": -1, "a": [["maitrekame", 2], ["mafuba", 12]], "img": "./img/card-12.jpg"}, {"n": "Oolong", "p": 1, "k": 1, "e": -1, "a": [["leurre", 0]], "img": "./img/card-13.jpg"}, {"n": "Puar", "p": 1, "k": 1, "e": -1, "a": [["copie", 0]], "img": "./img/card-14.jpg"}, {"n": "Yajirobé", "p": 2, "k": 1, "e": -1, "a": [["senzu", 2]], "img": "./img/card-15.jpg"}, {"n": "C-18", "p": 10, "k": 4, "e": -1, "a": [], "img": "./img/card-16.jpg"}, {"n": "C-17", "p": 11, "k": 4, "e": -1, "a": [["barriere", 2], ["esquive", 10]], "img": "./img/card-17.jpg"}, {"n": "C-16", "p": 9, "k": 4, "e": -1, "a": [["explosion", 6]], "img": "./img/card-18.jpg"}, {"n": "Cell", "p": 10, "k": 4, "e": -1, "a": [["cellabs", 0]], "img": "./img/card-19.jpg"}, {"n": "Cell parfait", "p": 16, "k": 6, "e": 19, "a": [["rayon", 6], ["cellulaire", 2]], "img": "./img/card-20.jpg"}, {"n": "Freezer", "p": 8, "k": 3, "e": -1, "a": [["rayon", 4]], "img": "./img/card-21.jpg"}, {"n": "Freezer (forme finale)", "p": 12, "k": 5, "e": 21, "a": [["rayon", 5], ["deathball", 2]], "img": "./img/card-22.jpg"}, {"n": "Golden Freezer", "p": 17, "k": 7, "e": 22, "a": [["rayon", 6], ["percant", 0]], "img": "./img/card-23.jpg"}, {"n": "Majin Buu", "p": 13, "k": 5, "e": -1, "a": [["bonbon", 5], ["regen", 1]], "img": "./img/card-24.jpg"}, {"n": "Kid Buu", "p": 18, "k": 7, "e": 26, "a": [["regen", 2]], "img": "./img/card-25.jpg"}, {"n": "Super Buu", "p": 16, "k": 6, "e": 24, "a": [["absorbAllie", 0]], "img": "./img/card-26.jpg"}, {"n": "Dabra", "p": 8, "k": 3, "e": -1, "a": [["petrif", 8]], "img": "./img/card-27.jpg"}, {"n": "Babidi", "p": 1, "k": 2, "e": -1, "a": [["majin", 8], ["sorcier", 2]], "img": "./img/card-28.jpg"}, {"n": "Vegeta Majin", "p": 15, "k": 5, "e": 2, "a": [["rayon", 5], ["finalexp", 5]], "img": "./img/card-29.jpg"}, {"n": "Son Goku enfant", "p": 3, "k": 1, "e": -1, "a": [["ozaru", 4]], "img": "./img/card-30.jpg"}, {"n": "Trunks", "p": 6, "k": 3, "e": -1, "a": [["rayon", 3], ["epee", 0]], "img": "./img/card-31.jpg"}, {"n": "Trunks Super Saiyan", "p": 12, "k": 4, "e": 31, "a": [["rayon", 4], ["epee", 0], ["burning", 2]], "img": "./img/card-32.jpg"}, {"n": "Gotenks", "p": 15, "k": 4, "e": -1, "a": [["explosion", 5], ["esquive", 10], ["ghost", 3]], "img": "./img/card-33.jpg"}, {"n": "Vegetto", "p": 19, "k": 6, "e": -1, "a": [["rayon", 7], ["double", 2], ["esquive", 10], ["superiorite", 2]], "img": "./img/card-34.jpg"}, {"n": "Vegetto Super Saiyan", "p": 25, "k": 8, "e": 34, "a": [["rayon", 7], ["double", 2], ["esquive", 10]], "img": "./img/card-35.jpg"}, {"n": "Gogeta blue", "p": 22, "k": 7, "e": -1, "a": [["rayon", 7], ["double", 2], ["temps", 3], ["esquive", 15], ["percant", 0]], "img": "./img/card-36.jpg"}, {"n": "Zamasu", "p": 13, "k": 5, "e": -1, "a": [["rayon", 4], ["immortel", 0]], "img": "./img/card-37.jpg"}, {"n": "Goku Black", "p": 17, "k": 7, "e": -1, "a": [["rayon", 6], ["esquive", 15]], "img": "./img/card-38.jpg"}, {"n": "Hit", "p": 15, "k": 6, "e": -1, "a": [["rayon", 5], ["percant", 0], ["esquive", 35]], "img": "./img/card-39.jpg"}, {"n": "Beerus", "p": 20, "k": 8, "e": -1, "a": [["divin", 0], ["hakai", 0]], "img": "./img/card-40.jpg"}, {"n": "Whis", "p": 22, "k": 8, "e": -1, "a": [["divin", 0], ["retour", 0]], "img": "./img/card-41.jpg"}, {"n": "Broly", "p": 18, "k": 7, "e": -1, "a": [["rayon", 6], ["legendaire", 6]], "img": "./img/card-42.jpg"}, {"n": "Jiren", "p": 20, "k": 8, "e": -1, "a": [["onde", 2], ["solitaire", 0]], "img": "./img/card-43.jpg"}, {"n": "Toppo", "p": 17, "k": 7, "e": -1, "a": [["rayon", 8]], "img": "./img/card-44.jpg"}, {"n": "Kale", "p": 7, "k": 3, "e": -1, "a": [["furie", 2]], "img": "./img/card-45.jpg"}, {"n": "Caulifla", "p": 8, "k": 3, "e": -1, "a": [["rayon", 4]], "img": "./img/card-46.jpg"}, {"n": "Kefla", "p": 18, "k": 5, "e": -1, "a": [["rayon", 6], ["gigantic", 0]], "img": "./img/card-47.jpg"}, {"n": "Goku Ultra Instinct", "p": 21, "k": 8, "e": 1, "a": [["rayon", 5], ["esquive", 40], ["contre", 4]], "img": "./img/card-48.jpg"}, {"n": "Vegeta Ultra Ego", "p": 20, "k": 8, "e": 3, "a": [["rayon", 5], ["ultraego", 3]], "img": "./img/card-49.jpg"}, {"n": "Goten", "p": 5, "k": 2, "e": -1, "a": [["rayon", 3]], "img": "./img/card-50.jpg"}];
 const BGS = ["./img/bg-0.jpg", "./img/bg-1.jpg", "./img/bg-2.jpg", "./img/bg-3.jpg", "./img/bg-4.jpg"];
 /* ---------- Réglages et constantes ---------- */
 const HUMAN = 0, AI = 1, HAND_SIZE = 5, MAX_ROUNDS = 3, ROUNDS_TO_WIN = 2, DECK_MAX = 20;
@@ -702,6 +707,7 @@ const TUTO = [
 const BONUS_INFO = {
   sorcier: { titre: 'Sorcier (Babidi) : +2 ATT aux Démons alliés', svg: '<svg viewBox="0 0 24 24"><path d="M12 2l3 7h-6zM6 22l6-13 6 13z" fill="#b0307a"/></svg>' },
   petrifie: { titre: 'Pétrifié (Dabra) : aucun bonus ni soin', svg: '<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="#8a8a8a"/></svg>' },
+  kame: { titre: 'Maître Kame / École Kame : bonus aux Terriens alliés', svg: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="9" ry="7" fill="#2e7d32"/></svg>' },
   soutien: { titre: 'Soutien (Krillin) : +1 ATT', svg: '<svg viewBox="0 0 24 24"><path d="M5 13l7-6 7 6M5 19l7-6 7 6" stroke="#1e5fb8" stroke-width="2.5" fill="none"/></svg>' },
   camp: { titre: 'Tempérament : +1 ATT par camp partagé avec un allié (maximum +2)', svg: '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5" fill="#6a2c91"/><circle cx="16" cy="12" r="4.5" fill="#6a2c91"/></svg>' },
   enrage: { titre: 'Saiyan enragé : tu es mené, +1 ATT', svg: '<svg viewBox="0 0 24 24"><polygon points="12,2 17,11 14,11 19,22 5,9 10,9 7,2" fill="#d7261e"/></svg>' },
@@ -712,8 +718,13 @@ const BONUS_INFO = {
   lienBulma: { titre: 'Lien Touche pas à ma Bulma ! : +2 ATT pendant deux tours', svg: '<svg viewBox="0 0 24 24"><path d="M8 12h8M12 8v8" stroke="#2e9e44" stroke-width="3" stroke-linecap="round"/><circle cx="6" cy="12" r="3.5" fill="none" stroke="#2e9e44" stroke-width="2"/><circle cx="18" cy="12" r="3.5" fill="none" stroke="#2e9e44" stroke-width="2"/></svg>' },
   namek: { titre: 'Namek : en début de tour, soigne 1 dégât à tes combattants blessés', svg: '<svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="#2e9e44" opacity=".75"/></svg>' }
 };
-const NAMES = {rayon:'Rayon d\'énergie', double:'Double rayon', furie:'Furie', regen:'Régénération', absorb:'Assimilation', soutien:'Soutien', divin:'Divin', explosion:'Explosion', onde:'Onde de choc', scouter:'Scouter', esquive:'Esquive', ki:'Maîtrise du Ki', absorbKi:'Absorption', lien:'Lien spécial', percant:'Attaque perçante', taiyoken:'Taiyoken', mafuba:'Mafuba', leurre:'Métamorphose (leurre)', copie:'Métamorphose', senzu:'Senzu', sorcier:'Sorcier', ozaru:'Ozaru', epee:'Épée', petrif:'Crachat pétrifiant', bonbon:'Bonbon', immortel:'Immortel', barriere:'Barrière', cellabs:'Absorption des androïdes', absorbAllie:'Absorption', finalexp:'Final Explosion', temps:'Fusion temporaire', legendaire:'Super Saiyan légendaire', solitaire:'Solitaire', ultraego:'Ultra Ego', hakai:'Hakai', retour:'Retour temporel', contre:'Contre-attaque', colere:'Colère de Namek', fierte:'Fierté du Prince', perefils:'Kamehameha père-fils', cellulaire:'Régénération cellulaire', deathball:'Death Ball', burning:'Burning Attack', ghost:'Super Ghost Kamikaze', superiorite:'Supériorité', gigantic:'Gigantic Ray'};
+const NAMES = {rayon:'Rayon d\'énergie', double:'Double rayon', furie:'Furie', regen:'Régénération', absorb:'Assimilation', soutien:'Soutien', divin:'Divin', explosion:'Explosion', onde:'Onde de choc', scouter:'Scouter', esquive:'Esquive', ki:'Maîtrise du Ki', absorbKi:'Absorption', lien:'Lien spécial', percant:'Attaque perçante', taiyoken:'Taiyoken', mafuba:'Mafuba', leurre:'Métamorphose (leurre)', copie:'Métamorphose', senzu:'Senzu', sorcier:'Sorcier', ozaru:'Ozaru', epee:'Épée', petrif:'Crachat pétrifiant', bonbon:'Bonbon', immortel:'Immortel', barriere:'Barrière', cellabs:'Absorption des androïdes', absorbAllie:'Absorption', finalexp:'Final Explosion', temps:'Fusion temporaire', legendaire:'Super Saiyan légendaire', solitaire:'Solitaire', ultraego:'Ultra Ego', hakai:'Hakai', retour:'Retour temporel', contre:'Contre-attaque', colere:'Colère de Namek', fierte:'Fierté du Prince', perefils:'Kamehameha père-fils', cellulaire:'Régénération cellulaire', deathball:'Death Ball', burning:'Burning Attack', ghost:'Super Ghost Kamikaze', superiorite:'Supériorité', gigantic:'Gigantic Ray', kinesis:'Télékinésie', majin:'Contrôle mental', maitrekame:'Maître Kame', ecole:'École Kame', gravite:'Chambre de gravité'};
 const ICONS = {
+  kinesis:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#29a3f0" stroke-width="2.5" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="3.5" fill="#29a3f0"/></svg>',
+  majin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#7b1fa2"/><path d="M6 17V7l6 6 6-6v10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>',
+  maitrekame:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="9" ry="7" fill="#2e7d32"/><path d="M6 14h12M12 8v12" stroke="#a5d6a7" stroke-width="1.5"/></svg>',
+  ecole:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f57c00"/><text x="12" y="16.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">亀</text></svg>',
+  gravite:'<svg viewBox="0 0 24 24"><path d="M12 3v14M6 11l6 6 6-6" stroke="#455a64" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 21h16" stroke="#455a64" stroke-width="3" stroke-linecap="round"/></svg>',
   colere:'<svg viewBox="0 0 24 24"><path d="M12 2c2 4 6 5 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 1 4 3 4-1-3 0-6 0-8z" fill="#ffb300"/></svg>',
   fierte:'<svg viewBox="0 0 24 24"><path d="M3 18h18l-2-10-4 4-3-7-3 7-4-4z" fill="#1e5fb8"/></svg>',
   perefils:'<svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3" fill="#29a3f0"/><circle cx="16" cy="11" r="2.4" fill="#29a3f0"/><path d="M3 20c1-4 9-4 10 0M11 20c1-3 8-3 9 0" fill="#29a3f0"/></svg>',
@@ -825,8 +836,9 @@ const LIENS_SPECIAUX = [
   { key: 'pere-fils-goku', nom: 'Père fils', a: n => ['Son Goku','Goku Super Saiyan','Goku Ultra Instinct'].includes(n), b: n => ['Son Gohan','Gohan Super Saiyan 2','Goten'].includes(n) },
   { key: 'pere-fils-vegeta', nom: 'Père fils', a: n => FAM_OF[n] === 'vegeta', b: n => FAM_OF[n] === 'trunks' }
 ];
+const nomLien = x => typeof x === 'object' ? (x.alias || CARDS[x.id].n) : CARDS[x].n;
 function lienSpecial(aId,bId){
-  const a=CARDS[aId].n,b=CARDS[bId].n;
+  const a=nomLien(aId),b=nomLien(bId);
   return LIENS_SPECIAUX.find(l => (l.a(a)&&l.b(b)) || (l.a(b)&&l.b(a)));
 }
 const RIVAUX = [['gohan', 'cell'], ['goku', 'freezer'], ['vegeta', 'freezer'], ['goku', 'jiren'], ['goku', 'hit'], ['gohan', 'buu']];
@@ -1188,6 +1200,7 @@ function detailATT(p, s, sansCond){
   [...new Set((inst.liensActifs || []).map(l => l.type === 'bulma' ? 'lienBulma' : 'lienPere'))].forEach(k => bonus.push(k));
   sl.forEach((o, j) => { if (o && j !== s && hasAb(o, 'soutien')){ v += 1; bonus.push('soutien'); } });
   const cs = campsDe(inst);
+  if (cs.includes('terrien')) sl.forEach((o, j) => { if (!o || j === s) return; const k = abVal(o.id, 'maitrekame') + abVal(o.id, 'ecole'); if (k){ v += k; if (!bonus.includes('kame')) bonus.push('kame'); } });
   if (cs.includes('demon')) sl.forEach((o, j) => { if (o && j !== s && hasAb(o, 'sorcier')){ v += abVal(o.id, 'sorcier'); if (!bonus.includes('sorcier')) bonus.push('sorcier'); } });
   if (cs.length){
     // Tempérament : +1 par camp partagé avec au moins un allié, au maximum +2
@@ -1205,8 +1218,18 @@ function detailATT(p, s, sansCond){
   return { v, bonus };
 }
 function att(p, s){ return detailATT(p, s).v; }
-function totalSansCond(p){ return idx().reduce((a, s) => a + detailATT(p, s, true).v, 0); }
-function total(p){ return idx().reduce((a, s) => a + att(p, s), 0); }
+// Contrôle d'un combattant par une petite carte adverse, tant qu'elle est en vie : 'fige' (Chaozu) ou 'majin' (Babidi)
+function controle(p, s){
+  const o = P[p].slots[s]; if (!o) return null;
+  const vivant = u => !!u && P[1 - p].slots.some(x => x && x.uid === u);
+  if (vivant(o.majin)) return 'majin';
+  if (vivant(o.fige)) return 'fige';
+  return null;
+}
+// Total : un combattant figé ne compte pas ; un combattant marqué du M compte pour l'autre joueur
+function totalAvec(p, f){ return idx().reduce((a, s) => a + (controle(p, s) ? 0 : f(p, s)) + (controle(1 - p, s) === 'majin' ? f(1 - p, s) : 0), 0); }
+function totalSansCond(p){ return totalAvec(p, (q, s) => detailATT(q, s, true).v); }
+function total(p){ return totalAvec(p, att); }
 function strongest(p, onlyStrikable){
   let best = -1, bv = -Infinity;
   P[p].slots.forEach((o, s) => {
@@ -1258,12 +1281,23 @@ function hit(p, s, n, src, from){
       jour(`${qui}${CARDS[inst.id].n} est protégé : ${CARDS[P[p].slots[pr].id].n} reçoit le rayon à sa place.`);
       return hit(p, pr, n, src, from);
     }
-    // Leurre (Oolong) : il se métamorphose et reçoit le prochain rayon visant un allié
-    if (!hasAb(inst, 'leurre')){
-      const lr = P[p].slots.findIndex(o => o && hasAb(o, 'leurre') && !o.leurreUsed);
+    // Taiyoken (Tenshinhan) : tant qu'il est en vie, chaque rayon adverse peut rater
+    const tai = P[p].slots.reduce((m, o) => Math.max(m, o ? abVal(o.id, 'taiyoken') : 0), 0);
+    if (tai && Math.random() * 100 < tai){
+      jour(`${qui}Taiyoken : aveuglé, le tir rate ${CARDS[inst.id].n}.`); fxCase(p, s, 'esquive-case', 'TAIYOKEN', 1100);
+      return;
+    }
+    // Leurre (Oolong) : il prend à la place d'un allié un rayon qui le mettrait KO ; il survit au premier
+    if (!hasAb(inst, 'leurre') && n >= att(p, s)){
+      const lr = P[p].slots.findIndex(o => o && hasAb(o, 'leurre'));
       if (lr >= 0){
-        P[p].slots[lr].leurreUsed = true;
-        jour(`${qui}Métamorphose : ${CARDS[P[p].slots[lr].id].n} prend l'apparence de ${CARDS[inst.id].n} et reçoit le rayon.`);
+        const ol = P[p].slots[lr];
+        jour(`${qui}Métamorphose : ${CARDS[ol.id].n} prend l'apparence de ${CARDS[inst.id].n} et reçoit le rayon.`);
+        if (!ol.leurreUsed){
+          ol.leurreUsed = true;
+          jour(`${CARDS[ol.id].n} reprend sa forme : il survit au coup.`); fxCase(p, lr, 'esquive-case', 'LEURRE', 1100);
+          return;
+        }
         return hit(p, lr, n, src, from);
       }
     }
@@ -1515,6 +1549,22 @@ function legendaire(p){
 }
 function liensDebutTour(p){
   const sl = P[p].slots;
+  // Chambre de gravité (Bulma) : tes Saiyans s'entraînent tant qu'elle est en vie
+  const grav = sl.reduce((m, o) => Math.max(m, o ? abVal(o.id, 'gravite') : 0), 0);
+  if (grav){
+    let n = 0;
+    sl.forEach(o => { if (o && instCamp(o, 'saiyan') && !o.petrifie && (o.grav || 0) < grav){ o.grav = (o.grav || 0) + 1; o.bonus += 1; n++; } });
+    if (n) jour(`Chambre de gravité : ${n} Saiyan${n > 1 ? 's' : ''} de ${nom(p)} gagne${n > 1 ? 'nt' : ''} +1 ATT.`);
+  }
+  // Senzu (Yajirobé) : soigne le plus blessé à chaque tour
+  sl.forEach(o => {
+    const sz = o ? abVal(o.id, 'senzu') : 0; if (!sz) return;
+    const j = meilleureBlessure(p);
+    if (j >= 0){ const t = sl[j], g = Math.min(sz, t.dmg); t.dmg -= g; jour(`Senzu : ${CARDS[t.id].n} récupère ${g} ATT.`); coeurs(p); }
+  });
+  // École Kame (Krillin) : +1 Ki par tour
+  const ec = sl.reduce((a, o) => a + (o ? abVal(o.id, 'ecole') : 0), 0);
+  if (ec && P[p].ki < R.kiMax){ P[p].ki = Math.min(R.kiMax, P[p].ki + ec); jour(`École Kame : ${nom(p)} gagne ${ec} Ki.`); }
   sl.forEach(o => { const r = o && !o.petrifie ? abVal(o.id, 'cellulaire') : 0; if (r && o.dmg > 0){ const g = Math.min(r, o.dmg); o.dmg -= g; jour(`Régénération cellulaire : ${CARDS[o.id].n} récupère ${g} ATT.`); coeurs(p); } });
   if (sl.some(o => o && nomC(o.id) === 'Piccolo')){
     let soigne = false;
@@ -1705,8 +1755,11 @@ function peutCharger(p){ return P[p].ki < R.kiMax && chargeAutorisee(p); }
 function genkidama(p){
   if (over) return;
   const cible = 1 - p;
-  jour(`${nom(p)} : Genkidama ! 6 dégâts à chaque combattant ennemi.`);
-  P[cible].slots.forEach((inst, s) => { if (inst) hit(cible, s, 6, 'Genkidama'); });
+  // Énergie de la Terre : +1 dégât par combattant à 3 ATT ou moins sur le plateau du lanceur
+  const terre = idx().filter(s => P[p].slots[s] && att(p, s) <= 3).length;
+  const deg = 6 + terre;
+  jour(`${nom(p)} : Genkidama ! ${deg} dégâts à chaque combattant ennemi${terre ? ` (Énergie de la Terre : +${terre})` : ''}.`);
+  P[cible].slots.forEach((inst, s) => { if (inst) hit(cible, s, deg, 'Genkidama'); });
   P[p].ki = 0;
   genkiFx();
 }
@@ -1991,11 +2044,16 @@ const CAP_TXT = {
   epee: "Épée (Trunks) : son rayon inflige le double de dégâts à Freezer et aux cyborgs.",
   ozaru: "Ozaru : posé quand ton total est inférieur à celui de l'adversaire, il se transforme et gagne la valeur indiquée en ATT.",
   sorcier: "Sorcier (Babidi) : tes Démons gagnent la valeur indiquée en ATT tant qu'il est en jeu.",
-  senzu: "Senzu : à sa pose, ton combattant le plus blessé récupère tous ses dégâts.",
-  copie: "Métamorphose (Puar) : à sa pose, il rejoint le camp le plus présent chez tes combattants, pour activer un Tempérament.",
-  leurre: "Métamorphose (Oolong) : il prend l'apparence d'un allié et reçoit le prochain rayon qui le vise, une fois.",
+  senzu: "Senzu (Yajirobé) : à sa pose, ton combattant le plus blessé récupère tous ses dégâts. Ensuite, tant qu'il est en vie, il soigne la valeur indiquée au plus blessé au début de chacun de tes tours.",
+  copie: "Métamorphose (Puar) : à sa pose, il prend l'apparence du partenaire qui manque à un allié pour déclencher un lien spécial (Bulma pour Vegeta, Gohan pour Goku…), et rejoint le camp le plus présent chez tes combattants.",
+  leurre: "Métamorphose (Oolong) : tant qu'il est en vie, il prend à la place d'un allié tout rayon qui le mettrait KO. Il survit au premier (il reprend sa forme), le second le met KO.",
+  kinesis: "Télékinésie (Chaozu) : à sa pose, fige le combattant adverse le plus fort dont l'ATT ne dépasse pas la valeur (sauf un Dieu). Tant que Chaozu est en vie, ce combattant ne compte plus dans le total, ne peut ni évoluer ni fusionner.",
+  majin: "Contrôle mental (Babidi) : à sa pose, marque du M le combattant adverse le plus fort dont l'ATT ne dépasse pas la valeur (sauf un Dieu). Tant que Babidi est en vie, son ATT compte pour toi et plus pour l'adversaire ; il ne peut ni évoluer ni fusionner.",
+  maitrekame: "Maître Kame (Tortue Géniale) : tant qu'il est en vie, tes autres Terriens gagnent la valeur indiquée en ATT.",
+  ecole: "École Kame (Krillin) : tant qu'il est en vie, tes autres Terriens gagnent +1 ATT et tu gagnes 1 Ki de plus au début de chacun de tes tours.",
+  gravite: "Chambre de gravité (Bulma) : tant qu'elle est en vie, tes Saiyans gagnent +1 ATT au début de chacun de tes tours (jusqu'à la valeur indiquée chacun).",
   mafuba: "Mafuba : à sa pose, scelle (met KO) le Démon adverse le plus fort dont l'ATT ne dépasse pas la valeur. Tortue Géniale est mise KO aussi.",
-  taiyoken: "Taiyoken : à sa pose, l'adversaire est aveuglé. Son prochain rayon rate.",
+  taiyoken: "Taiyoken (Tenshinhan) : tant qu'il est en vie, chaque rayon adverse a la valeur indiquée en % de chances de rater.",
   percant: "Attaque perçante (Kienzan, Makankosappo, assassinat de Hit) : son rayon ignore l'esquive et la barrière cyborg.",
   rayon: "Rayon d'énergie (Kamehameha, Galick Gun, Death Beam...) : quand la carte est posée, tu choisis un combattant ennemi et il subit ses dégâts.",
   double: 'Double rayon : à son entrée en jeu, son rayon touche deux combattants ennemis différents (tu choisis les deux cibles).',
@@ -2113,8 +2171,8 @@ $('zoomCarte').querySelector('.box').addEventListener('click', e => {
   explique(z.dataset.ex);
 });
 $('zoomCarte').onclick = e => { e.stopPropagation(); $('zoomCarte').classList.add('hidden'); render(); resumeAI(); };
-const BONUS_COULEUR = { sorcier: '#b0307a', petrifie: '#6b6b6b', soutien: '#1e5fb8', camp: '#7b3fc4', enrage: '#d7261e', survie: '#0e7c86', allie: '#2e7d32', rival: '#795548', lienPere: '#e07b00', lienBulma: '#c2185b', namek: '#558b2f' };
-const BONUS_COURT = { sorcier: 'sorcier', petrifie: 'pétrifié', soutien: 'soutien', camp: 'tempérament', enrage: 'enragé', survie: 'survie', allie: 'allié', rival: 'rival', lienPere: 'lien Père fils', lienBulma: 'lien Bulma' };
+const BONUS_COULEUR = { kame: '#2e7d32', sorcier: '#b0307a', petrifie: '#6b6b6b', soutien: '#1e5fb8', camp: '#7b3fc4', enrage: '#d7261e', survie: '#0e7c86', allie: '#2e7d32', rival: '#795548', lienPere: '#e07b00', lienBulma: '#c2185b', namek: '#558b2f' };
+const BONUS_COURT = { kame: 'école Kame', sorcier: 'sorcier', petrifie: 'pétrifié', soutien: 'soutien', camp: 'tempérament', enrage: 'enragé', survie: 'survie', allie: 'allié', rival: 'rival', lienPere: 'lien Père fils', lienBulma: 'lien Bulma' };
 const CAMP_LABEL = { saiyan: 'Saiyan', terrien: 'Terrien', namek: 'Namek', demon: 'Démon', dieu: 'Dieu', cyborg: 'Cyborg', boss: 'Boss', u6: 'Univers 6', u11: 'Univers 11' };
 function showInspect(s){
   const inst = P[AI].slots[s];
@@ -2185,7 +2243,7 @@ function peutJouer(p, i, s){
   if (FUSION_RES.includes(c.n)) return false;
   if (c.n === 'Vegeta Majin' && !me.slots.some(x => x && CARDS[x.id].n === 'Babidi')) return false;
   if (c.e < 0){ if (me.slots[s] !== null) return false; }
-  else if (!me.slots[s] || me.slots[s].id !== c.e) return false;
+  else if (!me.slots[s] || me.slots[s].id !== c.e || controle(p, s)) return false;
   return coutCarte(p, i, s) <= me.ki;
 }
 function jouable(p, i){ return idx().some(s => peutJouer(p, i, s)); }
@@ -2207,8 +2265,12 @@ function apercu(i, s){ return apercuPour(HUMAN, i, s); }
 
 // Intérêt d'une cible de rayon pour l'IA : dégâts réellement infligés, bonus si le coup met KO
 function valeurCibleRayon(q, k, n){
-  const v = att(q, k);
-  return Math.min(n, v) + (v <= n ? 3 : 0) + v / 100;
+  const v = att(q, k), o = P[q].slots[k];
+  if (controle(q, k) === 'majin') return -10;          // il se bat pour le tireur : on ne le frappe pas
+  let b = controle(q, k) === 'fige' ? -2 : 0;          // un figé ne compte pas dans le total
+  // Tuer Chaozu ou Babidi libère le combattant qu'il tient
+  if (o && o.uid && v <= n) P[1 - q].slots.forEach((x, j) => { if (x && (x.fige === o.uid || x.majin === o.uid)) b += att(1 - q, j) * (x.majin === o.uid ? 2 : 1); });
+  return Math.min(n, v) + (v <= n ? 3 : 0) + v / 100 + b;
 }
 // Valeur estimée des effets d'entrée (Hakai, Bonbon, Mafuba, Senzu...) pour l'IA
 function valeurEffets(p, id){
@@ -2218,8 +2280,14 @@ function valeurEffets(p, id){
   const bb = abVal(id, 'bonbon'); if (bb) v += forte((o, j) => !hasAb(o, 'immortel') && att(opp, j) <= bb);
   const mf = abVal(id, 'mafuba'); if (mf){ const g = forte((o, j) => instCamp(o, 'demon') && att(opp, j) <= mf); v += g ? g - CARDS[id].p : 0; }
   const pt = abVal(id, 'petrif'); if (pt) v += forte((o, j) => !o.petrifie && att(opp, j) <= pt) ? 2 : 0;
-  if (aAb(id, 'senzu')) v += P[p].slots.reduce((m, o) => Math.max(m, o ? o.dmg : 0), 0);
+  if (aAb(id, 'senzu')) v += P[p].slots.reduce((m, o) => Math.max(m, o ? o.dmg : 0), 0) + 2;
   if (aAb(id, 'taiyoken') && P[opp].hand.some(h => abVal(h, 'rayon'))) v += 2;
+  const libre = (o, j) => !instCamp(o, 'dieu') && !controle(opp, j) && !o.fige && !o.majin;
+  const kin = abVal(id, 'kinesis'); if (kin) v += forte((o, j) => libre(o, j) && att(opp, j) <= kin);
+  const mj = abVal(id, 'majin'); if (mj) v += 2 * forte((o, j) => libre(o, j) && att(opp, j) <= mj);
+  const kame = abVal(id, 'maitrekame') + abVal(id, 'ecole'); if (kame) v += kame * P[p].slots.filter(o => o && instCamp(o, 'terrien')).length + (aAb(id, 'ecole') ? 2 : 0);
+  if (aAb(id, 'gravite')) v += 2 * P[p].slots.filter(o => o && instCamp(o, 'saiyan')).length;
+  if (aAb(id, 'leurre')) v += P[p].slots.some(Boolean) ? 2 : 0;
   if (aAb(id, 'retour') && !P[p].whisUsee && snapTour[opp] && snapTour[opp].seq === seqActions - 1) v += 6;
   if (aAb(id, 'absorbAllie')) v += P[p].slots.some(Boolean) ? 2 : 0;
   const nbE = P[opp].slots.filter(Boolean).length;
@@ -2287,13 +2355,13 @@ function animerCarteJouee(i, s){
   animJusquA = performance.now() + DUREE_CARTE_JOUEE;
   anim.onfinish = () => clone.remove();
 }
-let uidInst = 0; // identifiant unique de chaque combattant posé (les liens spéciaux sont mémorisés par combattant, pas par emplacement)
+let uidInst = Date.now(); // identifiant unique de chaque combattant posé (les liens spéciaux sont mémorisés par combattant, pas par emplacement)
 function activerLiensSpeciaux(p){
   const sl=P[p].slots;
   for(let s=0;s<sl.length;s++) for(let j=s+1;j<sl.length;j++){
     const a=sl[s], b=sl[j]; if(!a||!b) continue;
     if(!a.uid) a.uid=++uidInst; if(!b.uid) b.uid=++uidInst;
-    const lien=lienSpecial(a.id,b.id); if(!lien) continue;
+    const lien=lienSpecial(a,b); if(!lien) continue;
     const key=`${lien.key}:${Math.min(a.uid,b.uid)}:${Math.max(a.uid,b.uid)}`;
     a.liensDeclenches=a.liensDeclenches||[]; b.liensDeclenches=b.liensDeclenches||[];
     if(a.liensDeclenches.includes(key)||b.liensDeclenches.includes(key)) continue;
@@ -2382,6 +2450,11 @@ function liensPose(p, s){
   }
 }
 // Cible automatique : le combattant adverse le plus fort qui respecte la condition
+function meilleureBlessure(q){
+  let best = -1, bd = 0;
+  P[q].slots.forEach((o, j) => { if (o && !o.petrifie && o.dmg > bd){ bd = o.dmg; best = j; } });
+  return best;
+}
 function meilleureCible(q, ok){
   let best = -1, bv = -Infinity;
   P[q].slots.forEach((o, j) => { if (o && ok(o, j)){ const v = att(q, j); if (v > bv){ bv = v; best = j; } } });
@@ -2453,8 +2526,29 @@ function effetsEntree(p, id, inst){
     const c = Object.keys(compte).sort((a, b) => compte[b] - compte[a])[0];
     if (c){ inst.campCopie = c; jour(`Métamorphose : ${CARDS[id].n} rejoint le camp ${CAMP_LABEL[c]}.`); }
   }
-  // Taiyoken (Tenshinhan) : le prochain rayon adverse rate
-  if (aAb(id, 'taiyoken')){ P[opp].aveugle = true; jour(`Taiyoken : ${nom(opp)} est aveuglé, son prochain rayon ratera.`); }
+  // Puar : prend l'apparence du partenaire qui manque à un allié (lien spécial)
+  if (aAb(id, 'copie') && !inst.alias){
+    const sl = P[p].slots;
+    for (const o of sl){
+      if (!o || o === inst) continue;
+      const n = ['Bulma', 'Son Gohan', 'Son Goku', 'Trunks', 'Vegeta'].find(x => { const l = lienSpecial(o, ID[x]); return l && !sl.some(y => y && y !== o && y !== inst && lienSpecial(o, y) === l); });
+      if (n){ inst.alias = n; jour(`Métamorphose : ${CARDS[id].n} prend l'apparence de ${n} aux côtés de ${CARDS[o.id].n}.`); activerLiensSpeciaux(p); break; }
+    }
+  }
+  // Télékinésie (Chaozu) et Contrôle mental (Babidi) : tant que la petite carte est en vie
+  const libre = (o, j) => !instCamp(o, 'dieu') && !controle(opp, j) && !o.fige && !o.majin;
+  const kin = abVal(id, 'kinesis');
+  if (kin){
+    const t = meilleureCible(opp, (o, j) => libre(o, j) && att(opp, j) <= kin);
+    if (t >= 0){ P[opp].slots[t].fige = uidDe(inst); jour(`Télékinésie : ${CARDS[id].n} fige ${CARDS[P[opp].slots[t].id].n} tant qu'il est en vie.`); fxCase(opp, t, 'onde-fx forte', '', 900); }
+    else jour(`Télékinésie : aucun ennemi à figer (${kin} ATT maximum).`);
+  }
+  const mj = abVal(id, 'majin');
+  if (mj){
+    const t = meilleureCible(opp, (o, j) => libre(o, j) && att(opp, j) <= mj);
+    if (t >= 0){ P[opp].slots[t].majin = uidDe(inst); jour(`Contrôle mental : ${CARDS[id].n} marque ${CARDS[P[opp].slots[t].id].n} du M, il se bat pour ${nom(p)}.`); fxCase(opp, t, 'onde-fx forte', '', 900); }
+    else jour(`Contrôle mental : aucun ennemi à contrôler (${mj} ATT maximum).`);
+  }
   // Mafuba (Tortue Géniale) : scelle un Démon adverse, au prix de sa vie
   const mf = abVal(id, 'mafuba');
   if (mf){
@@ -2600,7 +2694,7 @@ function fusionsPossibles(p){
     for (let i = 0; i < NB; i++) for (let j = 0; j < NB; j++){
       if (i === j) continue;
       const a = me.slots[i], b = me.slots[j];
-      if (a && b && famOf(a.id) === f.a && famOf(b.id) === f.b && me.ki >= f.ki && !FUSION_EXCLU.includes(CARDS[a.id].n) && !FUSION_EXCLU.includes(CARDS[b.id].n)){ out.push({ f, i, j, hi }); return; }
+      if (a && b && !controle(p, i) && !controle(p, j) && famOf(a.id) === f.a && famOf(b.id) === f.b && me.ki >= f.ki && !FUSION_EXCLU.includes(CARDS[a.id].n) && !FUSION_EXCLU.includes(CARDS[b.id].n)){ out.push({ f, i, j, hi }); return; }
     }
   });
   return out;
@@ -2852,7 +2946,7 @@ function dessinerLiens(){
         { const c = campsDe(a).find(x => campsDe(b).includes(x)); if (c) trait({ p, s }, { p, s: j }, 'camp', c); }
         const fa = famOf(a.id), fb = famOf(b.id);
         if (fa && fb && paire(ALLIES, fa, fb)) trait({ p, s }, { p, s: j }, 'allie');
-        const special = lienSpecial(a.id, b.id);
+        const special = lienSpecial(a, b);
         if (special && lienActifEntre(a, b, special)) trait({ p, s }, { p, s: j }, special.key);
         const effet = lienEffet(a.id, b.id); if (effet) trait({ p, s }, { p, s: j }, effet.key);
       }
@@ -2875,7 +2969,10 @@ function fusionSlots(player){
   return fusionsPossibles(HUMAN).flatMap(o => [o.i, o.j]);
 }
 function slotHTML(player, s){
-  const html = carteSlotHTML(player, s), inst = P[player].slots[s];
+  let html = carteSlotHTML(player, s);
+  const ctl = controle(player, s);
+  if (ctl) html = html.replace('<div class="card ', `<div class="card ctl-${ctl} `).replace(/<\/div>\s*$/, `<span class="tag-ctl">${ctl === 'majin' ? 'M · pour ' + esc(nom(1 - player)) : 'FIGÉ'}</span></div>`);
+  const inst = P[player].slots[s];
   if (!inst || !inst.neuf) return html;
   const g = inst.neuf.apres - inst.neuf.avant;
   return html.replace('<div class="card ', `<div class="card neuf ${inst.neuf.fus ? 'neuf-fus ' : ''}`).replace(/<\/div>\s*$/, `<button type="button" class="tag-neuf" onclick="voirAvant(event,${player},${s})">${inst.neuf.fus ? 'FUSION' : 'ÉVOLUÉ'} ${g >= 0 ? '+' : ''}${g}</button></div>`);
@@ -3439,9 +3536,10 @@ let installPrompt = null;
   const ex = $('rgCarteEx'); if (ex && ID['Piccolo'] !== undefined) ex.innerHTML = cardHTML(ID['Piccolo'], { bonus: ['camp'] });
   // Capacités, rangées par famille, avec les cartes qui les ont
   const FAMILLES_CAP = [
+    ['Contrôle', ['kinesis', 'majin', 'taiyoken', 'leurre']],
     ['Attaque', ['rayon', 'double', 'percant', 'onde', 'deathball', 'ghost', 'gigantic', 'perefils', 'burning', 'explosion', 'finalexp', 'epee', 'hakai', 'bonbon', 'petrif', 'mafuba', 'contre', 'taiyoken']],
     ['Défense', ['esquive', 'barriere', 'superiorite', 'immortel', 'solitaire', 'divin', 'regen', 'cellulaire', 'leurre', 'ultraego', 'senzu']],
-    ['Ki et soutien', ['ki', 'absorbKi', 'soutien', 'sorcier', 'scouter', 'copie', 'retour']],
+    ['Ki et soutien', ['ki', 'absorbKi', 'soutien', 'maitrekame', 'ecole', 'gravite', 'sorcier', 'scouter', 'copie', 'retour']],
     ['Puissance et transformation', ['colere', 'fierte', 'furie', 'absorb', 'ozaru', 'legendaire', 'cellabs', 'absorbAllie', 'temps']]
   ];
   const porteurs = k => CARDS.filter(c => c.a.some(x => x[0] === k)).map(c => c.n);
