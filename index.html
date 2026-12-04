@@ -487,6 +487,33 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 .annonce-fx.or b{color:#ffe27a}.annonce-fx.rouge b{color:#ffd0cc}
 @keyframes annonceFond{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
 @keyframes annoncePop{0%{transform:scale(2.2);opacity:0}15%{transform:scale(.92);opacity:1}25%{transform:scale(1)}80%{transform:scale(1.04);opacity:1}100%{transform:scale(1.15);opacity:0}}
+.cine{position:fixed;inset:0;z-index:45;background:radial-gradient(circle,rgba(60,20,110,.94),rgba(5,2,12,.96));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:16px;overflow:hidden;touch-action:none}
+.cine.fus{background:radial-gradient(circle,rgba(130,85,0,.94),rgba(12,7,0,.96))}
+.cine h3{margin:0;font-size:28px;font-weight:900;letter-spacing:.03em;text-shadow:0 0 14px #b46cff}.cine.fus h3{text-shadow:0 0 14px #ffc107}
+.cine .qui{font-size:14px;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--you)}.cine .qui.ia{background:var(--ai)}
+.cine .scene{position:relative;width:min(230px,62vw);aspect-ratio:3/4}
+.cine .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
+.cine .av{animation:cineAvant 1.2s ease-in forwards}
+.cine.fus .av{width:70%!important;height:70%!important;top:15%!important}
+.cine.fus .av.g{animation-name:cineG}.cine.fus .av.d{animation-name:cineD;left:30%!important}
+.cine .ap{opacity:0;animation:cineApres .6s cubic-bezier(.2,.8,.3,1.4) 1.2s forwards;box-shadow:0 0 40px 10px rgba(180,108,255,.85)}.cine.fus .ap{box-shadow:0 0 40px 10px rgba(255,193,7,.85)}
+.cine .eclat{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;opacity:0;animation:cineEclat .7s ease-out 1.05s forwards;z-index:2}
+.cine .nom{font-size:18px;font-weight:700;opacity:0;animation:cineNom .4s 1.35s forwards}
+.cine .att{font-size:40px;font-weight:900}.cine .att small{font-size:16px;opacity:.75;margin-right:8px}
+@keyframes cineAvant{0%{transform:scale(.6);filter:brightness(1);opacity:0}20%{transform:scale(1);opacity:1}70%{transform:scale(1.04) rotate(-2deg);filter:brightness(1.8)}85%{transform:scale(1.06) rotate(2deg);opacity:1}100%{transform:scale(1.15);filter:brightness(6);opacity:0}}
+@keyframes cineG{0%{transform:translateX(-120%);opacity:0}25%{transform:translateX(-45%);opacity:1}70%{transform:translateX(-35%);filter:brightness(1.6);opacity:1}100%{transform:translateX(22%);filter:brightness(5);opacity:0}}
+@keyframes cineD{0%{transform:translateX(120%);opacity:0}25%{transform:translateX(45%);opacity:1}70%{transform:translateX(35%);filter:brightness(1.6);opacity:1}100%{transform:translateX(-22%);filter:brightness(5);opacity:0}}
+@keyframes cineApres{0%{transform:scale(.4);opacity:0;filter:brightness(6)}100%{transform:scale(1);opacity:1;filter:brightness(1)}}
+@keyframes cineEclat{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(18)}}
+@keyframes cineNom{to{opacity:1}}
+.slot-neuf,.card.neuf{position:relative}
+.card.neuf::after{content:'';position:absolute;inset:-3px;border:3px solid #b46cff;border-radius:inherit;pointer-events:none;animation:neufPulse 1s ease-in-out infinite alternate}
+.card.neuf.neuf-fus::after{border-color:#ffb300}
+@keyframes neufPulse{from{opacity:.35;box-shadow:0 0 3px currentColor}to{opacity:1;box-shadow:0 0 14px 3px #b46cff}}
+.card.neuf.neuf-fus::after{animation-name:neufPulseF}
+@keyframes neufPulseF{from{opacity:.35}to{opacity:1;box-shadow:0 0 14px 3px #ffb300}}
+.tag-neuf{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);z-index:4;border:0;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:800;white-space:nowrap;background:#7b3fc4;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.neuf-fus .tag-neuf{background:#ffb300;color:#222}
 .flash-fx{position:fixed;inset:0;z-index:39;background:#fff;pointer-events:none;animation:flashFx .6s ease-out forwards}
 @keyframes flashFx{0%{opacity:.9}100%{opacity:0}}
 /* Cartes jouables qui « respirent » */
@@ -1059,6 +1086,39 @@ function annonce(titre, sous, ton, ms, bloque){
   document.documentElement.appendChild(el);
   setTimeout(() => el.remove(), ms);
 }
+// Cinématique de transformation : l'ancienne carte (ou les deux fusionnées) éclate et révèle la nouvelle, l'ATT grimpe
+const DUREE_CINE = 2900;
+function cinematique(p, de, vers, attAvant, attApres){
+  const fus = de.length > 1;
+  const el = document.createElement('div');
+  el.className = 'cine' + (fus ? ' fus' : '');
+  el.innerHTML = `<span class="qui${p === AI ? ' ia' : ''}">${esc(nom(p))}</span><h3>${fus ? 'FUSION !' : 'ÉVOLUTION !'}</h3>
+    <div class="scene">${de.map((id, k) => `<img class="av ${fus ? (k ? 'd' : 'g') : ''}" src="${CARDS[id].img}" alt="">`).join('')}<img class="ap" src="${CARDS[vers].img}" alt=""><i class="eclat"></i></div>
+    <div class="nom">${de.map(id => esc(CARDS[id].n)).join(' + ')} → ${esc(CARDS[vers].n)}</div>
+    <div class="att"><small>ATT ${attAvant} →</small><b>${attAvant}</b></div>`;
+  document.body.appendChild(el);
+  const b = el.querySelector('.att b');
+  setTimeout(() => {
+    flashEcran(); secouer(); vib([20, 30, 20, 30, 140]);
+    const t0 = performance.now();
+    const pas = t => { const k = Math.max(0, Math.min(1, (t - t0) / 700)); b.textContent = Math.round(attAvant + (attApres - attAvant) * k); if (k < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  }, 1200);
+  setTimeout(() => el.remove(), DUREE_CINE);
+}
+// Trace sur le plateau jusqu'au prochain tour du propriétaire : un appui montre la ou les anciennes formes
+function voirAvant(ev, p, s){
+  ev.stopPropagation();
+  const o = P[p].slots[s]; if (!o || !o.neuf) return;
+  montrerInfo({ nom: CARDS[o.id].n, texte: `${o.neuf.fus ? 'Fusion de' : 'Évolution de'} ${o.neuf.de.map(id => CARDS[id].n).join(' + ')} (ATT ${o.neuf.avant} → ${o.neuf.apres}).`, cartes: o.neuf.de.map(id => cardHTML(id)).join('') });
+}
+// Bloque le jeu le temps de la cinématique, puis reprend
+function apresCine(delai, suite){
+  const joueur = cur, partie = P;
+  cur = AI;
+  render();
+  setTimeout(() => { if (P !== partie || over) return; cur = joueur; suite(); }, delai);
+}
 function annonceFin(winner){
   tensionMusique(false);
   if (winner === HUMAN) annonce('MANCHE GAGNÉE', '', 'bleu', 1300, true);
@@ -1474,7 +1534,7 @@ function startTurn(){
     jour(`Aura divine : ${nom(cur)} gagne 1 Ki supplémentaire.`);
   }
   draw(p, true);
-  p.slots.forEach(o => { if (o) o.redirUsed = false; }); // protections renouvelées à chaque tour du propriétaire
+  p.slots.forEach(o => { if (o){ o.redirUsed = false; delete o.neuf; } }); // protections renouvelées à chaque tour du propriétaire
   namekSoin(cur);
   liensDebutTour(cur);
   legendaire(cur);
@@ -2287,15 +2347,14 @@ function playCard(p, i, s){
     const attApres = att(p, s);
     jour(`Transformation : ${CARDS[ancien.id].n} devient ${c.n}, ATT ${attAvant} → ${attApres}.`);
     msg(`Transformation ! ${c.n} : ATT ${attAvant} → ${attApres}`);
-    setTimeout(() => {
-      annonce('TRANSFORMATION !', `${c.n} · ATT ${attAvant} → ${attApres}`, 'violet', 1700, true);
-      flashEcran(); secouer(); vib([20, 30, 20, 30, 140]);
-      fxCase(p, s, 'onde-fx forte', '', 900);
-    }, atterrit);
+    me.slots[s].neuf = { fus: false, de: [ancien.id], avant: attAvant, apres: attApres };
+    setTimeout(() => cinematique(p, [ancien.id], id, attAvant, attApres), atterrit);
   } else msg(`${c.n} entre en jeu.`);
   if (p === HUMAN && hasAb({ id }, 'scouter')) scouter();
-  if (effetsEntree(p, id, me.slots[s])) return;
-  afterAction();
+  const inst = me.slots[s];
+  const suite = () => { if (effetsEntree(p, id, inst)) return; afterAction(); };
+  if (ancien) apresCine(atterrit + DUREE_CINE, () => { fxCase(p, s, 'onde-fx forte', '', 900); suite(); });
+  else suite();
 }
 
 // Scouter : révèle la main adverse
@@ -2575,9 +2634,10 @@ function fusionner(p, opt){
   sfx();
   jour(`${nom(p)} : fusion en ${f.nom} (−${f.ki} Ki) : ATT ${r.v} (les deux combattants faisaient ${r.somme}).`);
   msg(`Fusion : ${f.nom} entre en jeu avec ${r.v} ATT !`);
-  annonce('FUSION !', `${f.nom} · ATT ${r.somme} → ${r.v}`, 'or', 1800, true); flashEcran(); vib([30, 40, 30, 40, 120]);
-  if (effetsEntree(p, ID[f.res], me.slots[i])) return;
-  afterAction();
+  const inst = me.slots[i];
+  inst.neuf = { fus: true, de: [a.id, b.id], avant: r.somme, apres: r.v };
+  cinematique(p, [a.id, b.id], inst.id, r.somme, r.v);
+  apresCine(DUREE_CINE, () => { if (effetsEntree(p, inst.id, inst)) return; afterAction(); });
 }
 let derniereFusionVue = '';
 function onFusion(){
@@ -2812,6 +2872,12 @@ function fusionSlots(player){
   return fusionsPossibles(HUMAN).flatMap(o => [o.i, o.j]);
 }
 function slotHTML(player, s){
+  const html = carteSlotHTML(player, s), inst = P[player].slots[s];
+  if (!inst || !inst.neuf) return html;
+  const g = inst.neuf.apres - inst.neuf.avant;
+  return html.replace('<div class="card ', `<div class="card neuf ${inst.neuf.fus ? 'neuf-fus ' : ''}`).replace(/<\/div>\s*$/, `<button type="button" class="tag-neuf" onclick="voirAvant(event,${player},${s})">${inst.neuf.fus ? 'FUSION' : 'ÉVOLUÉ'} ${g >= 0 ? '+' : ''}${g}</button></div>`);
+}
+function carteSlotHTML(player, s){
   const inst = P[player].slots[s];
   if (!inst) return `<div class="slot" onclick="onSlot(${player},${s})">Emplacement libre</div>`;
   const isTarget = !!pending && player === pending.tp;
