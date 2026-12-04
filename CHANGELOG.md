@@ -42,6 +42,24 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.48
+
+- Chaque évolution et chaque fusion apporte maintenant une capacité propre :
+  - Goku Super Saiyan, **Colère de Namek** : +3 ATT s'il est posé après la mise KO d'un allié pendant la manche.
+  - Vegeta Super Saiyan, **Fierté du Prince** : +2 ATT chaque fois qu'il met lui-même un ennemi KO.
+  - Gohan Super Saiyan 2, **Kamehameha père-fils** : rayon +2 avec un Goku sur le plateau (au lieu de +1).
+  - Cell parfait, **Régénération cellulaire** : récupère 2 dégâts au début de chacun de tes tours (le retour en main reste propre à Kid Buu).
+  - Freezer forme finale, **Death Ball** : 2 dégâts à chaque ennemi à sa pose.
+  - Golden Freezer, **Death Beam** : rayon perçant.
+  - Trunks Super Saiyan, **Burning Attack** : rayon +2 sur un combattant déjà blessé.
+  - Vegetto Super Saiyan : ne quitte plus le plateau au bout de 3 tours.
+  - Gotenks, **Super Ghost Kamikaze** : à sa pose, 3 fantômes explosent sur des ennemis au hasard (2 dégâts chacun).
+  - Vegetto, **Supériorité** : chaque coup reçu fait 2 dégâts de moins (au moins 1).
+  - Gogeta blue, **Big Bang Kamehameha** : double rayon perçant.
+  - Kefla, **Gigantic Ray** : le rayon touche aussi un voisin de la cible, pour moitié.
+- Les bonus de rayon restent limités à un par tir, +2 au maximum. L'IA tient compte des nouvelles capacités.
+- Service worker : cache `dbz-v53`.
+
 ## Version 2.47
 
 - Goku Black n'appartient plus à la famille Goku : il ne compte plus comme Goku pour Amis d'enfance, Duel et Vengeance. Il perd aussi les bonus Allié (avec Vegeta ou Trunks) et Rival (face à Freezer) liés à la famille Goku.
