@@ -668,7 +668,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 
 <details class="aide"><summary>Capacités</summary><div class="aide-corps"><p>Le chiffre à côté d'une icône est sa valeur.</p><div id="aideCaps"></div></div></details>
 
-<details class="aide"><summary>Évolution et fusion</summary><div class="aide-corps"><p><b>Évolution</b> (ex. Goku → Goku Super Saiyan) : se pose <b>sur</b> le combattant qu'elle remplace. Tu ne paies que la <b>différence de Ki</b>, et le combattant est entièrement soigné. Il <b>garde ses bonus acquis</b> et gagne un <b>power-up de transformation</b> : +25 % de l'ATT de sa nouvelle forme, ou de la puissance déjà acquise si elle est plus grande (au moins +2). Ex. Super Buu qui a absorbé un allié. Ex. Goku → Goku Super Saiyan : 13 + 4 = <b>17 ATT</b>. Quand une évolution est jouable, la carte et le combattant pulsent en violet.</p><p><b>Fusion</b> : la carte du résultat en main, les deux combattants sur ton plateau. Les deux combattants brillent en doré et le bouton <b>⚡</b> apparaît à côté de Charger.</p><p>Le combattant fusionné a toujours <b>plus que la somme</b> des deux : leur ATT additionnée <b>+25 %</b> (au moins +3). Ex. 9 + 10 = 19 → <b>24 ATT</b>. Si la carte de fusion est plus forte, c'est son ATT qui compte.</p><div id="rgFusions"></div></div></details>
+<details class="aide"><summary>Évolution et fusion</summary><div class="aide-corps"><p><b>Évolution</b> (ex. Goku → Goku Super Saiyan) : se pose <b>sur</b> le combattant qu'elle remplace. Tu paies son <b>coût en Ki complet</b>, et le combattant est entièrement soigné. Il <b>garde ses bonus acquis</b> et gagne un <b>power-up de transformation</b> : +25 % de l'ATT de sa nouvelle forme, ou de la puissance déjà acquise si elle est plus grande (au moins +2). Ex. Super Buu qui a absorbé un allié. Ex. Goku → Goku Super Saiyan : 13 + 4 = <b>17 ATT</b>. Quand une évolution est jouable, la carte et le combattant pulsent en violet.</p><p><b>Fusion</b> : la carte du résultat en main, les deux combattants sur ton plateau. Les deux combattants brillent en doré et le bouton <b>⚡</b> apparaît à côté de Charger.</p><p>Le combattant fusionné a toujours <b>plus que la somme</b> des deux : leur ATT additionnée <b>+25 %</b> (au moins +3). Ex. 9 + 10 = 19 → <b>24 ATT</b>. Si la carte de fusion est plus forte, c'est son ATT qui compte.</p><div id="rgFusions"></div></div></details>
 </section>
 
 <section class="rg-panneau" data-panneau="progression">
@@ -711,7 +711,7 @@ const RANGS = [{ nom: 'Terrien', min: 0 }, { nom: 'Super Saiyan', min: 5 }, { no
 const TUTO = [
   'But : gagne 2 manches sur 3. À la fin d\'une manche, le total de ATT le plus élevé gagne.',
   'Chaque tour, tu gagnes du Ki. Joue une carte en payant son coût, ou touche Charger pour +2 Ki à la place (Charger sert aussi à passer ton tour). Si tu ne peux plus rien faire, ton tour est sauté.',
-  'Touche une carte de ta main : elle se pose toute seule sur un emplacement libre. Une évolution se pose sur son combattant et ne paie que la différence de Ki. Touche une carte longuement pour la lire.',
+  'Touche une carte de ta main : elle se pose toute seule sur un emplacement libre. Une évolution se pose sur son combattant et paie son coût en Ki complet. Touche une carte longuement pour la lire.',
   'Les cartes jouables sont surlignées, et chacune affiche le gain de ATT avant de la poser. Scouter révèle la main adverse. Mulligan échange une carte au début de la partie.'
 ];
 
@@ -2130,7 +2130,7 @@ function explique(ex){
   let txt;
   if (t === 'camp'){ if (CAMP_TXT[k]) $('zoomExpl').innerHTML = formaterCamp(CAMP_TXT[k]); else $('zoomExpl').textContent = "Touche une caractéristique pour l'expliquer."; return; }
   if (t === 'att') txt = `ATT : puissance d’attaque du combattant. Valeur de base : ${k}, actuelle : ${v} (bonus compris). Quand elle tombe à 0, il est mis KO.`;
-  else if (t === 'ki') txt = 'Ki : coût pour poser cette carte. Une évolution ne paie que la différence avec le combattant qu\'elle remplace.';
+  else if (t === 'ki') txt = 'Ki : coût pour poser cette carte. Une évolution paie son coût complet, comme les autres cartes.';
   else if (t === 'evo') txt = "Évolution : cette carte se pose sur le combattant qu'elle remplace, et uniquement sur lui.";
   else {
     // Capacité : nom en gras, puis la valeur sur une ligne à part
@@ -2156,7 +2156,7 @@ function zoomCarte(id, attVal, bonusActuels, apercuTxt){
     + `<span class="zk zf-tuile ki" data-ex="ki"><i>Ki</i><b>${c.k}</b><small>coût</small></span>`;
   const blocs = [];
   if (apercuTxt) blocs.push(`<div class="zf-si">Si tu la joues : <b>${esc(apercuTxt)}</b></div>`);
-  if (c.e >= 0) blocs.push(`<div class="zf-note">Évolution de <b>${esc(CARDS[c.e].n)}</b> : se pose sur lui, tu ne paies que la différence de Ki.</div>`);
+  if (c.e >= 0) blocs.push(`<div class="zf-note">Évolution de <b>${esc(CARDS[c.e].n)}</b> : se pose sur lui et coûte son Ki complet.</div>`);
   if (CONDITION_TXT[c.n]) blocs.push(`<div class="zf-note">${esc(CONDITION_TXT[c.n])}</div>`);
   // Capacités : explication visible tout de suite
   const maj = t => t.charAt(0).toUpperCase() + t.slice(1);
@@ -2251,13 +2251,13 @@ function onSlot(player, s){
   }
 }
 
-// Coût en Ki : une évolution ne paie que la différence avec le combattant qu'elle remplace
+// Coût en Ki : une évolution paie son coût complet (la forme la plus forte se mérite)
 function coutCarte(p, i, s){
   const me = P[p], c = CARDS[me.hand[i]];
   if (c.e < 0) return c.k;
   const actuel = me.slots[s];
   if (actuel && actuel.id === c.e && aAb(c.e, 'cellabs') && androidesEnJeu().length) return 0; // Cell absorbe un androïde : forme parfaite gratuite
-  return (actuel && actuel.id === c.e) ? Math.max(0, c.k - CARDS[c.e].k) : c.k;
+  return c.k;
 }
 // C-17 et C-18 présents sur un plateau (les deux camps)
 function androidesEnJeu(){
