@@ -42,6 +42,11 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.50
+
+- Vegeta Ultra Ego évolue désormais de Vegeta Super Saiyan (et non de Vegeta).
+- Service worker : cache `dbz-v55`.
+
 ## Version 2.49
 
 - En fin de partie, bouton pour modifier son deck avant la suivante ; les cartes gagnées sont affichées en premier, marquées « Nouveau ».
