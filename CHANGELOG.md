@@ -42,6 +42,14 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.67
+
+- 3 nouvelles cartes : Gogeta, Gogeta Super Saiyan, Vegetto Blue.
+- Lignée Gogeta (fusion temporaire de 3 tours, relancée à chaque évolution) : fusion Gogeta (18 ATT, 5 Ki) → Gogeta Super Saiyan (22 ATT, 7 Ki, Soul Punisher : +2 dégâts contre Janemba) → Gogeta blue (25 ATT, 8 Ki, n'est plus une fusion directe).
+- Lignée Vegetto (fusion permanente) : Vegetto (19 ATT) → Vegetto Super Saiyan (22 ATT, 7 Ki, au lieu de 25 et 8) → Vegetto Blue (24 ATT, 8 Ki, rayon perçant 8, Supériorité).
+- Gogeta blue et Vegetto Blue sont aussi du camp Dieu.
+- Service worker : cache `dbz-v72`.
+
 ## Version 2.66
 
 - Collection et deck rangés par famille de l'univers, dans l'ordre de l'histoire (Goku et sa famille, Vegeta et les Saiyans, amis de la Terre, Namek, armée de Freezer, cyborgs, Majin, fusions, dieux, Tournoi du Pouvoir, héros de l'au-delà) ; chaque personnage est suivi de ses évolutions. Chaque famille indique les cartes possédées et celles dans le deck.

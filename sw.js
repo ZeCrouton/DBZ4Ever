@@ -3,7 +3,7 @@
 // chaque nouvelle version s'affiche tout de suite ; la copie en cache ne sert qu'hors ligne.
 // Images et musiques : « cache d'abord » avec mise à jour en arrière-plan.
 // Pour publier une nouvelle version des fichiers, incrémenter VERSION.
-const VERSION = 'dbz-v71';
+const VERSION = 'dbz-v72';
 const STATIQUES = [
   './',
   './index.html',
@@ -94,7 +94,10 @@ const STATIQUES = [
   './img/card-75.jpg',
   './img/card-76.jpg',
   './img/card-77.jpg',
-  './img/card-78.jpg'
+  './img/card-78.jpg',
+  './img/card-79.jpg',
+  './img/card-80.jpg',
+  './img/card-81.jpg'
 ];
 
 self.addEventListener('install', event => {
