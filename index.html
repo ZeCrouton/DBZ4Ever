@@ -81,6 +81,19 @@ header.top{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-co
 header.top h1{font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 header.top .tools{display:flex;gap:6px;flex:0 0 auto}
 header.top button{padding:6px 10px;font-size:13px;white-space:nowrap}
+header.top .tools{align-items:center}
+header.top .btn-rond{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border);background:linear-gradient(180deg,var(--surface),var(--bg));color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .12s,box-shadow .2s,color .2s}
+header.top .btn-rond svg{width:20px;height:20px}
+header.top .btn-rond:hover{color:#f47c20;box-shadow:0 0 0 3px rgba(244,124,32,.18),0 1px 2px rgba(0,0,0,.12)}
+header.top .btn-rond:active,header.top .btn-new:active{transform:scale(.92)}
+header.top #btnSound[aria-pressed="true"]{color:var(--muted);opacity:.75}
+header.top .btn-new{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 11px;border:0;border-radius:99px;font-weight:800;font-size:13.5px;letter-spacing:.01em;color:#fff;background:linear-gradient(135deg,#ffb000 0%,#f47c20 55%,#e2401c 100%);box-shadow:0 3px 10px rgba(244,124,32,.45),inset 0 1px 0 rgba(255,255,255,.45);text-shadow:0 1px 1px rgba(0,0,0,.25);position:relative;overflow:hidden;transition:transform .12s,box-shadow .2s}
+header.top .btn-new svg{width:16px;height:16px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+header.top .btn-new::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:btnBrille 4.5s ease-in-out infinite}
+header.top .btn-new:hover{box-shadow:0 4px 16px rgba(244,124,32,.65),inset 0 1px 0 rgba(255,255,255,.45)}
+@keyframes btnBrille{0%,70%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){header.top .btn-new::after{animation:none;display:none}}
+@media (max-width:360px){header.top .btn-new span{display:none}header.top .btn-new{padding:0 11px}}
 header.top #btnComplet{flex:0 0 auto;margin-right:auto;padding:4px 8px;border-radius:99px;border-color:#ffb300;background:#ffd34d;color:#222}
 header.top #btnComplet[hidden]{display:none}
 @media (max-width:420px){header.top h1:has(+ #btnComplet:not([hidden])){display:none}}
@@ -619,7 +632,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 </style>
 </head>
 <body>
-<header class="top"><h1>DBZ4Ever</h1><button id="btnComplet" type="button" hidden title="Collection complète" aria-label="Collection complète">🏆</button><span class="tools"><button id="btnRules" type="button">Règles</button><button id="btnSound" type="button" aria-pressed="false">Son : on</button><button id="btnNew" type="button">Nouvelle partie</button></span></header>
+<header class="top"><h1>DBZ4Ever</h1><button id="btnComplet" type="button" hidden title="Collection complète" aria-label="Collection complète">🏆</button><span class="tools"><button id="btnRules" type="button" class="btn-rond" title="Règles et aide" aria-label="Règles et aide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5z" fill="currentColor" opacity=".18"/><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5zM5 21.5A2.5 2.5 0 0 1 7.5 19H19v3H7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8.2a2.2 2.2 0 1 1 3 2c-.7.3-1 .8-1 1.5M12 14.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="btnSound" type="button" class="btn-rond" aria-pressed="false" title="Son" aria-label="Couper le son"></button><button id="btnNew" type="button" class="btn-new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-12h-6z" fill="currentColor"/></svg><span>Nouvelle partie</span></button></span></header>
 <div id="scoreFixe" class="score-fixe" hidden></div>
 <main>
   <div class="menu"><button id="btnBoule" type="button" class="boule" title="Collection et succès"><img src="./icons/dragonball.webp" alt="Collection et succès"></button></div>
@@ -3315,8 +3328,12 @@ function startMusic(){
 bgm.addEventListener('ended', () => { bgm.src = TRACKS[nextTrack()]; startMusic(); });
 function paintSound(){
   const b = $('btnSound');
-  b.textContent = muted ? 'Son : off' : 'Son : on';
+  b.innerHTML = muted
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   b.setAttribute('aria-pressed', String(muted));
+  b.setAttribute('aria-label', muted ? 'Remettre le son' : 'Couper le son');
+  b.title = muted ? 'Son coupé' : 'Son activé';
 }
 $('btnSound').onclick = () => {
   muted = !muted;
