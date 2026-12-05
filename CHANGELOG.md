@@ -42,6 +42,14 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.59
+
+- Nouvelle carte Gohan enfant (3 ATT, 1 Ki, rayon 2, Furie 2). Gohan Super Saiyan 2 évolue désormais de Gohan enfant (et non plus de Son Gohan).
+- Son Gohan adulte renforcé : 10 ATT, 4 Ki, rayon 4, Furie 2.
+- Kamehameha père-fils contre Cell : si un Goku est sur son plateau, le rayon de Gohan Super Saiyan 2 contre Cell inflige 4 dégâts de plus (seule exception au plafond de +2).
+- Cartes de départ : Gohan enfant remplace Son Gohan, qui se gagne en tournoi.
+- Service worker : cache `dbz-v64`.
+
 ## Version 2.58
 
 - Progression : au départ, le joueur n'a que les combattants de base faibles ou moyens (22 cartes : Goku, Gohan, Goten, Trunks enfant, Krillin, Tenshinhan, Yamcha, Chaozu, Videl, Goku enfant, Raditz et des petites cartes de soutien). Tous les autres se gagnent en tournoi.
