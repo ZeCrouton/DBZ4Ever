@@ -42,6 +42,11 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.63
+
+- Nouvelle image de fond : Shenron (remplace les 5 décors qui tournaient), voile éclairci pour mieux la voir.
+- Service worker : cache `dbz-v68`.
+
 ## Version 2.62
 
 - Bandeau de score refait : Toi et l'adversaire de chaque côté avec leur total en pastille de couleur et leurs manches gagnées en points dorés, la manche au centre.

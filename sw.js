@@ -3,7 +3,7 @@
 // chaque nouvelle version s'affiche tout de suite ; la copie en cache ne sert qu'hors ligne.
 // Images et musiques : « cache d'abord » avec mise à jour en arrière-plan.
 // Pour publier une nouvelle version des fichiers, incrémenter VERSION.
-const VERSION = 'dbz-v67';
+const VERSION = 'dbz-v68';
 const STATIQUES = [
   './',
   './index.html',
@@ -15,11 +15,7 @@ const STATIQUES = [
   './music/track-1.mp3',
   './music/track-2.mp3',
   './music/track-3.mp3',
-  './img/bg-0.jpg',
-  './img/bg-1.jpg',
-  './img/bg-2.jpg',
-  './img/bg-3.jpg',
-  './img/bg-4.jpg',
+  './img/bg-shenron.jpg',
   './img/card-00.jpg',
   './img/card-01.jpg',
   './img/card-02.jpg',
