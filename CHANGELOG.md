@@ -42,6 +42,11 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.68
+
+- Cartes exceptionnelles : les évolutions et fusions de 18 ATT ou plus sont brillantes (bord doré, reflet qui passe) ; celles de 22 ATT ou plus sont holographiques (bord arc-en-ciel animé, reflets irisés).
+- Service worker : cache `dbz-v73`.
+
 ## Version 2.67
 
 - 3 nouvelles cartes : Gogeta, Gogeta Super Saiyan, Vegetto Blue.
