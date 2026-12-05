@@ -42,6 +42,12 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.62
+
+- Bandeau de score refait : Toi et l'adversaire de chaque côté avec leur total en pastille de couleur et leurs manches gagnées en points dorés, la manche au centre.
+- Panneau d'infos refait en carte : boule (collection) mise en valeur, tour en pastille de couleur, jauge de Ki, rang et mode en étiquettes. La manche n'est plus affichée deux fois.
+- Service worker : cache `dbz-v67`.
+
 ## Version 2.61
 
 - Barre du haut : bouton Nouvelle partie orange en dégradé (éclair, reflet animé), boutons ronds à icône pour les Règles et le son.

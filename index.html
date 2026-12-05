@@ -71,13 +71,11 @@ details .leg svg{width:20px;height:20px;flex:none}
 .hidden{display:none}
 @media (max-width:480px){.card,.slot{width:30vw;max-width:112px}.card .nm{font-size:11px}}
 /* Disposition mobile façon Yen4Ever : barre en haut, main fixe en bas, plateau au centre */
-body{padding-top:84px;padding-bottom:300px}
+body{padding-top:118px;padding-bottom:300px}
 header.top{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--border);flex-wrap:nowrap}
-.score-fixe{position:fixed;top:46px;left:0;right:0;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;padding:5px 12px;background:var(--surface);border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);text-align:center}
+.score-fixe{position:fixed;top:53px;left:0;right:0;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;padding:5px 12px;background:var(--surface);border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);text-align:center}
 .score-fixe[hidden]{display:none}
 .score-fixe b{color:var(--ki)}
-.score-tot-fixe{font-size:15px;font-weight:bold;color:var(--text)}
-.score-tot-fixe b{font-size:17px}
 header.top h1{font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 header.top .tools{display:flex;gap:6px;flex:0 0 auto}
 header.top button{padding:6px 10px;font-size:13px;white-space:nowrap}
@@ -97,7 +95,36 @@ header.top .btn-new:hover{box-shadow:0 4px 16px rgba(244,124,32,.65),inset 0 1px
 header.top #btnComplet{flex:0 0 auto;margin-right:auto;padding:4px 8px;border-radius:99px;border-color:#ffb300;background:#ffd34d;color:#222}
 header.top #btnComplet[hidden]{display:none}
 @media (max-width:420px){header.top h1:has(+ #btnComplet:not([hidden])){display:none}}
-.status{justify-content:center;margin:0 0 10px;font-size:13px}
+.status{display:block;flex:1;min-width:0;margin:0;font-size:13px}
+/* Score fixe : Toi | Manche | Adversaire */
+#scoreFixe{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:4px 14px 9px;text-align:center}
+#scoreFixe[hidden]{display:none}
+.sc-j{display:flex;align-items:center;gap:8px;min-width:0}
+.sc-toi{justify-content:flex-start}.sc-adv{justify-content:flex-end;flex-direction:row-reverse}
+.sc-j small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
+.sc-toi small{color:var(--you)}.sc-adv small{color:var(--ai)}
+.sc-j .sc-tot{display:inline-grid;place-items:center;min-width:44px;height:36px;padding:0 8px;border-radius:12px;font-size:22px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.15)}
+.sc-toi .sc-tot{background:linear-gradient(160deg,#3d86e0,#1e5fb8)}.sc-adv .sc-tot{background:linear-gradient(160deg,#e0483d,#b3261e)}
+.pips{display:flex;gap:3px}.pips i{width:9px;height:9px;border-radius:50%;border:2px solid var(--border);background:transparent}
+.sc-toi .pips i.on{background:#ffb000;border-color:#f47c20;box-shadow:0 0 6px rgba(255,176,0,.8)}.sc-adv .pips i.on{background:#ffb000;border-color:#f47c20;box-shadow:0 0 6px rgba(255,176,0,.8)}
+.sc-centre{display:flex;flex-direction:column;align-items:center;line-height:1}
+.sc-centre small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sc-centre b{font-size:18px;font-weight:900;color:var(--text)}.sc-centre em{font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
+/* Panneau d'infos sous le score */
+.hud{display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto 10px;padding:8px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.hud .boule{flex:0 0 auto;width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid #ffb000;background:radial-gradient(circle at 35% 30%,#fff6d6,#ffd15c);box-shadow:0 0 0 3px rgba(255,176,0,.18),0 3px 8px rgba(244,124,32,.35);transition:transform .15s}
+.hud .boule img{width:38px;height:38px}
+.hud .boule:active{transform:scale(.9) rotate(-15deg)}
+.hud-l1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hud-tour{padding:4px 10px;border-radius:99px;font-weight:800;font-size:13px;background:var(--bg);color:var(--muted)}
+.hud-tour.toi{background:#1e5fb8;color:#fff;box-shadow:0 0 0 3px var(--you-bg)}
+.hud-tour.adv{background:#b3261e;color:#fff;box-shadow:0 0 0 3px var(--ai-bg)}
+.hud-ki{display:flex;align-items:center;gap:6px;flex:1;min-width:110px}
+.hud-ki-txt{font-size:13px;color:var(--muted);white-space:nowrap}.hud-ki-txt b{color:var(--ki);font-size:15px}
+.hud-jauge{flex:1;height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--border);overflow:hidden}
+.hud-jauge i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd15c,#ffb000,#f47c20);transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.hud-l2{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.hud-chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--bg);color:var(--muted);white-space:nowrap}.hud-chip b{color:var(--text)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -6px 14px rgba(0,0,0,.18);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
 .dock #msg{min-height:0;padding:6px 10px;margin:0 0 6px;font-size:13px}
 .handhead{font-size:13px;margin:0 0 4px;color:var(--you)}
@@ -238,7 +265,7 @@ header.top #btnComplet[hidden]{display:none}
 .inspcartes .card .st{font-size:11px}
 .inspcartes .capa{font-size:9px;color:var(--muted);line-height:1.2;margin-top:3px}
 /* Main du joueur au premier plan ; carte agrandie non tronquée ; zoom +20 % */
-.board{scroll-margin-top:90px}
+.board{scroll-margin-top:120px}
 .dock{z-index:8}
 .over{z-index:9}
 
@@ -390,7 +417,7 @@ header.top #btnComplet[hidden]{display:none}
 .card.frappe{animation:frappeFx 2s ease-in-out 1 both}
 @keyframes frappeFx{0%{transform:scale(1);background-color:var(--surface)}15%{transform:scale(1.12);background-color:#e53935}30%{transform:scale(.96)}45%{transform:scale(1.06)}60%,85%{transform:scale(1);background-color:#e53935}100%{transform:scale(1);background-color:var(--surface)}}
 html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
-.board{scroll-margin-top:90px}
+.board{scroll-margin-top:120px}
 #msg svg{width:15px;height:15px;vertical-align:-3px;display:inline-block}
 #msg.alerte{color:#b3261e;font-weight:bold;animation:alerteClig 1.6s steps(1,end) infinite}
 @keyframes alerteClig{0%{opacity:1}50%{opacity:.25}}
@@ -412,7 +439,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 @media (prefers-reduced-motion: reduce){#btnFusion,#btnFusion.arrivee,.card.fusionnable{animation:none}}
 
 /* Ergonomie : messages en bulle, score fixe, cartes injouables, cibles */
-.dock #msg{position:fixed;top:84px;left:8px;right:8px;margin:0 auto;max-width:560px;z-index:6;opacity:0;pointer-events:none;transition:opacity .3s;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;box-shadow:0 4px 12px rgba(0,0,0,.25);text-align:center;min-height:0}
+.dock #msg{position:fixed;top:110px;left:8px;right:8px;margin:0 auto;max-width:560px;z-index:6;opacity:0;pointer-events:none;transition:opacity .3s;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;box-shadow:0 4px 12px rgba(0,0,0,.25);text-align:center;min-height:0}
 .dock #msg.visible{opacity:1}
 /* Bandeau d'action : blanc sur la couleur du joueur, plus grand, étiquette de qui joue */
 .dock #msg{background:#1e5fb8;color:#fff;border:0;font-size:18px;font-weight:bold;line-height:1.3;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
@@ -435,8 +462,6 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 .card.nouvelle.nv-ia{animation-name:nouvelleCarteIA}
 @keyframes nouvelleCarteIA{0%{box-shadow:0 0 0 0 var(--ai);transform:scale(1.12)}25%{box-shadow:0 0 0 5px var(--ai);transform:scale(1)}100%{box-shadow:0 0 0 0 transparent}}
 /* Score : totaux plus gros, « +N » flottant, pulse du Ki */
-.score-tot-fixe{font-size:17px}
-.score-tot-fixe b{font-size:22px}
 .delta-score{position:fixed;z-index:20;transform:translateX(-50%);font-weight:bold;font-size:18px;pointer-events:none;animation:deltaMonte 1.2s ease-out forwards;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .delta-score.plus{color:var(--ok)}
 .delta-score.moins{color:var(--danger)}
@@ -570,7 +595,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 .dock .card.injouable{opacity:.55;filter:grayscale(.4)}
 .card.nontarget{opacity:.4;filter:grayscale(.6)}
 .card.target{outline:3px solid var(--ok);outline-offset:2px}
-.board{scroll-margin-top:90px}
+.board{scroll-margin-top:120px}
 
 /* Cadre de la main réduit : illustrations, ATT et Ki ; le reste apparaît en glissant la poignée */
 .poignee{touch-action:none;cursor:grab;display:flex;justify-content:center;padding:4px 0 6px}
@@ -635,8 +660,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <header class="top"><h1>DBZ4Ever</h1><button id="btnComplet" type="button" hidden title="Collection complète" aria-label="Collection complète">🏆</button><span class="tools"><button id="btnRules" type="button" class="btn-rond" title="Règles et aide" aria-label="Règles et aide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5z" fill="currentColor" opacity=".18"/><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5zM5 21.5A2.5 2.5 0 0 1 7.5 19H19v3H7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8.2a2.2 2.2 0 1 1 3 2c-.7.3-1 .8-1 1.5M12 14.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="btnSound" type="button" class="btn-rond" aria-pressed="false" title="Son" aria-label="Couper le son"></button><button id="btnNew" type="button" class="btn-new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-12h-6z" fill="currentColor"/></svg><span>Nouvelle partie</span></button></span></header>
 <div id="scoreFixe" class="score-fixe" hidden></div>
 <main>
-  <div class="menu"><button id="btnBoule" type="button" class="boule" title="Collection et succès"><img src="./icons/dragonball.webp" alt="Collection et succès"></button></div>
-  <div class="status" id="status"></div>
+  <div class="hud" id="hud"><button id="btnBoule" type="button" class="boule" title="Collection et succès"><img src="./icons/dragonball.webp" alt="Collection et succès"></button><div class="status" id="status"></div></div>
   <section class="board p1"><h2 id="oppTitle"></h2><div class="row" id="oppBoard"></div></section>
   <button class="journal-bar" id="btnJournal" type="button" hidden></button>
   <section class="board p0"><h2 id="myTitle"></h2><div class="row" id="myBoard"></div></section>
@@ -1056,7 +1080,7 @@ function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.rand
 let noteTimer = null;
 function menuNote(t){
   let el = document.getElementById('menuNote');
-  if (!el){ el = document.createElement('div'); el.id = 'menuNote'; el.className = 'menu-note'; el.setAttribute('aria-live', 'polite'); document.querySelector('.menu').insertAdjacentElement('afterend', el); }
+  if (!el){ el = document.createElement('div'); el.id = 'menuNote'; el.className = 'menu-note'; el.setAttribute('aria-live', 'polite'); document.querySelector('.hud').insertAdjacentElement('afterend', el); }
   el.textContent = t || '';
   el.classList.toggle('visible', !!t);
   clearTimeout(noteTimer);
@@ -3167,8 +3191,9 @@ function carteSlotHTML(player, s){
 }
 
 function modeInfo(){
-  if (partieMode === 'tournoi') return `<span>Tournoi <b>${Math.min(tournoi.etape + 1, ADVERSAIRES.length)}/${ADVERSAIRES.length}</b></span>`;
-  if (R.nom) return `<span>Défi <b>${esc(R.nom)}</b></span>`;
+  if (partieMode === 'tournoi') return `<span class="hud-chip">🏆 Tournoi <b>${Math.min(tournoi.etape + 1, ADVERSAIRES.length)}/${ADVERSAIRES.length}</b></span>`;
+  if (R.nom) return `<span class="hud-chip">🎯 <b>${esc(R.nom)}</b></span>`;
+  return '<span class="hud-chip">⚡ Partie rapide</span>';
   return '';
 }
 
@@ -3204,7 +3229,7 @@ function deltaScore(){
   if (!inGame || over){ totAvant = null; return; }
   const t = [total(HUMAN), total(AI)], cle = round;
   if (totAvant && totAvant.r === cle){
-    const bs = $('scoreFixe').querySelectorAll('.score-tot-fixe b');
+    const bs = $('scoreFixe').querySelectorAll('.sc-tot');
     if (t[0] + t[1] > 0) [HUMAN, AI].forEach((p, k) => {
       const d = t[p] - totAvant.t[p];
       if (!d || !bs[k]) return;
@@ -3229,11 +3254,18 @@ function render(){
   const sf = $('scoreFixe');
   let fb = sf.querySelector('.force-bar');
   if (!fb){ sf.innerHTML = '<div class="force-bar" title="Rapport de force de la manche"><i></i></div>'; fb = sf.firstChild; }
-  sf.querySelectorAll(':scope > span').forEach(e => e.remove());
-  fb.insertAdjacentHTML('beforebegin', `<span class="score-tot-fixe">Toi <b>${total(HUMAN)}</b> – <b>${total(AI)}</b> ${esc(oppNom())}</span><span>Manche <b>${round}/${MAX_ROUNDS}</b> · gagnées <b>${wins[HUMAN]} – ${wins[AI]}</b></span>`);
+  sf.querySelectorAll(':scope > div:not(.force-bar)').forEach(e => e.remove());
+  const pips = p => Array.from({ length: ROUNDS_TO_WIN }, (_, k) => `<i class="${k < wins[p] ? 'on' : ''}"></i>`).join('');
+  fb.insertAdjacentHTML('beforebegin', `<div class="sc-j sc-toi"><small>Toi</small><b class="sc-tot">${total(HUMAN)}</b><span class="pips" title="Manches gagnées : ${wins[HUMAN]}">${pips(HUMAN)}</span></div>`
+    + `<div class="sc-centre"><small>Manche</small><b>${round}<em>/${MAX_ROUNDS}</em></b></div>`
+    + `<div class="sc-j sc-adv"><small>${esc(oppNom())}</small><b class="sc-tot">${total(AI)}</b><span class="pips" title="Manches gagnées : ${wins[AI]}">${pips(AI)}</span></div>`);
   const sTot = Math.max(0, total(HUMAN)) + Math.max(0, total(AI));
   fb.firstChild.style.width = (sTot ? Math.max(0, total(HUMAN)) / sTot * 100 : 50) + '%';
-  $('status').innerHTML = `<span>Manche <b>${round}/${MAX_ROUNDS}</b> · gagnées <b>${wins[HUMAN]} – ${wins[AI]}</b></span><span>Tour : <b>${cur === HUMAN ? 'toi' : oppNom()}</b></span><span>Ki <b>${me.ki}/${R.kiMax}</b></span><span>Rang <b>${r.nom}</b> · série ${stats.serie}</span>${modeInfo()}`;
+  const monTourHud = cur === HUMAN;
+  const kiPct = Math.max(0, Math.min(100, me.ki / R.kiMax * 100));
+  $('status').innerHTML = `<div class="hud-l1"><span class="hud-tour ${inGame && !over ? (monTourHud ? 'toi' : 'adv') : ''}">${!inGame || over ? 'En attente' : (monTourHud ? 'À toi de jouer' : esc(oppNom()) + ' joue')}</span>`
+    + `<span class="hud-ki" title="Ki ${me.ki}/${R.kiMax}"><span class="hud-ki-txt">Ki <b>${me.ki}</b>/${R.kiMax}</span><span class="hud-jauge"><i style="width:${kiPct}%"></i></span></span></div>`
+    + `<div class="hud-l2"><span class="hud-chip">🏅 <b>${r.nom}</b>${stats.serie ? ` · série ${stats.serie}` : ''}</span>${modeInfo()}</div>`;
   $('oppTitle').textContent = `${oppNom()} · total ${total(AI)} · main ${ai.hand.length} · Ki ${ai.ki}`;
   $('myTitle').textContent = `Toi · total ${total(HUMAN)}`;
   if (me.ki > kiAvant && inGame) kiPulseAt = Date.now();
