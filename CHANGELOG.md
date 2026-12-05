@@ -42,6 +42,13 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.65
+
+- En-têtes des plateaux redessinés : nom en pastille colorée, total d'ATT (même icône rouge que sur les cartes), cartes en main et Ki en étiquettes.
+- En-tête de la main redessiné : « Ta main » avec le nombre de cartes en bulle et le Ki en capsule.
+- Le Ki a partout la même apparence que sur les cartes : écrit « Ki » en bleu canard (capsule de la main, plateau adverse, jauge du panneau d'infos).
+- Service worker : cache `dbz-v70`.
+
 ## Version 2.64
 
 - Bouton « Annuler la sélection » supprimé : inutile, une carte touchée se pose toute seule.
