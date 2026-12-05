@@ -376,6 +376,10 @@ header.top #btnComplet[hidden]{display:none}
 .regle-groupe{font-size:15px;margin:16px 0 6px;color:var(--ki)}
 .collgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:55vh;overflow:auto;padding:4px}
 .collgrid .card{width:auto;padding:4px}
+.coll-sec{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 0 0;padding:6px 12px;border-radius:10px;color:#fff;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;background:linear-gradient(135deg,#ffb000,#f47c20 60%,#e2401c);text-shadow:0 1px 1px rgba(0,0,0,.3);box-shadow:0 2px 6px rgba(244,124,32,.3)}
+.coll-sec:first-child{margin-top:0}
+.coll-sec small{font-size:11px;font-weight:700;text-transform:none;letter-spacing:0;opacity:.95;white-space:nowrap}
+.coll-sec.neuves{background:linear-gradient(135deg,#00a7bd,#1e5fb8)}
 .collgrid .card img{height:auto}
 .collgrid .card .nm{min-height:0;font-size:10px}
 .collgrid .card .ev,.collgrid .card .icons{display:none}
@@ -3469,17 +3473,43 @@ $('tutoBtn').onclick = tutoSuivant;
 /* ---------- Journal, collection, succès ---------- */
 
 
+// Collection rangée par famille de l'univers, dans l'ordre de l'histoire ; dans chaque famille, chaque personnage suivi de ses évolutions
+const SECTIONS_COLL = (() => {
+  const S = [
+    ['Goku et sa famille', ['Son Goku enfant', 'Son Goku', 'Goku Super Saiyan', 'Goku Super Saiyan 3', 'Goku Super Saiyan God', 'Goku Super Saiyan Blue', 'Goku Ultra Instinct', 'Bardock', 'Chichi', 'Gohan enfant', 'Gohan Super Saiyan 2', 'Son Gohan', 'Goten']],
+    ['Vegeta et les Saiyans', ['Vegeta', 'Vegeta Super Saiyan', 'Vegeta Majin', 'Vegeta Ultra Ego', 'Trunks enfant', 'Trunks', 'Trunks Super Saiyan', 'Raditz', 'Nappa', 'Broly (base)', 'Broly']],
+    ['Les amis de la Terre', ['Tortue Géniale', 'Krillin', 'Yamcha', 'Tenshinhan', 'Chaozu', 'Yajirobé', 'Bulma', 'Oolong', 'Puar', 'Videl', 'Mr Satan', 'Mr Popo']],
+    ['Namek', ['Piccolo', 'Nail']],
+    ["L'armée de Freezer", ['Roi Cold', 'Freezer', 'Freezer (forme finale)', 'Golden Freezer', 'Zarbon', 'Ginyu', 'Reacum', 'Jesse', 'Butta', 'Guldo']],
+    ['Red Ribbon et les cyborgs', ['Dr Gero', 'C-19', 'C-16', 'C-17', 'C-18', 'Cell', 'Cell parfait']],
+    ['Majin et démons', ['Babidi', 'Dabra', 'Majin Buu', 'Super Buu', 'Kid Buu', 'Janemba']],
+    ['Les fusions', ['Gotenks', 'Vegetto', 'Vegetto Super Saiyan', 'Gogeta blue']],
+    ['Dieux et Kaïos', ['Maître Kaïo', 'Vieux Kaïoshin', 'Beerus', 'Whis', 'Zamasu', 'Goku Black']],
+    ['Tournoi du Pouvoir', ['Kale', 'Caulifla', 'Kefla', 'Hit', 'Toppo', 'Jiren']],
+    ["Héros de l'au-delà", ['Paikuhan', 'Tapion']]
+  ].map(([t, noms]) => [t, noms.map(n => ID[n]).filter(i => i !== undefined)]);
+  const vus = new Set(S.flatMap(([, ids]) => ids));
+  const autres = CARDS.map((_, i) => i).filter(i => !vus.has(i)); // filet de sécurité pour les futures cartes
+  if (autres.length) S.push(['Autres combattants', autres]);
+  return S;
+})();
 function renderColl(){
   const enCours = inGame && !over ? 'Partie en cours : ce deck sera utilisé à la prochaine partie. ' : '';
   $('collCompte').textContent = enCours + (compteMsg || `Deck : ${deckEdit.length}/${DECK_MAX} · Cartes possédées : ${collection.length}/${CARDS.length}.${enCours ? '' : ' Le deck sert à la prochaine partie.'}`);
-  // Les cartes tout juste gagnées sont affichées en premier
-  const ordre = [...nouvellesCartes, ...CARDS.map((_, i) => i).filter(i => !nouvellesCartes.includes(i))];
   if (!compteMsg && deckEdit.length >= DECK_MAX && nouvellesCartes.some(i => !deckEdit.includes(i))) $('collCompte').textContent += ' Pour ajouter une nouvelle carte, retire d’abord une carte cochée.';
-  $('collGrille').innerHTML = ordre.map(i => {
+  const carte = i => {
     const c = CARDS[i];
     const cls = (collection.includes(i) ? '' : 'nope') + (deckEdit.includes(i) ? ' sel' : '') + (nouvellesCartes.includes(i) ? ' neuve' : '');
     return cardHTML(i, { att: c.p, cls: 'coll ' + cls, attrs: `onclick="toggleDeck(${i})"` });
-  }).join('');
+  };
+  const section = (titre, ids, cls = '') => {
+    if (!ids.length) return '';
+    const nb = ids.filter(i => collection.includes(i)).length, dansDeck = ids.filter(i => deckEdit.includes(i)).length;
+    return `<h4 class="coll-sec ${cls}"><span>${titre}</span><small>${nb}/${ids.length}${dansDeck ? ` · ${dansDeck} dans le deck` : ''}</small></h4>` + ids.map(carte).join('');
+  };
+  // Les cartes tout juste gagnées d'abord, puis les familles de l'univers Dragon Ball
+  $('collGrille').innerHTML = section('✨ Nouvelles cartes', nouvellesCartes, 'neuves')
+    + SECTIONS_COLL.map(([t, ids]) => section(t, ids)).join('');
 }
 function toggleDeck(i){
   compteMsg = '';

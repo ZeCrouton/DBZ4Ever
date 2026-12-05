@@ -42,6 +42,11 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.66
+
+- Collection et deck rangés par famille de l'univers, dans l'ordre de l'histoire (Goku et sa famille, Vegeta et les Saiyans, amis de la Terre, Namek, armée de Freezer, cyborgs, Majin, fusions, dieux, Tournoi du Pouvoir, héros de l'au-delà) ; chaque personnage est suivi de ses évolutions. Chaque famille indique les cartes possédées et celles dans le deck.
+- Service worker : cache `dbz-v71`.
+
 ## Version 2.65
 
 - En-têtes des plateaux redessinés : nom en pastille colorée, total d'ATT (même icône rouge que sur les cartes), cartes en main et Ki en étiquettes.
