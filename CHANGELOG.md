@@ -42,6 +42,11 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.60
+
+- Navigation simplifiée : les boutons Mode et Niveau disparaissent. Le bouton Nouvelle partie ouvre un seul écran où l'on choisit la difficulté (Facile, Normal, Difficile) puis le mode de jeu.
+- Service worker : cache `dbz-v65`.
+
 ## Version 2.59
 
 - Nouvelle carte Gohan enfant (3 ATT, 1 Ki, rayon 2, Furie 2). Gohan Super Saiyan 2 évolue désormais de Gohan enfant (et non plus de Son Gohan).

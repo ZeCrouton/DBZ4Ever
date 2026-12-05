@@ -478,7 +478,12 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 .annonce-fx>div{max-width:96vw}
 .annonce-fx span{font-size:20px;font-weight:bold;color:#fff;text-shadow:0 2px 4px #000}
 .annonce-fx.bleu{--glow:#29a3f0}.annonce-fx.rouge{--glow:#ff3b2f}.annonce-fx.or{--glow:#ffc107}.annonce-fx.neutre{--glow:#ffd23f}
-.modes-choix{display:flex;flex-direction:column;gap:10px;margin:10px 0 4px}
+.modes-choix{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+.np-titre{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.niveaux-choix{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.niv-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:2px solid var(--border);background:var(--surface);color:var(--text);font-size:14px;cursor:pointer}
+.niv-btn b{font-size:15px}.niv-btn small{font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
+.niv-btn.actif{border-color:var(--you);background:var(--you-bg);box-shadow:0 0 0 2px var(--you) inset}
 .mode-tuile{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;cursor:pointer}
 .mode-tuile .ico{font-size:28px;line-height:1;flex:0 0 auto}
 .mode-tuile b{display:block;font-size:16px}
@@ -617,7 +622,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <header class="top"><h1>DBZ4Ever</h1><button id="btnComplet" type="button" hidden title="Collection complète" aria-label="Collection complète">🏆</button><span class="tools"><button id="btnRules" type="button">Règles</button><button id="btnSound" type="button" aria-pressed="false">Son : on</button><button id="btnNew" type="button">Nouvelle partie</button></span></header>
 <div id="scoreFixe" class="score-fixe" hidden></div>
 <main>
-  <div class="menu"><button id="btnMode" type="button">Mode</button><button id="btnNiveau" type="button">Niveau</button><button id="btnBoule" type="button" class="boule" title="Collection et succès"><img src="./icons/dragonball.webp" alt="Collection et succès"></button></div>
+  <div class="menu"><button id="btnBoule" type="button" class="boule" title="Collection et succès"><img src="./icons/dragonball.webp" alt="Collection et succès"></button></div>
   <div class="status" id="status"></div>
   <section class="board p1"><h2 id="oppTitle"></h2><div class="row" id="oppBoard"></div></section>
   <button class="journal-bar" id="btnJournal" type="button" hidden></button>
@@ -682,7 +687,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 </section>
 
 <section class="rg-panneau" data-panneau="progression">
-<details class="aide" open><summary>Modes et niveaux</summary><div class="aide-corps"><ul><li><b>Rapide</b> : une partie contre l'ordinateur.</li><li><b>Tournoi</b> : 8 adversaires à la suite (Hawkeye, Iron Man, Thor, Spider-Man, Hulk, Captain America, Doctor Strange, Wanda). Une défaite te ramène au premier. Une partie nulle fait rejouer le même adversaire.</li><li><b>Défi du jour</b> : une règle spéciale change chaque jour (Ki de départ à 4, Ki par tour à 3, pas de rayon, ou Ki max à 6).</li></ul><p><b>Niveau</b> : Facile (3 emplacements, ordinateur plus hasardeux), Normal (6 emplacements), Difficile (6 emplacements, ordinateur qui évalue chaque coup). Il s'applique à la partie suivante.</p></div></details>
+<details class="aide" open><summary>Modes et niveaux</summary><div class="aide-corps"><p>Touche <b>Nouvelle partie</b> : tu choisis la difficulté puis le mode de jeu.</p><ul><li><b>Rapide</b> : une partie contre l'ordinateur.</li><li><b>Tournoi</b> : 8 adversaires à la suite (Hawkeye, Iron Man, Thor, Spider-Man, Hulk, Captain America, Doctor Strange, Wanda). Une défaite te ramène au premier. Une partie nulle fait rejouer le même adversaire.</li><li><b>Défi du jour</b> : une règle spéciale change chaque jour (Ki de départ à 4, Ki par tour à 3, pas de rayon, ou Ki max à 6).</li></ul><p><b>Niveau</b> : Facile (3 emplacements, ordinateur plus hasardeux), Normal (6 emplacements), Difficile (6 emplacements, ordinateur qui évalue chaque coup). Ta difficulté est gardée pour les parties suivantes.</p></div></details>
 
 <details class="aide"><summary>Gagner des cartes (Tournoi)</summary><div class="aide-corps"><ul><li>Chaque adversaire battu te donne <b>2 nouvelles cartes</b>, tirées d'abord parmi ses combattants que tu n'as pas.</li><li>Si tu les as tous, elles sont tirées parmi toutes celles qui te manquent (les faibles ATT plus souvent).</li><li>Après le dernier adversaire, le tournoi est gagné et repart du premier.</li><li>Mettre un combattant KO ne rapporte pas de carte.</li></ul></div></details>
 
@@ -698,7 +703,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <div class="over hidden" id="tutoModal"><div class="box"><h2 id="tutoTitre" style="margin-top:0"></h2><p id="tutoTxt"></p><button class="primary" id="tutoBtn" type="button">Suivant</button></div></div>
 <div class="over hidden" id="collModal"><div class="box rules-box coll-box"><h2 style="margin-top:0">Collection et deck</h2><p id="collCompte"></p><div class="collgrid" id="collGrille"></div><div class="actions"><button class="primary" id="btnCollSave" type="button">Enregistrer le deck</button><button id="btnCollReset" type="button">Réinitialiser</button><button id="btnCollClose" type="button">Fermer</button></div></div></div>
 <div class="over hidden" id="fusionModal"><div class="box"><h2 style="margin-top:0">Quelle fusion ?</h2><p>Goku et Vegeta peuvent fusionner de deux façons. Choisis.</p><div class="actions" id="fusionChoix"></div></div></div>
-<div class="over hidden" id="newModal"><div class="box"><h2 style="margin-top:0">Choisis ton combat</h2><div class="modes-choix" id="modesChoix"></div><div class="actions"><button id="btnNewDeck" type="button">Modifier mon deck</button><button id="btnNewAnnul" type="button">Annuler</button></div></div></div>
+<div class="over hidden" id="newModal"><div class="box"><h2 style="margin-top:0">Nouvelle partie</h2><h3 class="np-titre">Difficulté</h3><div class="niveaux-choix" id="niveauxChoix" role="radiogroup" aria-label="Difficulté"></div><h3 class="np-titre">Mode de jeu</h3><div class="modes-choix" id="modesChoix"></div><div class="actions"><button id="btnNewDeck" type="button">Modifier mon deck</button><button id="btnNewAnnul" type="button">Annuler</button></div></div></div>
 <div class="over hidden" id="succModal"><div class="box rules-box"><h2 style="margin-top:0">Succès et rangs</h2><div id="succContenu"></div><button class="primary" id="btnSuccClose" type="button">Fermer</button></div></div>
 
 <script>
@@ -1020,7 +1025,7 @@ let deckCle = null; // identifiant du deck de la partie en cours (statistiques p
 let succes = lire('dbzLoreSucces', { kaio: false, genkidama: false });
 let tournoi = lire('dbzLoreTournoi', { etape: 0 });
 let mode = lire('dbzLoreMode', 'rapide');
-let partieMode = mode; // mode de la partie en cours (le bouton Mode ne change qu'à la partie suivante)
+let partieMode = mode; // mode de la partie en cours (le mode choisi s'applique à la partie suivante)
 let vitesse = lire('dbzLoreVitesse', 'normale');
 
 /* ---------- Etat de la partie ---------- */
@@ -3253,7 +3258,6 @@ function render(){
   $('btnMull').title = 'Échange une carte de ta main : une seule fois, au premier tour';
   $('btnCancel').textContent = pending ? 'Annuler le coup' : (mullMode ? 'Annuler le Mulligan' : 'Annuler la sélection');
   $('btnMull').textContent = mullMode ? 'Mulligan : choisis une carte' : 'Mulligan';
-  $('btnNiveau').textContent = `Niveau : ${NIVEAUX[niveau].nom}`;
   $('myBoard').className = 'row n' + NB;
   $('oppBoard').className = 'row n' + NB;
   $('msg').classList.toggle('alerte', !!pending);
@@ -3286,7 +3290,6 @@ function render(){
   ajusterMarge();
   $('oppBoard').closest('.board').classList.toggle('cible', !!pending && pending.tp === AI);
   $('msg').classList.toggle('alerte', !!pending);
-  $('btnMode').textContent = `Mode : ${MODES[mode]}${inGame && !over && mode !== partieMode ? ' (prochaine partie)' : ''}`;
   persist();
 }
 
@@ -3339,13 +3342,6 @@ $('btnMull').onclick = () => {
   msg(mullMode ? 'Mulligan : touche la carte de ta main à échanger.' : '');
   render();
 };
-$('btnNiveau').onclick = () => {
-  const ordre = Object.keys(NIVEAUX);
-  niveau = ordre[(ordre.indexOf(niveau) + 1) % ordre.length];
-  ecrire('dbzLoreNiveau', niveau);
-  menuNote(`Niveau ${NIVEAUX[niveau].nom} : appliqué à la prochaine partie.`);
-  render();
-};
 $('btnNew').onclick = () => { if (inGame && !over) askQuit(); else proposerNouvellePartie(); };
 // Choix au lancement d'une nouvelle partie : commencer, modifier le deck, ou annuler
 let apresDeck = false;
@@ -3360,6 +3356,13 @@ function proposerNouvellePartie(){
   ];
   $('modesChoix').innerHTML = tuiles.map(t => `<button type="button" class="mode-tuile${t.m === mode ? ' actif' : ''}" data-m="${t.m}"><span class="ico">${t.ico}</span><span><b>${esc(t.titre)}</b><small>${esc(t.sous)}</small></span></button>`).join('');
   $('modesChoix').querySelectorAll('.mode-tuile').forEach(b => b.onclick = () => lancerMode(b.dataset.m));
+  // Difficulté : choisie ici, gardée pour les parties suivantes
+  const NIV_SOUS = { facile: '3 emplacements', normal: '6 emplacements', difficile: '6 emplacements, IA plus forte' };
+  const dessinerNiveaux = () => {
+    $('niveauxChoix').innerHTML = Object.keys(NIVEAUX).map(k => `<button type="button" role="radio" aria-checked="${k === niveau}" class="niv-btn${k === niveau ? ' actif' : ''}" data-n="${k}"><b>${NIVEAUX[k].nom}</b><small>${NIV_SOUS[k] || ''}</small></button>`).join('');
+    $('niveauxChoix').querySelectorAll('.niv-btn').forEach(b => b.onclick = () => { niveau = b.dataset.n; ecrire('dbzLoreNiveau', niveau); dessinerNiveaux(); });
+  };
+  dessinerNiveaux();
   $('newModal').classList.remove('hidden');
 }
 function lancerMode(m){
@@ -3407,13 +3410,6 @@ $('btnCancel').onclick = () => {
 $('tutoBtn').onclick = tutoSuivant;
 
 
-$('btnMode').onclick = () => {
-  if (inGame && !over){ menuNote('Le mode change à la prochaine partie.'); }
-  const ordre = Object.keys(MODES);
-  mode = ordre[(ordre.indexOf(mode) + 1) % ordre.length];
-  ecrire('dbzLoreMode', mode);
-  render();
-};
 
 /* ---------- Journal, collection, succès ---------- */
 
