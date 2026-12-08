@@ -2671,6 +2671,18 @@ function meilleureCible(q, ok){
   P[q].slots.forEach((o, j) => { if (o && ok(o, j)){ const v = att(q, j); if (v > bv){ bv = v; best = j; } } });
   return best;
 }
+// Répartit exactement les cartes actuelles du joueur entre plateau restauré, main, défausse et pioche
+function conserverCartes(j, slots, main, disc, inst){
+  const reste = new Map();
+  [...j.hand, ...j.deck, ...j.disc, ...j.slots.filter(Boolean).map(x => x.id)].forEach(id => reste.set(id, (reste.get(id) || 0) + 1));
+  const prendre = id => { const n = reste.get(id) || 0; if (n) reste.set(id, n - 1); return n > 0; };
+  // La carte qui vient d'être posée est prioritaire : un ancien exemplaire restauré sur le plateau est retiré
+  prendre(inst.id);
+  slots.forEach((x, i) => { if (x && x !== inst && !prendre(x.id)) slots[i] = null; });
+  const hand = main.filter(prendre), defausse = disc.filter(prendre), deck = j.deck.filter(prendre);
+  reste.forEach((n, id) => { while (n-- > 0) defausse.push(id); });
+  return { hand, deck, disc: defausse };
+}
 // Retour temporel (Whis) : la dernière action adverse est annulée (une fois par partie)
 function retourTemporel(p, inst){
   const opp = 1 - p, sn = snapTour[opp];
@@ -2685,8 +2697,14 @@ function retourTemporel(p, inst){
   const main = P[p].hand.slice();
   mesSlots.forEach(o => { if (!o) return; const h = main.indexOf(o.id); if (h >= 0 && !R2[p].hand.includes(o.id) && !P[p].slots.some(x => x && x.id === o.id)) main.splice(h, 1); });
   mesSlots[cible] = inst;
+  // « Une fois par partie » : le Retour temporel adverse déjà utilisé le reste, même si sa pose est annulée
+  const dejaUse = P[opp].whisUsee;
+  // Aucune carte ne doit être dupliquée (pioche ou remélange survenus depuis l'instantané)
+  const cartes = conserverCartes(P[p], mesSlots, main, R2[p].disc, inst);
   P[opp] = R2[opp];
-  P[p].slots = mesSlots; P[p].disc = R2[p].disc; P[p].regenUsed = R2[p].regenUsed; P[p].hand = main;
+  P[opp].whisUsee = dejaUse;
+  P[p].slots = mesSlots; P[p].regenUsed = R2[p].regenUsed;
+  P[p].hand = cartes.hand; P[p].deck = cartes.deck; P[p].disc = cartes.disc;
   P[p].whisUsee = true;
   koRecents = [];
   jour(`Retour temporel : Whis remonte le temps, la dernière action de ${nom(opp)} est annulée.`);
