@@ -42,6 +42,12 @@ Version à part, jouable dans le dossier `lore/` (adresse habituelle du jeu + `l
 - Liens temporaires : « Touche pas à ma Bulma ! » et « Père fils » sont deux bonus distincts. Chaque carte n'affiche que les liens qui la concernent, avec leur propre libellé. Un combattant lié aux deux reçoit les deux bonus (+2 ATT chacun), chacun avec sa durée de deux tours.
 - Service worker : cache `dbz-v31`.
 
+## Version 2.70
+
+- Une carte mise KO est éliminée pour le reste de la partie : elle va dans un cimetière et n'est plus remélangée dans la pioche (fini les combattants tués qui reviennent en boucle). Les cartes de fin de manche, les évolutions et les fusions continuent d'être recyclées. La Régénération fonctionne comme avant, et le Retour temporel restitue aussi le cimetière.
+- Difficulté Facile : aucune carte n'est gagnée en tournoi (la progression dans le tournoi est conservée). Indiqué dans le choix de difficulté, l'aide et l'écran de fin.
+- Service worker : cache `dbz-v75`.
+
 ## Version 2.68
 
 - Cartes exceptionnelles : les évolutions et fusions de 18 ATT ou plus sont brillantes (bord doré, reflet qui passe) ; celles de 22 ATT ou plus sont holographiques (bord arc-en-ciel animé, reflets irisés).

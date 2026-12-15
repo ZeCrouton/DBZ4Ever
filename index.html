@@ -736,7 +736,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <section class="rg-panneau" data-panneau="combat">
 <details class="aide" open><summary>L'ATT et la manche</summary><div class="aide-corps"><p><i data-ico="att"></i> <b>ATT</b> = la force d'un combattant. À la fin de la manche, on additionne l'ATT de tous tes combattants : <b>le plus grand total gagne</b>. Égalité : personne ne gagne.</p><p>La barre <span class="rg-barre"><i></i></span> sous le score montre qui mène.</p></div></details>
 
-<details class="aide"><summary>Rayons, dégâts et KO</summary><div class="aide-corps"><ul><li><b>Rayon d'énergie</b> : quand tu poses une carte à rayon, tu choisis un combattant ennemi. Il perd autant d'ATT que la valeur du rayon. Le rayon n'est tiré <b>qu'une fois</b>, à la pose.</li><li><b>KO</b> : un combattant à 0 ATT ou moins part à la défausse (sauf Régénération). Les dégâts durent jusqu'à la fin de la manche.</li><li><b>Ki de combat</b> : chaque fois qu'un de <b>tes</b> combattants est mis KO, tu gagnes <span class="rg-k">+1 Ki</span>.</li><li><b>Esquive</b> : certains combattants ont une chance d'éviter un coup (40 % maximum, +10 % pour l'Univers 6). Jamais deux esquives de suite. Les attaques perçantes ne s'esquivent pas.</li><li><b>Divins</b> (Beerus, Whis) : insensibles aux rayons, sauf ceux d'un Dieu.</li></ul></div></details>
+<details class="aide"><summary>Rayons, dégâts et KO</summary><div class="aide-corps"><ul><li><b>Rayon d'énergie</b> : quand tu poses une carte à rayon, tu choisis un combattant ennemi. Il perd autant d'ATT que la valeur du rayon. Le rayon n'est tiré <b>qu'une fois</b>, à la pose.</li><li><b>KO</b> : un combattant à 0 ATT ou moins est <b>éliminé pour toute la partie</b> : il ne revient plus dans ta pioche ni dans ta main (sauf Régénération). Les dégâts durent jusqu'à la fin de la manche.</li><li><b>Ki de combat</b> : chaque fois qu'un de <b>tes</b> combattants est mis KO, tu gagnes <span class="rg-k">+1 Ki</span>.</li><li><b>Esquive</b> : certains combattants ont une chance d'éviter un coup (40 % maximum, +10 % pour l'Univers 6). Jamais deux esquives de suite. Les attaques perçantes ne s'esquivent pas.</li><li><b>Divins</b> (Beerus, Whis) : insensibles aux rayons, sauf ceux d'un Dieu.</li></ul></div></details>
 
 <details class="aide"><summary>Bonus de rayon</summary><div class="aide-corps"><p>Certains rayons font plus mal selon le lore. <b>Un seul bonus par tir</b>, +2 au maximum.</p><div id="rgBonusRayon"></div></div></details>
 
@@ -758,7 +758,7 @@ html.fxVue,html.vueFigee{overflow:hidden;touch-action:none}
 <section class="rg-panneau" data-panneau="progression">
 <details class="aide" open><summary>Modes et niveaux</summary><div class="aide-corps"><p>Touche <b>Nouvelle partie</b> : tu choisis la difficulté puis le mode de jeu.</p><ul><li><b>Rapide</b> : une partie contre l'ordinateur.</li><li><b>Tournoi</b> : 8 adversaires à la suite (Hawkeye, Iron Man, Thor, Spider-Man, Hulk, Captain America, Doctor Strange, Wanda). Une défaite te ramène au premier. Une partie nulle fait rejouer le même adversaire.</li><li><b>Défi du jour</b> : une règle spéciale change chaque jour (Ki de départ à 4, Ki par tour à 3, pas de rayon, ou Ki max à 6).</li></ul><p><b>Niveau</b> : Facile (3 emplacements, ordinateur plus hasardeux), Normal (6 emplacements), Difficile (6 emplacements, ordinateur qui évalue chaque coup). Ta difficulté est gardée pour les parties suivantes.</p></div></details>
 
-<details class="aide"><summary>Gagner des cartes (Tournoi)</summary><div class="aide-corps"><ul><li>Chaque adversaire battu te donne <b>2 nouvelles cartes</b>, tirées d'abord parmi ses combattants que tu n'as pas.</li><li>Si tu les as tous, elles sont tirées parmi toutes celles qui te manquent (les faibles ATT plus souvent).</li><li>Après le dernier adversaire, le tournoi est gagné et repart du premier.</li><li>Mettre un combattant KO ne rapporte pas de carte.</li></ul></div></details>
+<details class="aide"><summary>Gagner des cartes (Tournoi)</summary><div class="aide-corps"><ul><li>Chaque adversaire battu te donne <b>2 nouvelles cartes</b>, tirées d'abord parmi ses combattants que tu n'as pas.</li><li>Si tu les as tous, elles sont tirées parmi toutes celles qui te manquent (les faibles ATT plus souvent).</li><li>Après le dernier adversaire, le tournoi est gagné et repart du premier.</li><li>Mettre un combattant KO ne rapporte pas de carte.</li><li>En difficulté <b>Facile</b>, aucune carte n'est gagnée (le tournoi avance quand même).</li></ul></div></details>
 
 <details class="aide"><summary>Collection et deck</summary><div class="aide-corps"><p>Ouvre la <b>boule de Dragon</b>, puis « Collection et deck ».</p><ul><li>Cartes en couleur : possédées. Grisées : pas encore.</li><li>Touche une carte possédée pour l'ajouter au deck ou la retirer (<b>20 cartes</b> maximum).</li><li><b>Enregistrer</b> garde ton deck. <b>Réinitialiser</b> le supprime : 20 cartes sont alors tirées au hasard dans ta collection à chaque partie.</li><li>Collection complète : un 🏆 reste affiché en haut ; il permet de recommencer à zéro.</li><li>En fin de partie, tu peux modifier ton deck avant la suivante ; les cartes gagnées sont affichées en premier.</li><li>Les cartes gagnées entrent dans ton deck automatiquement, sauf si tu as enregistré un deck.</li></ul></div></details>
 
@@ -1106,6 +1106,7 @@ let R = { kiDebut: 2, kiTour: 1, kiMax: 12, noRayon: false, nom: '' };
 const NIVEAUX = { facile: { nom: 'Facile', slots: 3 }, normal: { nom: 'Normal', slots: 6 }, difficile: { nom: 'Difficile', slots: 6 } };
 let niveau = lire('dbzLoreNiveau', 'normal');
 let NB = NIVEAUX[niveau].slots, mullMode = false;
+let partieNiveau = niveau;   // difficulté de la partie en cours (fixée au lancement) : en Facile, aucune carte n'est gagnée
 let advIdx = -1, sursaut = null, mullUsed = false, journal = [], deckEdit = [], compteMsg = '', journalDebutManche = 0;
 let nouvellesCartes = [], deckRetour = null, overDeckCb = null, overCb = null, stayCb = null, tutoEtape = 0, msgTimer = null;
 const $ = id => document.getElementById(id);
@@ -1563,7 +1564,8 @@ function ko(p, s){
     P[p].hand.push(id);
     msg(`${CARDS[id].n} se régénère et revient dans ta main.`);
   } else {
-    P[p].disc.push(id);
+    // Cimetière : une carte KO est définitivement sortie de la partie (jamais remélangée dans la pioche)
+    (P[p].dead = P[p].dead || []).push(id);
   }
   P[p].slots.forEach(o => { if (o && hasAb(o, 'furie')) o.bonus += Math.max(1, abVal(o.id, 'furie')); });
   P[p].koManche = (P[p].koManche || 0) + 1; // Colère de Namek
@@ -1625,7 +1627,7 @@ function deckAdversaire(a){
   return shuffle(pool);
 }
 function makePlayer(name, ids){
-  return { name, deck: ids.slice(), hand: [], disc: [], slots: Array(NB).fill(null), ki: 0, passed: false, regenUsed: [], actions: 0, soutiens: 0, aCharge: false, genkiPrete: false, genkiUsee: false, whisUsee: false, hakaiManche: false, aveugle: false };
+  return { name, deck: ids.slice(), hand: [], disc: [], dead: [], slots: Array(NB).fill(null), ki: 0, passed: false, regenUsed: [], actions: 0, soutiens: 0, aCharge: false, genkiPrete: false, genkiUsee: false, whisUsee: false, hakaiManche: false, aveugle: false };
 }
 function draw(p, tour){
   if (!tour && p.hand.length >= HAND_SIZE) return;
@@ -1654,7 +1656,7 @@ function newGame(){
   }
   advIdx = partieMode === 'tournoi' ? Math.min(tournoi.etape, ADVERSAIRES.length - 1) : -1;
   const deckIA = advIdx >= 0 ? deckAdversaire(ADVERSAIRES[advIdx]) : deckAleatoire();
-  NB = NIVEAUX[niveau].slots; mullMode = false;
+  NB = NIVEAUX[niveau].slots; mullMode = false; partieNiveau = niveau;
   P = [makePlayer('Toi', deckJoueur()), makePlayer(oppNom(), deckIA)];
   deckCle = deckSignature(); statsDeck();
   round = 1; wins = [0,0]; first = HUMAN; sursaut = null; mullUsed = false;
@@ -2019,7 +2021,8 @@ function endRound(raison){
     let extra = '';
     if (partieMode === 'tournoi'){
       if (issue === 'victoire'){
-        const gains = recompenses(adv());
+        // Facile : on peut avancer dans le tournoi, mais aucune carte n'est gagnée
+        const gains = partieNiveau === 'facile' ? [] : recompenses(adv());
         gainsVictoire = gains;
         tournoi.etape++;
         if (tournoi.etape >= ADVERSAIRES.length){
@@ -2040,6 +2043,7 @@ function endRound(raison){
     }
     const final = issue === 'victoire' ? 'Tu remportes la partie !' : (issue === 'nul' ? 'Partie nulle !' : `${oppNom()} remporte la partie.`);
     jour(final);
+    if (issue === 'victoire' && partieMode === 'tournoi' && partieNiveau === 'facile') extra += ' Difficulté Facile : aucune carte gagnée.';
     nouvellesCartes = gainsVictoire.slice();
     const fete = gainsVictoire.length ? victoireHTML(gainsVictoire) : '';
     gainsVictoire = [];
@@ -2672,9 +2676,10 @@ function meilleureCible(q, ok){
   return best;
 }
 // Répartit exactement les cartes actuelles du joueur entre plateau restauré, main, défausse et pioche
-function conserverCartes(j, slots, main, disc, inst){
+function conserverCartes(j, slots, main, disc, inst, morts){
   const reste = new Map();
-  [...j.hand, ...j.deck, ...j.disc, ...j.slots.filter(Boolean).map(x => x.id)].forEach(id => reste.set(id, (reste.get(id) || 0) + 1));
+  // morts : cartes mises KO depuis l'instantané, qui reviennent avec l'action annulée
+  [...j.hand, ...j.deck, ...j.disc, ...(morts || []), ...j.slots.filter(Boolean).map(x => x.id)].forEach(id => reste.set(id, (reste.get(id) || 0) + 1));
   const prendre = id => { const n = reste.get(id) || 0; if (n) reste.set(id, n - 1); return n > 0; };
   // La carte qui vient d'être posée est prioritaire : un ancien exemplaire restauré sur le plateau est retiré
   prendre(inst.id);
@@ -2700,7 +2705,12 @@ function retourTemporel(p, inst){
   // « Une fois par partie » : le Retour temporel adverse déjà utilisé le reste, même si sa pose est annulée
   const dejaUse = P[opp].whisUsee;
   // Aucune carte ne doit être dupliquée (pioche ou remélange survenus depuis l'instantané)
-  const cartes = conserverCartes(P[p], mesSlots, main, R2[p].disc, inst);
+  // Le cimetière revient à son état d'avant l'action ; les cartes KO depuis sont rendues à conserverCartes
+  const mortsAvant = (R2[p].dead || []).slice();
+  const mortsDepuis = (P[p].dead || []).slice();
+  mortsAvant.forEach(id => { const k = mortsDepuis.indexOf(id); if (k >= 0) mortsDepuis.splice(k, 1); });
+  const cartes = conserverCartes(P[p], mesSlots, main, R2[p].disc, inst, mortsDepuis);
+  P[p].dead = mortsAvant;
   P[opp] = R2[opp];
   P[opp].whisUsee = dejaUse;
   P[p].slots = mesSlots; P[p].regenUsed = R2[p].regenUsed;
@@ -3467,7 +3477,7 @@ function proposerNouvellePartie(){
   $('modesChoix').innerHTML = tuiles.map(t => `<button type="button" class="mode-tuile${t.m === mode ? ' actif' : ''}" data-m="${t.m}"><span class="ico">${t.ico}</span><span><b>${esc(t.titre)}</b><small>${esc(t.sous)}</small></span></button>`).join('');
   $('modesChoix').querySelectorAll('.mode-tuile').forEach(b => b.onclick = () => lancerMode(b.dataset.m));
   // Difficulté : choisie ici, gardée pour les parties suivantes
-  const NIV_SOUS = { facile: '3 emplacements', normal: '6 emplacements', difficile: '6 emplacements, IA plus forte' };
+  const NIV_SOUS = { facile: '3 emplacements, aucune carte gagnée', normal: '6 emplacements', difficile: '6 emplacements, IA plus forte' };
   const dessinerNiveaux = () => {
     $('niveauxChoix').innerHTML = Object.keys(NIVEAUX).map(k => `<button type="button" role="radio" aria-checked="${k === niveau}" class="niv-btn${k === niveau ? ' actif' : ''}" data-n="${k}"><b>${NIVEAUX[k].nom}</b><small>${NIV_SOUS[k] || ''}</small></button>`).join('');
     $('niveauxChoix').querySelectorAll('.niv-btn').forEach(b => b.onclick = () => { niveau = b.dataset.n; ecrire('dbzLoreNiveau', niveau); dessinerNiveaux(); });
@@ -3673,7 +3683,7 @@ function focusTurn(){
 const modalOpen = () => !!document.querySelector('.over:not(.hidden)');
 function persist(){
   try {
-    if (inGame && !over) localStorage.setItem(SAVE_KEY, JSON.stringify({ P, round, wins, first, cur, pending, curBg, msg: $('msg').textContent, R, partieMode, advIdx, sursaut, mullUsed, journal, journalDebutManche, NB, deckCle }));
+    if (inGame && !over) localStorage.setItem(SAVE_KEY, JSON.stringify({ P, round, wins, first, cur, pending, curBg, msg: $('msg').textContent, R, partieMode, advIdx, sursaut, mullUsed, journal, journalDebutManche, NB, deckCle, partieNiveau }));
     else localStorage.removeItem(SAVE_KEY);
   } catch (e) {}
 }
@@ -3681,7 +3691,7 @@ function loadGame(){
   try {
     const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (!d || !d.P) return false;
-    const idsOk = p => [...p.deck, ...p.hand, ...p.disc, ...p.slots.filter(Boolean).map(x => x.id)].every(i => Number.isInteger(i) && i >= 0 && i < CARDS.length);
+    const idsOk = p => [...p.deck, ...p.hand, ...p.disc, ...(p.dead || []), ...p.slots.filter(Boolean).map(x => x.id)].every(i => Number.isInteger(i) && i >= 0 && i < CARDS.length);
     if (!d.P.every(idsOk)) return false;   // sauvegarde incompatible : nouvelle partie
     P = d.P; round = d.round; wins = d.wins; first = d.first; cur = d.cur; pending = d.pending; curBg = d.curBg || 0;
     R = Object.assign({ kiDebut: 2, kiTour: 1, kiMax: 12, noRayon: false, nom: '' }, d.R || {});
@@ -3693,7 +3703,8 @@ function loadGame(){
     deckCle = d.deckCle || deckSignature();
     journal = Array.isArray(d.journal) ? d.journal : [];
     journalDebutManche = typeof d.journalDebutManche === 'number' ? d.journalDebutManche : 0;
-    P.forEach(p => { p.actions = p.actions || 0; p.soutiens = p.soutiens || 0; p.regenUsed = p.regenUsed || []; });
+    P.forEach(p => { p.actions = p.actions || 0; p.soutiens = p.soutiens || 0; p.regenUsed = p.regenUsed || []; p.dead = p.dead || []; });
+    partieNiveau = d.partieNiveau || (d.NB === NIVEAUX.facile.slots ? 'facile' : niveau);
     over = false; inGame = true; sel = null;
     document.body.style.backgroundImage = `url(${BGS[curBg] || BGS[0]})`;
     history.pushState({ g: 1 }, '');
